@@ -25,7 +25,24 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PIPER_BIN = Path(os.environ.get("SNI_PIPER_BIN", ROOT / "tools" / "piper.bin"))
+
+
+def _find_piper() -> Path:
+    """Cari biner Piper: SNI_PIPER_BIN menang, lalu tata letak Linux, lalu Windows."""
+    env = os.environ.get("SNI_PIPER_BIN")
+    if env:
+        return Path(env)
+    for candidate in (
+        ROOT / "tools" / "piper.bin",
+        ROOT / "tools" / "piper" / "piper.exe",
+        ROOT / "tools" / "piper.exe",
+    ):
+        if candidate.exists():
+            return candidate
+    return ROOT / "tools" / "piper.bin"
+
+
+PIPER_BIN = _find_piper()
 MODEL = ROOT / "models" / "id_ID-news_tts-medium.onnx"
 
 VOICES = [
@@ -68,12 +85,14 @@ def _split_chunks(text: str, limit: int = 700) -> list[str]:
 def _check_assets() -> None:
     if not PIPER_BIN.exists():
         raise RuntimeError(
-            "Biner Piper belum ada. Jalankan scripts/ambil-aset.sh dulu "
-            "(atau arahkan SNI_PIPER_BIN ke biner piper yang sudah terpasang)."
+            "Biner Piper belum ada. Jalankan scripts/ambil-aset.sh (Linux/macOS) "
+            "atau scripts/ambil-aset.ps1 (Windows) dulu, "
+            "atau arahkan SNI_PIPER_BIN ke biner piper yang sudah terpasang."
         )
     if not MODEL.exists():
         raise RuntimeError(
-            "Model suara Bahasa Indonesia belum ada. Jalankan scripts/ambil-aset.sh dulu."
+            "Model suara Bahasa Indonesia belum ada. Jalankan scripts/ambil-aset.sh "
+            "(Linux/macOS) atau scripts/ambil-aset.ps1 (Windows) dulu."
         )
 
 

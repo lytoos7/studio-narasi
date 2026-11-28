@@ -11,7 +11,7 @@ case "$(uname -s)-$(uname -m)" in
   Linux-aarch64) PIPER_TGZ="piper_linux_arm64.tar.gz" ;;
   Darwin-arm64)  PIPER_TGZ="piper_macos_aarch64.tar.gz" ;;
   Darwin-x86_64) PIPER_TGZ="piper_macos_x86_64.tar.gz" ;;
-  *) echo "Platform belum didukung skrip ini. Untuk Windows, unduh piper_windows_amd64.zip dari rilis Piper lalu arahkan SNI_PIPER_BIN ke piper.exe."; exit 1 ;;
+  *) echo "Platform belum didukung skrip ini. Untuk Windows, jalankan scripts/ambil-aset.ps1 dari PowerShell."; exit 1 ;;
 esac
 
 if [ ! -f tools/piper.bin ]; then

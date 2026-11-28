@@ -4,6 +4,12 @@ Tempel naskah, dapatkan video vertikal bernarasi Bahasa Indonesia lengkap dengan
 
 Studio Narasi Indonesia adalah aplikasi web lokal untuk kreator Indonesia: ubah naskah teks menjadi video vertikal 1080 x 1920 yang siap diunggah ke Reels, YouTube Shorts, atau TikTok. Tanpa akun, tanpa kunci API, tanpa biaya per video. Semua tahap berjalan di komputer sendiri, termasuk suaranya.
 
+![Tampilan aplikasi Studio Narasi Indonesia](docs/tampilan.png)
+
+Contoh hasil render dari naskah Krakatau di folder `examples/`:
+
+![Pratinjau hasil video Studio Narasi Indonesia](docs/pratinjau.gif)
+
 ## Cara kerja
 
 1. **Narasi**: naskah dibacakan oleh suara Bahasa Indonesia dari Piper TTS yang berjalan lokal dan luring, dengan tempo yang bisa diatur.
@@ -28,16 +34,16 @@ cd studio-narasi-indonesia
 ./run.sh
 ```
 
-Windows: unduh repo ini, lalu klik dua kali `run.bat`.
+Windows: unduh repo ini, lalu klik dua kali `run.bat`. Pemakaian pertama memasang kebutuhan Python dan mengunduh aset suara secara otomatis, sama seperti di Linux.
 
-Buka `http://127.0.0.1:8000` di peramban. Pemakaian pertama memasang kebutuhan Python ke folder `.venv`, mengunduh aset suara lewat `scripts/ambil-aset.sh`, dan mengunduh model Whisper saat subtitle pertama dibuat.
+Buka `http://127.0.0.1:8000` di peramban. Pemakaian pertama memasang kebutuhan Python ke folder `.venv`, mengunduh aset suara lewat `scripts/ambil-aset.ps1` (Windows) atau `scripts/ambil-aset.sh` (Linux dan macOS), dan mengunduh model Whisper saat subtitle pertama dibuat.
 
 ## Pengaturan
 
 | Variabel lingkungan | Fungsi | Bawaan |
 | --- | --- | --- |
 | `SNI_WHISPER_MODEL` | Ukuran model Whisper: `base` lebih cepat, `small` lebih akurat | `small` |
-| `SNI_PIPER_BIN` | Lokasi biner Piper bila tidak memakai `tools/piper.bin` | `tools/piper.bin` |
+| `SNI_PIPER_BIN` | Lokasi biner Piper bila tidak memakai pencarian otomatis di `tools/` | dicari otomatis |
 
 Contoh: `SNI_WHISPER_MODEL=base ./run.sh`
 
@@ -52,7 +58,9 @@ app/
     render.py        Rakit video vertikal (FFmpeg)
   static/index.html  Antarmuka web satu halaman
 scripts/
-  ambil-aset.sh      Unduh biner Piper dan model suara Bahasa Indonesia
+  ambil-aset.sh      Unduh biner Piper dan model suara (Linux dan macOS)
+  ambil-aset.ps1     Unduh biner Piper dan model suara (Windows)
+docs/                Tangkapan layar dan pratinjau hasil
 examples/            Naskah contoh
 outputs/             Hasil kerja (tidak ikut Git)
 tools/, models/      Aset unduhan (tidak ikut Git)
