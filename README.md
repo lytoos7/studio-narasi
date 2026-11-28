@@ -23,7 +23,7 @@ Hasil yang bisa diunduh: MP3 narasi, berkas subtitle SRT, dan video MP4.
 Linux dan macOS:
 
 ```bash
-git clone https://github.com/LYTOOS/studio-narasi-indonesia.git
+git clone https://github.com/lytoos7/studio-narasi-indonesia.git
 cd studio-narasi-indonesia
 ./run.sh
 ```
