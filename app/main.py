@@ -1,7 +1,7 @@
 """Server Studio Narasi Indonesia.
 
 Satu proses FastAPI melayani UI web dan tiga tahap kerja:
-narasi (Edge-TTS), subtitle (Faster-Whisper), dan render (FFmpeg).
+narasi (Piper, lokal), subtitle (Faster-Whisper), dan render (FFmpeg).
 Setiap tahap berjalan sebagai pekerjaan latar dengan status yang
 dapat ditanya lewat /api/jobs/<id>.
 """
@@ -50,7 +50,7 @@ def _run_job(job_id: str, fn) -> None:
 
 class NarrateRequest(BaseModel):
     text: str
-    voice: str = "id-ID-GadisNeural"
+    voice: str = "piper-id-news"
     rate: int = 0
 
 

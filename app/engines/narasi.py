@@ -1,31 +1,38 @@
-"""Mesin narasi: teks Bahasa Indonesia menjadi audio MP3 memakai Edge-TTS.
+"""Mesin narasi: teks Bahasa Indonesia menjadi audio memakai Piper (lokal).
 
-Edge-TTS dipilih sebagai mesin bawaan karena gratis, tanpa kunci API,
-dan memiliki suara Bahasa Indonesia bawaan (id-ID-GadisNeural dan
-id-ID-ArdiNeural). Mesin lain dapat ditambahkan sebagai modul baru
-di folder ini dengan fungsi `synthesize` yang sama.
+Piper dipilih sebagai mesin bawaan karena benar-benar lokal dan luring:
+tidak ada kunci API, tidak ada biaya, tidak ada data yang keluar dari
+komputer pengguna. Suara Bahasa Indonesia yang dipakai adalah
+id_ID-news_tts-medium dari katalog suara Piper (rhasspy/piper-voices).
+
+Kebutuhan berkas (tidak ikut Git karena ukurannya besar, lihat
+`scripts/ambil-aset.sh` untuk mengunduhnya):
+
+- tools/piper.bin            biner Piper (dan folder espeak-ng-data di sisinya)
+- models/id_ID-news_tts-medium.onnx (+ .onnx.json)
+
+Kontrak modul ini sama dengan mesin narasi mana pun di aplikasi ini:
+`VOICES`, `synthesize(text, voice, rate_percent, out_path)`, dan
+`probe_duration(path)`. Mesin lain (misalnya Edge-TTS untuk suara
+neural daring) dapat ditambahkan sebagai modul terpisah.
 """
 
 from __future__ import annotations
 
-import asyncio
 import os
 import re
 import subprocess
 from pathlib import Path
 
-import edge_tts
+ROOT = Path(__file__).resolve().parents[2]
+PIPER_BIN = Path(os.environ.get("SNI_PIPER_BIN", ROOT / "tools" / "piper.bin"))
+MODEL = ROOT / "models" / "id_ID-news_tts-medium.onnx"
 
 VOICES = [
     {
-        "id": "id-ID-GadisNeural",
-        "label": "Gadis (perempuan)",
-        "gender": "perempuan",
-    },
-    {
-        "id": "id-ID-ArdiNeural",
-        "label": "Ardi (laki-laki)",
-        "gender": "laki-laki",
+        "id": "piper-id-news",
+        "label": "Pembaca Berita (Piper, lokal)",
+        "gender": "netral",
     },
 ]
 
@@ -58,40 +65,20 @@ def _split_chunks(text: str, limit: int = 700) -> list[str]:
     return [c for c in chunks if c]
 
 
-def _env_proxy() -> str | None:
-    """Hormati proksi dari lingkungan (HTTPS_PROXY) bila ada.
-
-    Di jaringan kantor atau server yang mewajibkan proksi, Edge-TTS
-    gagal menyambung tanpa ini. Di komputer pribadi biasa variabelnya
-    tidak ada dan sambungan berjalan langsung.
-    """
-    return (
-        os.environ.get("HTTPS_PROXY")
-        or os.environ.get("https_proxy")
-        or os.environ.get("ALL_PROXY")
-        or os.environ.get("all_proxy")
-        or None
-    )
-
-
-async def _synth_one(text: str, voice: str, rate: str, out: Path) -> None:
-    proxy = _env_proxy()
-    kwargs = {"proxy": proxy} if proxy else {}
-    communicate = edge_tts.Communicate(text, voice, rate=rate, **kwargs)
-    await communicate.save(str(out))
-
-
-async def _synth_all(chunks: list[str], voice: str, rate: str, workdir: Path) -> list[Path]:
-    parts: list[Path] = []
-    for i, chunk in enumerate(chunks):
-        part = workdir / f"part-{i:03d}.mp3"
-        await _synth_one(chunk, voice, rate, part)
-        parts.append(part)
-    return parts
+def _check_assets() -> None:
+    if not PIPER_BIN.exists():
+        raise RuntimeError(
+            "Biner Piper belum ada. Jalankan scripts/ambil-aset.sh dulu "
+            "(atau arahkan SNI_PIPER_BIN ke biner piper yang sudah terpasang)."
+        )
+    if not MODEL.exists():
+        raise RuntimeError(
+            "Model suara Bahasa Indonesia belum ada. Jalankan scripts/ambil-aset.sh dulu."
+        )
 
 
 def synthesize(text: str, voice: str, rate_percent: int, out_path: Path) -> Path:
-    """Buat satu berkas MP3 narasi dari naskah utuh."""
+    """Buat satu berkas audio narasi (MP3) dari naskah utuh."""
     text = " ".join(text.split())
     if not text:
         raise ValueError("Naskah kosong.")
@@ -99,25 +86,47 @@ def synthesize(text: str, voice: str, rate_percent: int, out_path: Path) -> Path
         raise ValueError(f"Naskah terlalu panjang (maksimum {MAX_CHARS} karakter).")
     if voice not in {v["id"] for v in VOICES}:
         raise ValueError("Suara tidak dikenal.")
+    _check_assets()
+
+    # Tempo Piper memakai length_scale: >1 lebih lambat, <1 lebih cepat.
     rate_percent = max(-50, min(50, rate_percent))
-    rate = f"{rate_percent:+d}%"
+    length_scale = 1.0 - rate_percent / 100.0
 
     workdir = out_path.parent / (out_path.stem + "-parts")
     workdir.mkdir(parents=True, exist_ok=True)
     chunks = _split_chunks(text)
-    parts = asyncio.run(_synth_all(chunks, voice, rate, workdir))
 
-    if len(parts) == 1:
-        parts[0].replace(out_path)
+    wavs: list[Path] = []
+    for i, chunk in enumerate(chunks):
+        wav = workdir / f"part-{i:03d}.wav"
+        subprocess.run(
+            [
+                str(PIPER_BIN),
+                "--model", str(MODEL),
+                "--length-scale", f"{length_scale:.3f}",
+                "--output_file", str(wav),
+            ],
+            input=chunk.encode("utf-8"),
+            check=True, capture_output=True,
+        )
+        wavs.append(wav)
+
+    if len(wavs) == 1:
+        src = wavs[0]
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(src), "-codec:a", "libmp3lame", "-q:a", "2", str(out_path)],
+            check=True, capture_output=True,
+        )
     else:
         list_file = workdir / "concat.txt"
         list_file.write_text(
-            "".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8"
+            "".join(f"file '{p.name}'\n" for p in wavs), encoding="utf-8"
         )
         subprocess.run(
             [
                 "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-                "-i", str(list_file), "-c", "copy", str(out_path),
+                "-i", str(list_file), "-codec:a", "libmp3lame", "-q:a", "2",
+                str(out_path),
             ],
             check=True, capture_output=True,
         )

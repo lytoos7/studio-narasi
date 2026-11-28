@@ -9,6 +9,10 @@ if [ ! -d .venv ]; then
   .venv/bin/pip install -r requirements.txt
 fi
 
+if [ ! -f tools/piper.bin ] || [ ! -f models/id_ID-news_tts-medium.onnx ]; then
+  bash scripts/ambil-aset.sh
+fi
+
 if ! command -v ffmpeg >/dev/null 2>&1; then
   echo "FFmpeg belum terpasang. Pasang dulu, contoh di Ubuntu: sudo apt install ffmpeg"
   exit 1

@@ -4,3 +4,5 @@ __pycache__/
 outputs/*
 !outputs/.gitkeep
 .hf-cache/
+tools/
+models/

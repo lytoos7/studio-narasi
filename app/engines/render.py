@@ -1,8 +1,13 @@
 """Mesin render: rakit video vertikal 1080x1920 memakai FFmpeg.
 
 Satu panggilan FFmpeg per render: latar (warna / gradasi / gambar),
-judul kait di bagian atas, subtitle ASS terbakar, musik latar opsional
-yang diturunkan volumenya, dan narasi yang dinormalisasi ke -14 LUFS.
+subtitle ASS terbakar, musik latar opsional yang diturunkan volumenya,
+dan narasi yang dinormalisasi ke -14 LUFS.
+
+Judul kait digambar sebagai peristiwa ASS bergaya Judul, bukan memakai
+filter drawtext: drawtext tidak konsisten antarbuild FFmpeg (di sebagian
+build teksnya tidak tergambar sama sekali tanpa pesan galat), sedangkan
+libass berperilaku sama di semua platform yang didukung.
 """
 
 from __future__ import annotations
@@ -20,16 +25,18 @@ THEMES = {
     "bara": {"label": "Bara (merah tua)", "top": "0x260F0C", "bottom": "0x471C14"},
 }
 
-TITLE_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+def _with_title(ass_file: Path, title: str, total: float, out_file: Path) -> Path:
+    """Salin ASS subtitle dan tambahkan judul kait sepanjang video."""
+    from .subtitle import _fmt_ass
 
-
-def _escape_drawtext(text: str) -> str:
-    return (
-        text.replace("\\", "\\\\")
-        .replace(":", "\\:")
-        .replace("'", "\\'")
-        .replace("%", "\\%")
+    content = ass_file.read_text(encoding="utf-8")
+    clean = title.strip().replace("{", "").replace("}", "").replace("\n", " ")
+    event = (
+        f"Dialogue: 0,{_fmt_ass(0.0)},{_fmt_ass(total)},"
+        f"Judul,,0,0,0,,{clean}"
     )
+    out_file.write_text(content.rstrip("\n") + "\n" + event + "\n", encoding="utf-8")
+    return out_file
 
 
 def render_video(
@@ -75,23 +82,19 @@ def render_video(
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         music_idx = 2
 
-    last = "bg"
     if title.strip():
-        font = f"fontfile={TITLE_FONT}:" if Path(TITLE_FONT).exists() else ""
-        filters.append(
-            f"[{last}]drawtext={font}text='{_escape_drawtext(title.strip())}':"
-            f"fontcolor=white:fontsize=76:borderw=3:bordercolor=black@0.55:"
-            f"x=(w-text_w)/2:y=150:line_spacing=10,"
-            f"box=1:boxcolor=black@0.35:boxborderw=28[vtitle]"
+        effective_ass = _with_title(
+            ass_file, title, total, out_path.parent / (out_path.stem + ".ass")
         )
-        last = "vtitle"
+    else:
+        effective_ass = ass_file
 
-    ass_escaped = str(ass_file).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
-    filters.append(f"[{last}]ass='{ass_escaped}'[vout]")
+    ass_escaped = str(effective_ass).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+    filters.append(f"[bg]ass='{ass_escaped}'[vout]")
 
     filters.append(f"[{narration_idx}:a]loudnorm=I=-14:TP=-1.5:LRA=11[voice]")
     if music_idx is not None:
-        filters.append(f"[{music_idx}:a]volume=0.10,atrim=0:{total}[mus]")
+        filters.append(f"[{music_idx}:a]volume=0.10,atrim=0:{total:.2f}[mus]")
         filters.append("[voice][mus]amix=inputs=2:duration=first:dropout_transition=0[aout]")
         audio_label = "aout"
     else:
