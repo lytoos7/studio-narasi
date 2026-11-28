@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Narasi Indonesia</title>
+<style>
+  :root{
+    --paper:#FAF6EF;
+    --card:#FFFFFF;
+    --ink:#1C1917;
+    --ink-soft:#57534E;
+    --line:#E3D9C6;
+    --accent:#9A3412;
+    --accent-dark:#7C2D12;
+    --ok:#166534;
+    --err:#B91C1C;
+    --radius:8px;
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+  }
+  header{
+    border-bottom:2px solid var(--ink);
+    padding:20px 24px 16px;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;
+  }
+  header h1{
+    margin:0;font-size:1.65rem;letter-spacing:-0.01em;
+    font-family:"Iowan Old",Palatino,Georgia,"Times New Roman",serif;font-weight:700;
+  }
+  header p{margin:0;color:var(--ink-soft);font-size:0.95rem;max-width:56ch}
+  main{
+    max-width:1180px;margin:0 auto;padding:24px;
+    display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:start;
+  }
+  @media (max-width:900px){ main{grid-template-columns:1fr} }
+  section{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:24px;
+  }
+  h2{
+    margin:0 0 4px;font-size:1.08rem;font-weight:700;
+    font-family:"Iowan Old",Palatino,Georgia,serif;
+  }
+  h2 .no{color:var(--accent);margin-right:8px}
+  .hint{margin:0 0 14px;color:var(--ink-soft);font-size:0.9rem}
+  label{display:block;font-weight:600;font-size:0.9rem;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  textarea,input[type="text"],select{
+    width:100%;padding:10px 12px;border:1px solid #CFC4AC;border-radius:6px;
+    font:inherit;background:#FFFDF8;color:var(--ink);
+  }
+  textarea{min-height:220px;resize:vertical;line-height:1.6}
+  input[type="file"]{font:inherit;font-size:0.9rem}
+  input[type="range"]{width:100%}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .row > div{flex:1 1 180px}
+  .meta{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:0.85rem;margin-top:6px}
+  button{
+    appearance:none;border:1px solid var(--accent-dark);background:var(--accent);color:#FFF;
+    font:inherit;font-weight:600;padding:11px 20px;border-radius:6px;cursor:pointer;margin-top:16px;
+  }
+  button:hover{background:var(--accent-dark)}
+  button:disabled{background:#A8A29E;border-color:#A8A29E;cursor:wait}
+  button.secondary{background:transparent;color:var(--accent);border-color:var(--accent)}
+  button.secondary:hover{background:#FDF0E9}
+  :focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+  .status{margin-top:14px;font-size:0.92rem;min-height:1.4em}
+  .status.err{color:var(--err)}
+  .status.ok{color:var(--ok)}
+  audio,video{width:100%;margin-top:12px;border-radius:6px;background:#000}
+  audio{background:transparent}
+  .cues{
+    margin-top:12px;max-height:260px;overflow:auto;border:1px solid var(--line);
+    border-radius:6px;padding:10px 14px;font-size:0.88rem;background:#FFFDF8;
+  }
+  .cues p{margin:0 0 8px}
+  .cues .t{color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-right:8px}
+  .downloads{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .downloads a{
+    color:var(--accent);font-weight:600;font-size:0.92rem;
+    border:1px solid var(--accent);border-radius:6px;padding:8px 14px;text-decoration:none;
+  }
+  .downloads a:hover{background:#FDF0E9}
+  .empty{color:var(--ink-soft);font-size:0.92rem;border:1px dashed #CFC4AC;border-radius:6px;padding:16px;text-align:center}
+  footer{
+    max-width:1180px;margin:0 auto;padding:0 24px 32px;color:var(--ink-soft);font-size:0.85rem;
+  }
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio Narasi Indonesia</h1>
+  <p>Tempel naskah, dapatkan video vertikal bernarasi Bahasa Indonesia lengkap dengan subtitle. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
+</header>
+
+<main>
+  <div>
+    <section aria-labelledby="judul-naskah">
+      <h2 id="judul-naskah"><span class="no">1</span>Naskah</h2>
+      <p class="hint">Tulis atau tempel naskah Bahasa Indonesia. Satu video pendek biasanya 90 sampai 160 kata.</p>
+      <label for="naskah">Isi naskah</label>
+      <textarea id="naskah" placeholder="Contoh: Tahukah kamu, pada tahun 1883 Gunung Krakatau meletus begitu dahsyat hingga suaranya terdengar sampai Australia."></textarea>
+      <div class="meta"><span id="hitung">0 kata, 0 karakter</span><span id="perkiraan">Perkiraan durasi: 0 detik</span></div>
+      <div class="row">
+        <div>
+          <label for="suara">Suara narator</label>
+          <select id="suara"></select>
+        </div>
+        <div>
+          <label for="tempo">Tempo bicara: <span id="tempo-nilai">normal</span></label>
+          <input type="range" id="tempo" min="-30" max="30" step="5" value="0">
+        </div>
+      </div>
+      <button id="tombol-narasi" type="button">Buat narasi dan subtitle</button>
+      <button id="tombol-contoh" type="button" class="secondary">Muat naskah contoh</button>
+      <p class="status" id="status-narasi" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="judul-hasil">
+      <h2 id="judul-hasil"><span class="no">2</span>Hasil narasi</h2>
+      <div id="hasil-kosong" class="empty">Belum ada narasi. Hasil suara dan subtitle akan muncul di sini.</div>
+      <div id="hasil-isi" hidden>
+        <audio id="pemutar" controls></audio>
+        <div class="downloads">
+          <a id="unduh-mp3" href="#" download>Unduh MP3</a>
+          <a id="unduh-srt" href="#" download>Unduh subtitle SRT</a>
+        </div>
+        <div class="cues" id="daftar-cue"></div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <section aria-labelledby="judul-video">
+      <h2 id="judul-video"><span class="no">3</span>Video vertikal</h2>
+      <p class="hint">Narasi dan subtitle dirakit menjadi video 1080 x 1920, siap untuk Reels, Shorts, dan TikTok.</p>
+      <label for="judul-video-teks">Judul kait di layar (boleh kosong)</label>
+      <input type="text" id="judul-video-teks" maxlength="90" placeholder="Contoh: Letusan Terdahsyat dalam Sejarah">
+      <label for="tema">Tema latar</label>
+      <select id="tema"></select>
+      <label for="gambar">Gambar latar (opsional, JPG atau PNG)</label>
+      <input type="file" id="gambar" accept=".jpg,.jpeg,.png,.webp">
+      <label for="musik">Musik latar (opsional, MP3 atau WAV)</label>
+      <input type="file" id="musik" accept=".mp3,.wav,.m4a,.ogg">
+      <button id="tombol-render" type="button" disabled>Render video</button>
+      <p class="status" id="status-render" aria-live="polite"></p>
+      <div id="video-kosong" class="empty">Video hasil render akan muncul di sini.</div>
+      <div id="video-isi" hidden>
+        <video id="pemutar-video" controls playsinline></video>
+        <div class="downloads"><a id="unduh-video" href="#" download>Unduh MP4</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Studio Narasi Indonesia adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos.
+  Suara bawaan memakai layanan Edge-TTS dari Microsoft (perlu internet), subtitle dibuat lokal oleh Faster-Whisper, video dirakit oleh FFmpeg.
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let takeId = null;
+
+const CONTOH = "Tahukah kamu, Gunung Krakatau pernah meletus begitu dahsyat hingga suaranya terdengar sampai ke Australia, sejauh tiga ribu kilometer. Letusan tahun 1883 itu menghancurkan sebagian besar pulau, memicu tsunami setinggi tiga puluh meter, dan menurunkan suhu bumi selama bertahun-tahun. Dari sisa letusan itu lahir gunung baru yang kita kenal sebagai Anak Krakatau.";
+
+function hitung() {
+  const teks = $("naskah").value;
+  const kata = teks.trim() ? teks.trim().split(/\s+/).length : 0;
+  $("hitung").textContent = kata + " kata, " + teks.length + " karakter";
+  const detik = Math.round((kata / 2.4) * (100 / (100 + Number($("tempo").value))));
+  $("perkiraan").textContent = "Perkiraan durasi: " + detik + " detik";
+  const t = Number($("tempo").value);
+  $("tempo-nilai").textContent = t === 0 ? "normal" : (t > 0 ? "+" + t + "% lebih cepat" : t + "% lebih lambat");
+}
+
+async function muatPilihan() {
+  const suara = await (await fetch("/api/voices")).json();
+  $("suara").innerHTML = suara.voices.map(v => '<option value="' + v.id + '">' + v.label + "</option>").join("");
+  const tema = await (await fetch("/api/themes")).json();
+  $("tema").innerHTML = tema.themes.map(t => '<option value="' + t.id + '">' + t.label + "</option>").join("");
+}
+
+async function tungguPekerjaan(jobId, statusEl) {
+  for (;;) {
+    const job = await (await fetch("/api/jobs/" + jobId)).json();
+    if (job.status === "running" || job.status === "queued") {
+      statusEl.textContent = job.step ? job.step + "..." : "Sedang bekerja...";
+      await new Promise(r => setTimeout(r, 1500));
+      continue;
+    }
+    if (job.status === "error") throw new Error(job.error || "Terjadi kesalahan.");
+    return job.result;
+  }
+}
+
+$("tombol-contoh").addEventListener("click", () => { $("naskah").value = CONTOH; hitung(); });
+$("naskah").addEventListener("input", hitung);
+$("tempo").addEventListener("input", hitung);
+
+$("tombol-narasi").addEventListener("click", async () => {
+  const status = $("status-narasi");
+  const tombol = $("tombol-narasi");
+  status.className = "status";
+  if (!$("naskah").value.trim()) { status.textContent = "Naskahnya masih kosong."; status.classList.add("err"); return; }
+  tombol.disabled = true;
+  try {
+    const res = await fetch("/api/narrate", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ text: $("naskah").value, voice: $("suara").value, rate: Number($("tempo").value) })
+    });
+    if (!res.ok) throw new Error("Server menolak permintaan (kode " + res.status + ").");
+    const { job_id } = await res.json();
+    const hasil = await tungguPekerjaan(job_id, status);
+    takeId = hasil.take_id;
+    $("hasil-kosong").hidden = true;
+    $("hasil-isi").hidden = false;
+    $("pemutar").src = hasil.audio_url;
+    $("unduh-mp3").href = hasil.audio_url;
+    $("unduh-srt").href = hasil.srt_url;
+    $("daftar-cue").innerHTML = hasil.cues.map(c =>
+      '<p><span class="t">' + c.start.toFixed(1) + "s</span>" + c.text.replace(/</g, "&lt;") + "</p>"
+    ).join("");
+    status.textContent = "Selesai. Durasi narasi " + hasil.duration + " detik, " + hasil.cues.length + " baris subtitle.";
+    status.classList.add("ok");
+    $("tombol-render").disabled = false;
+  } catch (e) {
+    status.textContent = "Gagal: " + e.message;
+    status.classList.add("err");
+  } finally {
+    tombol.disabled = false;
+  }
+});
+
+$("tombol-render").addEventListener("click", async () => {
+  const status = $("status-render");
+  const tombol = $("tombol-render");
+  status.className = "status";
+  if (!takeId) { status.textContent = "Buat narasi dulu."; status.classList.add("err"); return; }
+  tombol.disabled = true;
+  try {
+    const form = new FormData();
+    form.append("take_id", takeId);
+    form.append("title", $("judul-video-teks").value);
+    form.append("theme", $("tema").value);
+    if ($("gambar").files[0]) form.append("bg_image", $("gambar").files[0]);
+    if ($("musik").files[0]) form.append("music", $("musik").files[0]);
+    const res = await fetch("/api/render", { method: "POST", body: form });
+    if (!res.ok) {
+      const pesan = await res.json().catch(() => null);
+      throw new Error((pesan && pesan.detail) || ("Server menolak permintaan (kode " + res.status + ")."));
+    }
+    const { job_id } = await res.json();
+    const hasil = await tungguPekerjaan(job_id, status);
+    $("video-kosong").hidden = true;
+    $("video-isi").hidden = false;
+    $("pemutar-video").src = hasil.video_url;
+    $("unduh-video").href = hasil.video_url;
+    status.textContent = "Video selesai dirender.";
+    status.classList.add("ok");
+  } catch (e) {
+    status.textContent = "Gagal: " + e.message;
+    status.classList.add("err");
+  } finally {
+    tombol.disabled = false;
+  }
+});
+
+muatPilihan();
+hitung();
+</script>
+</body>
+</html>
