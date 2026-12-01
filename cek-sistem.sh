@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Pemeriksa sistem Studio Narasi Indonesia (system checker), Linux dan macOS.
+# Jalankan berkas ini bila pemasangan atau pemakaian pertama gagal.
+# Setiap baris yang BELUM ADA disertai satu petunjuk perbaikan singkat.
+cd "$(dirname "$0")"
+
+GAGAL=0
+ok()   { echo "[OK]        $1"; }
+miss() { echo "[BELUM ADA] $1"; echo "            Perbaikan (fix): $2"; GAGAL=1; }
+
+echo "============================================================"
+echo " Studio Narasi Indonesia - Cek Sistem (System Check)"
+echo "============================================================"
+
+# Python 3.10+
+if command -v python3 >/dev/null 2>&1; then
+  if python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" 2>/dev/null; then
+    ok "Python $(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:3])))') (3.10 atau lebih baru)"
+  else
+    miss "Python ada tetapi versinya di bawah 3.10" "Pasang Python 3.10 atau lebih baru dari https://www.python.org/downloads/"
+  fi
+else
+  miss "Python 3 tidak ditemukan" "Pasang Python 3.10+, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
+fi
+
+# FFmpeg
+if command -v ffmpeg >/dev/null 2>&1; then
+  ok "FFmpeg ditemukan di PATH"
+else
+  miss "FFmpeg tidak ditemukan di PATH" "Pasang FFmpeg, contoh Ubuntu: sudo apt install ffmpeg, macOS: brew install ffmpeg"
+fi
+
+# Lingkungan virtual
+if [ -x .venv/bin/python ]; then
+  ok "Lingkungan virtual .venv sudah dibuat"
+else
+  miss "Folder .venv belum ada" "Jalankan ./run.sh sekali, skrip itu yang membuat .venv"
+fi
+
+# Biner Piper: ada dan bisa dijalankan
+PIPER=""
+[ -f tools/piper.bin ] && PIPER="tools/piper.bin"
+[ -f tools/piper/piper.exe ] && PIPER="tools/piper/piper.exe"
+if [ -n "$PIPER" ]; then
+  if "$PIPER" --help >/dev/null 2>&1; then
+    ok "Biner Piper ada dan bisa dijalankan ($PIPER)"
+  else
+    miss "Biner Piper ada tetapi tidak bisa dijalankan ($PIPER)" "Hapus isi folder tools lalu jalankan bash scripts/ambil-aset.sh lagi"
+  fi
+else
+  miss "Biner Piper belum ada" "Jalankan bash scripts/ambil-aset.sh untuk mengunduhnya"
+fi
+
+# Model suara: onnx + json ada dan ukuran onnx minimal 60 MB
+MODEL="models/id_ID-news_tts-medium.onnx"
+if [ -f "$MODEL" ] && [ -f "$MODEL.json" ]; then
+  SIZE=$(stat -c%s "$MODEL" 2>/dev/null || stat -f%z "$MODEL" 2>/dev/null || echo 0)
+  if [ "$SIZE" -ge 60000000 ]; then
+    ok "Model suara Bahasa Indonesia lengkap ($SIZE byte)"
+  else
+    miss "Model suara belum lengkap (baru $SIZE byte, seharusnya sekitar 63 MB)" "Hapus isi folder models lalu jalankan bash scripts/ambil-aset.sh lagi"
+  fi
+else
+  miss "Model suara atau berkas .onnx.json belum ada" "Jalankan bash scripts/ambil-aset.sh untuk mengunduhnya"
+fi
+
+# Aplikasi bisa diimpor dari .venv
+if [ -x .venv/bin/python ]; then
+  if .venv/bin/python -c "import app.main" >/dev/null 2>&1; then
+    ok "Aplikasi bisa dijalankan (impor app.main berhasil)"
+  else
+    miss "Aplikasi belum bisa diimpor dari .venv" "Hapus folder .venv lalu jalankan ./run.sh lagi untuk memasang ulang kebutuhan"
+  fi
+fi
+
+echo "============================================================"
+if [ "$GAGAL" -eq 0 ]; then
+  echo " Semua lengkap. Jalankan ./run.sh lalu buka http://127.0.0.1:8000"
+  echo " All set. Run ./run.sh, then open http://127.0.0.1:8000"
+else
+  echo " Masih ada yang kurang. Ikuti petunjuk perbaikan di atas,"
+  echo " lalu jalankan cek ini lagi."
+  echo " Some items are missing. Follow the fix lines above,"
+  echo " then run this check again."
+fi

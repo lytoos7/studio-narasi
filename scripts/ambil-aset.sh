@@ -25,10 +25,39 @@ if [ ! -f tools/piper.bin ]; then
 fi
 
 VOICE_BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/id/id_ID/news_tts/medium"
-if [ ! -f models/id_ID-news_tts-medium.onnx ]; then
+MODEL="models/id_ID-news_tts-medium.onnx"
+MIN_MODEL_BYTES=60000000
+
+file_size() {
+  stat -c%s "$1" 2>/dev/null || stat -f%z "$1" 2>/dev/null || echo 0
+}
+
+voice_ok() {
+  [ -f "$MODEL" ] || return 1
+  [ -f "$MODEL.json" ] || return 1
+  [ "$(file_size "$MODEL")" -ge "$MIN_MODEL_BYTES" ]
+}
+
+download_voice() {
+  curl -sL -o "$MODEL" "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
+  curl -sL -o "$MODEL.json" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
+}
+
+# Unduhan model diverifikasi ukurannya dan diulang sekali bila tidak lengkap.
+if ! voice_ok; then
   echo "Mengunduh suara Bahasa Indonesia (sekitar 63 MB)..."
-  curl -sL -o models/id_ID-news_tts-medium.onnx "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
-  curl -sL -o models/id_ID-news_tts-medium.onnx.json "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
+  download_voice || true
+fi
+if ! voice_ok; then
+  echo "Unduhan model suara belum lengkap, mengunduh ulang sekali lagi..."
+  rm -f "$MODEL"
+  download_voice || true
+fi
+if ! voice_ok; then
+  echo "Unduhan model suara tidak lengkap (the voice model download is incomplete)." >&2
+  echo "Periksa koneksi internet, hapus isi folder models, lalu jalankan lagi skrip ini." >&2
+  echo "Check your internet connection, delete the contents of the models folder, then run this script again." >&2
+  exit 1
 fi
 
 echo "Aset lengkap: tools/piper.bin dan models/id_ID-news_tts-medium.onnx"

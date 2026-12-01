@@ -4,100 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio Narasi Indonesia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='104' fill='%230C1425'/%3E%3Cg fill='%23D9A441'%3E%3Crect x='114' y='208' width='36' height='96' rx='18'/%3E%3Crect x='176' y='172' width='36' height='168' rx='18'/%3E%3Crect x='238' y='132' width='36' height='248' rx='18'/%3E%3Crect x='300' y='172' width='36' height='168' rx='18'/%3E%3Crect x='362' y='208' width='36' height='96' rx='18'/%3E%3C/g%3E%3C/svg%3E">
 <style>
+  @font-face{
+    font-family:"Montserrat";font-weight:800;font-display:swap;
+    src:url("/static/fonts/montserrat-800.woff2") format("woff2");
+  }
+  @font-face{
+    font-family:"Inter";font-weight:600;font-display:swap;
+    src:url("/static/fonts/inter-600.woff2") format("woff2");
+  }
+  @font-face{
+    font-family:"Inter";font-weight:700;font-display:swap;
+    src:url("/static/fonts/inter-700.woff2") format("woff2");
+  }
   :root{
-    --paper:#FAF6EF;
-    --card:#FFFFFF;
-    --ink:#1C1917;
-    --ink-soft:#57534E;
-    --line:#E3D9C6;
-    --accent:#9A3412;
-    --accent-dark:#7C2D12;
-    --ok:#166534;
-    --err:#B91C1C;
-    --radius:8px;
+    --bg:#0B1120;
+    --brand:#0C1425;
+    --panel:#131F38;
+    --line:#26324E;
+    --field:#0C1425;
+    --field-line:#33436A;
+    --ink:#F5F7FC;
+    --ink-soft:#B9C6DE;
+    --ink-mute:#9FB0CC;
+    --gold:#D9A441;
+    --gold-hover:#E8BC60;
+    --gold-press:#C1912F;
+    --gold-ink:#0C1425;
+    --disabled-bg:#2A3852;
+    --disabled-ink:#8FA1BD;
+    --ok:#4ADE80;
+    --err:#F87171;
+    --radius-panel:12px;
+    --radius-field:8px;
   }
   *{box-sizing:border-box}
   html{font-size:16px}
   body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    line-height:1.55;
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-weight:600;line-height:1.55;
   }
+  button,select,a,input[type="file"],input[type="range"]{cursor:pointer}
+  button:disabled{cursor:not-allowed}
   header{
-    border-bottom:2px solid var(--ink);
-    padding:20px 24px 16px;
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;
+    background:var(--brand);
+    border-bottom:2px solid var(--gold);
   }
+  .header-dalam{
+    max-width:1180px;margin:0 auto;padding:22px 24px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .header-dalam svg{flex:none}
   header h1{
-    margin:0;font-size:1.65rem;letter-spacing:-0.01em;
-    font-family:"Iowan Old",Palatino,Georgia,"Times New Roman",serif;font-weight:700;
+    margin:0;font-size:1.7rem;letter-spacing:-0.01em;line-height:1.2;
+    font-family:"Montserrat","Inter",sans-serif;font-weight:800;
   }
-  header p{margin:0;color:var(--ink-soft);font-size:0.95rem;max-width:56ch}
+  header p{margin:3px 0 0;color:var(--ink-soft);font-size:0.95rem;max-width:62ch}
   main{
-    max-width:1180px;margin:0 auto;padding:24px;
+    max-width:1180px;margin:0 auto;padding:28px 24px 8px;
     display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:start;
   }
-  @media (max-width:900px){ main{grid-template-columns:1fr} }
   section{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px 22px;margin-bottom:24px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-panel);
+    padding:22px 24px;margin-bottom:24px;
   }
   h2{
-    margin:0 0 4px;font-size:1.08rem;font-weight:700;
-    font-family:"Iowan Old",Palatino,Georgia,serif;
+    margin:0 0 4px;font-size:1.12rem;
+    font-family:"Montserrat","Inter",sans-serif;font-weight:800;
   }
-  h2 .no{color:var(--accent);margin-right:8px}
-  .hint{margin:0 0 14px;color:var(--ink-soft);font-size:0.9rem}
-  label{display:block;font-weight:600;font-size:0.9rem;margin:14px 0 6px}
+  h2 .no{color:var(--gold);margin-right:10px}
+  .hint{margin:0 0 14px;color:var(--ink-mute);font-size:0.9rem}
+  label{display:block;font-weight:600;font-size:0.92rem;margin:16px 0 6px}
   label:first-of-type{margin-top:0}
   textarea,input[type="text"],select{
-    width:100%;padding:10px 12px;border:1px solid #CFC4AC;border-radius:6px;
-    font:inherit;background:#FFFDF8;color:var(--ink);
+    width:100%;padding:11px 12px;border:1px solid var(--field-line);border-radius:var(--radius-field);
+    font:inherit;font-weight:600;background:var(--field);color:var(--ink);
   }
   textarea{min-height:220px;resize:vertical;line-height:1.6}
-  input[type="file"]{font:inherit;font-size:0.9rem}
-  input[type="range"]{width:100%}
+  ::placeholder{color:#7E8DB0}
+  input[type="file"]{font:inherit;font-size:0.9rem;color:var(--ink-soft);width:100%}
+  input[type="file"]::file-selector-button{
+    font:inherit;font-weight:600;color:var(--gold);background:var(--brand);
+    border:1px solid var(--gold);border-radius:6px;padding:8px 14px;margin-right:12px;cursor:pointer;
+  }
+  input[type="range"]{width:100%;accent-color:var(--gold);min-height:32px}
   .row{display:flex;gap:16px;flex-wrap:wrap}
   .row > div{flex:1 1 180px}
-  .meta{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:0.85rem;margin-top:6px}
+  .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-mute);font-size:0.85rem;margin-top:6px}
   button{
-    appearance:none;border:1px solid var(--accent-dark);background:var(--accent);color:#FFF;
-    font:inherit;font-weight:600;padding:11px 20px;border-radius:6px;cursor:pointer;margin-top:16px;
+    appearance:none;border:1px solid var(--gold);background:var(--gold);color:var(--gold-ink);
+    font:inherit;font-weight:700;padding:12px 22px;border-radius:var(--radius-field);
+    min-height:48px;margin-top:18px;
   }
-  button:hover{background:var(--accent-dark)}
-  button:disabled{background:#A8A29E;border-color:#A8A29E;cursor:wait}
-  button.secondary{background:transparent;color:var(--accent);border-color:var(--accent)}
-  button.secondary:hover{background:#FDF0E9}
-  :focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
-  .status{margin-top:14px;font-size:0.92rem;min-height:1.4em}
+  button:hover{background:var(--gold-hover);border-color:var(--gold-hover)}
+  button:active{background:var(--gold-press);border-color:var(--gold-press)}
+  button:disabled{background:var(--disabled-bg);border-color:var(--disabled-bg);color:var(--disabled-ink)}
+  button.secondary{background:transparent;color:var(--gold);border-color:var(--gold);margin-left:10px}
+  button.secondary:hover{background:rgba(217,164,65,0.12)}
+  button.secondary:active{background:rgba(217,164,65,0.22)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .status{margin:14px 0 0;font-size:0.92rem;min-height:1.4em}
   .status.err{color:var(--err)}
   .status.ok{color:var(--ok)}
-  audio,video{width:100%;margin-top:12px;border-radius:6px;background:#000}
-  audio{background:transparent}
+  audio,video{width:100%;margin-top:12px;border-radius:var(--radius-field)}
+  video{background:#000;border:1px solid var(--line)}
   .cues{
     margin-top:12px;max-height:260px;overflow:auto;border:1px solid var(--line);
-    border-radius:6px;padding:10px 14px;font-size:0.88rem;background:#FFFDF8;
+    border-radius:var(--radius-field);padding:10px 14px;font-size:0.88rem;background:var(--field);
   }
   .cues p{margin:0 0 8px}
-  .cues .t{color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-right:8px}
+  .cues .t{color:var(--ink-mute);font-variant-numeric:tabular-nums;margin-right:8px}
   .downloads{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .downloads a{
-    color:var(--accent);font-weight:600;font-size:0.92rem;
-    border:1px solid var(--accent);border-radius:6px;padding:8px 14px;text-decoration:none;
+    color:var(--gold);font-weight:600;font-size:0.92rem;
+    border:1px solid var(--gold);border-radius:var(--radius-field);padding:9px 16px;text-decoration:none;
   }
-  .downloads a:hover{background:#FDF0E9}
-  .empty{color:var(--ink-soft);font-size:0.92rem;border:1px dashed #CFC4AC;border-radius:6px;padding:16px;text-align:center}
+  .downloads a:hover{background:rgba(217,164,65,0.12)}
+  .downloads a:active{background:rgba(217,164,65,0.22)}
+  .empty{
+    color:var(--ink-mute);font-size:0.92rem;border:1px dashed var(--field-line);
+    border-radius:var(--radius-field);padding:18px;text-align:center;
+  }
   footer{
-    max-width:1180px;margin:0 auto;padding:0 24px 32px;color:var(--ink-soft);font-size:0.85rem;
+    max-width:1180px;margin:0 auto;padding:20px 24px 34px;
+    border-top:1px solid var(--line);color:var(--ink-mute);font-size:0.85rem;
   }
-  footer a{color:var(--accent)}
+  @media (prefers-reduced-motion: no-preference){
+    button,.downloads a,input[type="file"]::file-selector-button{
+      transition:background-color 120ms ease,border-color 120ms ease;
+    }
+  }
+  @media (max-width:900px){
+    main{grid-template-columns:1fr;padding:20px 16px 4px}
+    .header-dalam{padding:18px 16px}
+    header h1{font-size:1.45rem}
+    section{padding:18px 16px}
+    button.secondary{margin-left:0}
+    footer{padding:18px 16px 28px}
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Studio Narasi Indonesia</h1>
-  <p>Tempel naskah, dapatkan video vertikal bernarasi Bahasa Indonesia lengkap dengan subtitle. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
+  <div class="header-dalam">
+    <svg width="46" height="46" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#131F38"/><g fill="#D9A441"><rect x="114" y="208" width="36" height="96" rx="18"/><rect x="176" y="172" width="36" height="168" rx="18"/><rect x="238" y="132" width="36" height="248" rx="18"/><rect x="300" y="172" width="36" height="168" rx="18"/><rect x="362" y="208" width="36" height="96" rx="18"/></g></svg>
+    <div>
+      <h1>Studio Narasi Indonesia</h1>
+      <p>Tempel naskah, dapatkan video vertikal bernarasi Bahasa Indonesia lengkap dengan subtitle. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
+    </div>
+  </div>
 </header>
 
 <main>

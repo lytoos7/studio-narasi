@@ -14,7 +14,7 @@ Contoh hasil render dari naskah Krakatau di folder `examples/`:
 
 1. **Narasi**: naskah dibacakan oleh suara Bahasa Indonesia dari Piper TTS yang berjalan lokal dan luring, dengan tempo yang bisa diatur.
 2. **Subtitle**: suara narasi ditranskrip otomatis di komputer sendiri memakai Faster-Whisper, lalu disusun menjadi subtitle SRT dan subtitle terbakar di video.
-3. **Render**: FFmpeg merakit video vertikal: latar tema atau gambar sendiri, judul kait di layar, musik latar opsional, dan audio narasi yang dinormalisasi ke -14 LUFS.
+3. **Render**: FFmpeg merakit video vertikal: tujuh tema latar (dengan vignette halus dan grain tipis) atau gambar sendiri, judul kait di layar, bilah kemajuan tipis di tepi bawah yang melebar mengikuti waktu putar, musik latar opsional, dan audio narasi yang dinormalisasi ke -14 LUFS.
 
 Hasil yang bisa diunduh: MP3 narasi, berkas subtitle SRT, dan video MP4.
 
@@ -38,6 +38,26 @@ Windows: unduh repo ini, lalu klik dua kali `run.bat`. Pemakaian pertama memasan
 
 Buka `http://127.0.0.1:8000` di peramban. Pemakaian pertama memasang kebutuhan Python ke folder `.venv`, mengunduh aset suara lewat `scripts/ambil-aset.ps1` (Windows) atau `scripts/ambil-aset.sh` (Linux dan macOS), dan mengunduh model Whisper saat subtitle pertama dibuat.
 
+Bila ada tahap yang gagal, jalankan dulu pemeriksa sistem: `cek-sistem.bat` di Windows atau `./cek-sistem.sh` di Linux dan macOS. Pemeriksa itu melaporkan Python 3.10+, FFmpeg, folder `.venv`, biner Piper, dan model suara sebagai OK atau BELUM ADA, lengkap dengan satu petunjuk perbaikan untuk setiap yang kurang.
+
+## English quickstart
+
+1. Install Python 3.10 or newer from python.org (on Windows, tick "Add Python to PATH" during setup) and FFmpeg from ffmpeg.org.
+2. Clone or download this repository, then open its folder.
+3. Windows: double-click `run.bat`. Linux and macOS: run `./run.sh` from a terminal.
+4. Wait for the first run to finish: it installs the Python packages and downloads the voice assets (about 63 MB). The first subtitle job also downloads the Whisper model once (about 500 MB). Everything works offline after that.
+5. Open http://127.0.0.1:8000 in your browser, paste a script, and generate. If anything fails, run `cek-sistem.bat` or `./cek-sistem.sh` first.
+
+## Masalah umum
+
+- **Python tidak ditemukan**: pasang Python dari python.org, bukan Microsoft Store, dan centang "Add Python to PATH". Tutup lalu buka lagi jendela run setelah memasang.
+- **FFmpeg tidak ditemukan**: pasang FFmpeg dan pastikan perintah `ffmpeg` berjalan dari terminal. Di Windows, tambahkan folder `bin` dari paket rilis FFmpeg ke PATH, lalu buka lagi jendela run.
+- **Port 8000 sudah dipakai**: tutup jendela run Studio Narasi lain yang masih berjalan. Menutup jendela run menghentikan server dan membebaskan port 8000.
+- **Unduhan model suara tidak lengkap**: jalankan pemeriksa sistem. Bila baris model suara ditandai belum lengkap, hapus isi folder `models/` lalu jalankan lagi. Pengunduh memeriksa ukuran berkas (sekitar 63 MB) dan mengulang sekali secara otomatis.
+- **Piper tidak menghasilkan suara**: jalankan pemeriksa sistem dan pastikan biner Piper dan model suara berstatus OK. Pastikan juga teks naskah tidak kosong.
+- **Render pertama lambat**: wajar, Faster-Whisper berjalan di CPU dan pemakaian pertama mengunduh modelnya (sekitar 500 MB). Atur `SNI_WHISPER_MODEL=base` untuk subtitle yang lebih cepat dengan ketepatan sedikit lebih rendah.
+- **Lokasi hasil**: semua hasil (MP3, SRT, MP4) ada di folder `outputs/` dan di panel hasil halaman web.
+
 ## Pengaturan
 
 | Variabel lingkungan | Fungsi | Bawaan |
@@ -60,6 +80,8 @@ app/
 scripts/
   ambil-aset.sh      Unduh biner Piper dan model suara (Linux dan macOS)
   ambil-aset.ps1     Unduh biner Piper dan model suara (Windows)
+cek-sistem.bat       Pemeriksa sistem untuk Windows
+cek-sistem.sh        Pemeriksa sistem untuk Linux dan macOS
 docs/                Tangkapan layar dan pratinjau hasil
 examples/            Naskah contoh
 outputs/             Hasil kerja (tidak ikut Git)
@@ -76,7 +98,7 @@ Suara bawaan adalah `id_ID-news_tts-medium` dari katalog Piper (rhasspy/piper-vo
 
 - Suara bawaan hanya satu. Pilihan suara lain perlu mengganti berkas model secara manual.
 - Satu pekerjaan diproses dalam satu waktu antrean sederhana di memori; aplikasi ini ditujukan untuk pemakaian pribadi dan tim kecil, bukan server publik.
-- Judul kait dan tema latar masih sederhana; tidak ada penyunting garis waktu.
+- Tema latar berupa gradasi berwarna dengan vignette dan grain; belum ada penyunting garis waktu.
 
 ## Rencana pengembangan
 

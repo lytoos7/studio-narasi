@@ -15,6 +15,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .engines import narasi as narasi_engine
@@ -27,6 +28,7 @@ STATIC = Path(__file__).resolve().parent / "static"
 OUTPUTS.mkdir(exist_ok=True)
 
 app = FastAPI(title="Studio Narasi Indonesia", version="0.1.0")
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 _jobs: dict[str, dict] = {}
 

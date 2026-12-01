@@ -3,9 +3,32 @@ REM Jalankan Studio Narasi Indonesia di Windows.
 REM Pemakaian pertama: skrip ini membuat .venv dan memasang kebutuhan.
 cd /d "%~dp0"
 
+where python >nul 2>nul
+if errorlevel 1 goto :python_missing
+python --version >nul 2>nul
+if errorlevel 1 goto :python_missing
+
 if not exist .venv (
   python -m venv .venv
+  if errorlevel 1 (
+    echo Gagal membuat folder .venv.
+    echo Failed to create the .venv folder.
+    echo Pastikan Python terpasang lengkap, lalu jalankan lagi run.bat.
+    echo Make sure Python is fully installed, then run run.bat again.
+    pause
+    exit /b 1
+  )
   .venv\Scripts\pip install -r requirements.txt
+  if errorlevel 1 (
+    echo ============================================================
+    echo  Gagal memasang kebutuhan Python.
+    echo  Failed to install the Python packages.
+    echo  Periksa koneksi internet, lalu jalankan lagi run.bat.
+    echo  Check your internet connection, then run run.bat again.
+    echo ============================================================
+    pause
+    exit /b 1
+  )
 )
 
 set NEED_ASSETS=
@@ -20,6 +43,15 @@ if defined NEED_ASSETS (
   )
 )
 
+if not exist tools\piper\piper.exe (
+  echo Berkas tools\piper\piper.exe tidak ditemukan, unduhan aset Piper tidak lengkap.
+  echo The file tools\piper\piper.exe is missing, the Piper download was incomplete.
+  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
+  echo Run cek-sistem.bat to see which part is incomplete.
+  pause
+  exit /b 1
+)
+
 where ffmpeg >nul 2>nul
 if errorlevel 1 (
   echo FFmpeg belum terpasang. Unduh dari https://ffmpeg.org/download.html lalu coba lagi.
@@ -27,6 +59,27 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Studio Narasi Indonesia berjalan di http://127.0.0.1:8000
+echo ============================================================
+echo  Studio Narasi Indonesia berjalan.
+echo  Buka alamat ini di browser / Open this address in your browser:
+echo    http://127.0.0.1:8000
+echo  Tutup jendela ini untuk berhenti / Close this window to stop.
+echo ============================================================
 .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 pause
+exit /b 0
+
+:python_missing
+echo ============================================================
+echo  Python belum terpasang / Python is not installed
+echo ============================================================
+echo  Pasang Python 3.10 atau lebih baru dari:
+echo  Install Python 3.10 or newer from:
+echo    https://www.python.org/downloads/
+echo  Saat memasang, centang "Add Python to PATH".
+echo  During setup, tick "Add Python to PATH".
+echo  Setelah itu jalankan lagi run.bat ini.
+echo  After that, run this run.bat again.
+echo ============================================================
+pause
+exit /b 1
