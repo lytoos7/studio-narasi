@@ -82,12 +82,17 @@ def narrate(req: NarrateRequest):
     take_id = job_id
 
     def work(job):
-        job["step"] = "Membuat suara narasi"
+        job["step"] = "narrating"
         mp3 = OUTPUTS / f"{take_id}.mp3"
-        narasi_engine.synthesize(req.text, req.voice, req.rate, mp3)
+        narasi_engine.synthesize(
+            req.text, req.voice, req.rate, mp3,
+            progress=lambda step: job.__setitem__("step", step),
+        )
         duration = narasi_engine.probe_duration(mp3)
-        job["step"] = "Menyusun subtitle dari suara"
-        cues = subtitle_engine.build_cues(mp3)
+        job["step"] = "subtitling"
+        cues = subtitle_engine.build_cues(
+            mp3, language=narasi_engine.voice_language(req.voice)
+        )
         subtitle_engine.write_srt(cues, OUTPUTS / f"{take_id}.srt")
         subtitle_engine.write_ass(cues, OUTPUTS / f"{take_id}.ass")
         return {
@@ -111,17 +116,17 @@ async def render(
     music: UploadFile | None = File(None),
 ):
     if not re.fullmatch(r"[a-f0-9]{12}", take_id):
-        raise HTTPException(400, "take_id tidak sah.")
+        raise HTTPException(400, "take_id tidak sah. / Invalid take_id.")
     mp3 = OUTPUTS / f"{take_id}.mp3"
     ass = OUTPUTS / f"{take_id}.ass"
     if not mp3.exists() or not ass.exists():
-        raise HTTPException(404, "Hasil narasi tidak ditemukan. Buat narasi dulu.")
+        raise HTTPException(404, "Hasil narasi tidak ditemukan. Buat narasi dulu. / Narration not found. Create the narration first.")
 
     bg_path = None
     if bg_image is not None and bg_image.filename:
         suffix = Path(bg_image.filename).suffix.lower()
         if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
-            raise HTTPException(400, "Gambar latar harus JPG, PNG, atau WebP.")
+            raise HTTPException(400, "Gambar latar harus JPG, PNG, atau WebP. / The background image must be JPG, PNG, or WebP.")
         bg_path = OUTPUTS / f"{take_id}-bg{suffix}"
         bg_path.write_bytes(await bg_image.read())
 
@@ -129,7 +134,7 @@ async def render(
     if music is not None and music.filename:
         suffix = Path(music.filename).suffix.lower()
         if suffix not in {".mp3", ".wav", ".m4a", ".ogg"}:
-            raise HTTPException(400, "Musik harus MP3, WAV, M4A, atau OGG.")
+            raise HTTPException(400, "Musik harus MP3, WAV, M4A, atau OGG. / The music must be MP3, WAV, M4A, or OGG.")
         music_path = OUTPUTS / f"{take_id}-music{suffix}"
         music_path.write_bytes(await music.read())
 
@@ -137,7 +142,7 @@ async def render(
     out_mp4 = OUTPUTS / f"{take_id}-video.mp4"
 
     def work(job):
-        job["step"] = "Merender video"
+        job["step"] = "rendering"
         render_engine.render_video(
             mp3, ass, out_mp4,
             title=title, theme=theme,
@@ -153,17 +158,17 @@ async def render(
 def job_status(job_id: str):
     job = _jobs.get(job_id)
     if job is None:
-        raise HTTPException(404, "Pekerjaan tidak ditemukan.")
+        raise HTTPException(404, "Pekerjaan tidak ditemukan. / Job not found.")
     return job
 
 
 @app.get("/files/{name}")
 def files(name: str):
     if not re.fullmatch(r"[A-Za-z0-9._-]+", name):
-        raise HTTPException(400, "Nama berkas tidak sah.")
+        raise HTTPException(400, "Nama berkas tidak sah. / Invalid file name.")
     path = OUTPUTS / name
     if not path.exists() or not path.is_file():
-        raise HTTPException(404, "Berkas tidak ditemukan.")
+        raise HTTPException(404, "Berkas tidak ditemukan. / File not found.")
     return FileResponse(path)
 
 

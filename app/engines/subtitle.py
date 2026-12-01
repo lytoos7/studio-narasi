@@ -45,11 +45,15 @@ def _fmt_ass(seconds: float) -> str:
     return f"{h:d}:{m:02d}:{s:02d}.{cs:02d}"
 
 
-def build_cues(audio_path: Path) -> list[dict]:
-    """Transkrip audio lalu kelompokkan kata menjadi isyarat subtitle."""
+def build_cues(audio_path: Path, language: str = "id") -> list[dict]:
+    """Transkrip audio lalu kelompokkan kata menjadi isyarat subtitle.
+
+    `language` mengikuti bahasa suara narasi ("id" atau "en") agar
+    transkripsi Faster-Whisper memakai model bahasa yang benar.
+    """
     model = _get_model()
     segments, _info = model.transcribe(
-        str(audio_path), language="id", word_timestamps=True,
+        str(audio_path), language=language, word_timestamps=True,
         vad_filter=True,
     )
     cues: list[dict] = []

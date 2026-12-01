@@ -62,6 +62,13 @@
     font-family:"Montserrat","Inter",sans-serif;font-weight:800;
   }
   header p{margin:3px 0 0;color:var(--ink-soft);font-size:0.95rem;max-width:62ch}
+  .pilihan-bahasa{margin-left:auto;flex:none;text-align:right}
+  .pilihan-bahasa label{display:block;margin:0 0 5px;font-size:0.8rem;color:var(--ink-mute)}
+  .pilihan-bahasa select{
+    width:auto;padding:8px 10px;font-size:0.9rem;
+    border:1px solid var(--field-line);border-radius:var(--radius-field);
+    font:inherit;font-weight:600;background:var(--panel);color:var(--ink);
+  }
   main{
     max-width:1180px;margin:0 auto;padding:28px 24px 8px;
     display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:start;
@@ -152,7 +159,14 @@
     <svg width="46" height="46" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#131F38"/><g fill="#D9A441"><rect x="114" y="208" width="36" height="96" rx="18"/><rect x="176" y="172" width="36" height="168" rx="18"/><rect x="238" y="132" width="36" height="248" rx="18"/><rect x="300" y="172" width="36" height="168" rx="18"/><rect x="362" y="208" width="36" height="96" rx="18"/></g></svg>
     <div>
       <h1>Studio Narasi Indonesia</h1>
-      <p>Tempel naskah, dapatkan video vertikal bernarasi Bahasa Indonesia lengkap dengan subtitle. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
+      <p data-i18n="tagline">Tempel naskah, dapatkan video vertikal bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
+    </div>
+    <div class="pilihan-bahasa">
+      <label for="bahasa" data-i18n="lang_label">Bahasa</label>
+      <select id="bahasa">
+        <option value="id">Bahasa Indonesia</option>
+        <option value="en">English</option>
+      </select>
     </div>
   </div>
 </header>
@@ -160,34 +174,34 @@
 <main>
   <div>
     <section aria-labelledby="judul-naskah">
-      <h2 id="judul-naskah"><span class="no">1</span>Naskah</h2>
-      <p class="hint">Tulis atau tempel naskah Bahasa Indonesia. Satu video pendek biasanya 90 sampai 160 kata.</p>
-      <label for="naskah">Isi naskah</label>
-      <textarea id="naskah" placeholder="Contoh: Tahukah kamu, pada tahun 1883 Gunung Krakatau meletus begitu dahsyat hingga suaranya terdengar sampai Australia."></textarea>
+      <h2 id="judul-naskah"><span class="no">1</span><span data-i18n="sec_script">Naskah</span></h2>
+      <p class="hint" data-i18n="script_hint">Tulis atau tempel naskah dalam Bahasa Indonesia atau Inggris. Satu video pendek biasanya 90 sampai 160 kata.</p>
+      <label for="naskah" data-i18n="script_label">Isi naskah</label>
+      <textarea id="naskah" data-i18n-ph="script_placeholder" placeholder="Contoh: Tahukah kamu, pada tahun 1883 Gunung Krakatau meletus begitu dahsyat hingga suaranya terdengar sampai Australia."></textarea>
       <div class="meta"><span id="hitung">0 kata, 0 karakter</span><span id="perkiraan">Perkiraan durasi: 0 detik</span></div>
       <div class="row">
         <div>
-          <label for="suara">Suara narator</label>
+          <label for="suara" data-i18n="voice_label">Suara narator</label>
           <select id="suara"></select>
         </div>
         <div>
-          <label for="tempo">Tempo bicara: <span id="tempo-nilai">normal</span></label>
+          <label for="tempo"><span data-i18n="tempo_label">Tempo bicara</span>: <span id="tempo-nilai">normal</span></label>
           <input type="range" id="tempo" min="-30" max="30" step="5" value="0">
         </div>
       </div>
-      <button id="tombol-narasi" type="button">Buat narasi dan subtitle</button>
-      <button id="tombol-contoh" type="button" class="secondary">Muat naskah contoh</button>
+      <button id="tombol-narasi" type="button" data-i18n="btn_narrate">Buat narasi dan subtitle</button>
+      <button id="tombol-contoh" type="button" class="secondary" data-i18n="btn_example">Muat naskah contoh</button>
       <p class="status" id="status-narasi" aria-live="polite"></p>
     </section>
 
     <section aria-labelledby="judul-hasil">
-      <h2 id="judul-hasil"><span class="no">2</span>Hasil narasi</h2>
-      <div id="hasil-kosong" class="empty">Belum ada narasi. Hasil suara dan subtitle akan muncul di sini.</div>
+      <h2 id="judul-hasil"><span class="no">2</span><span data-i18n="sec_result">Hasil narasi</span></h2>
+      <div id="hasil-kosong" class="empty" data-i18n="result_empty">Belum ada narasi. Hasil suara dan subtitle akan muncul di sini.</div>
       <div id="hasil-isi" hidden>
         <audio id="pemutar" controls></audio>
         <div class="downloads">
-          <a id="unduh-mp3" href="#" download>Unduh MP3</a>
-          <a id="unduh-srt" href="#" download>Unduh subtitle SRT</a>
+          <a id="unduh-mp3" href="#" download data-i18n="dl_mp3">Unduh MP3</a>
+          <a id="unduh-srt" href="#" download data-i18n="dl_srt">Unduh subtitle SRT</a>
         </div>
         <div class="cues" id="daftar-cue"></div>
       </div>
@@ -196,69 +210,209 @@
 
   <div>
     <section aria-labelledby="judul-video">
-      <h2 id="judul-video"><span class="no">3</span>Video vertikal</h2>
-      <p class="hint">Narasi dan subtitle dirakit menjadi video 1080 x 1920, siap untuk Reels, Shorts, dan TikTok.</p>
-      <label for="judul-video-teks">Judul kait di layar (boleh kosong)</label>
-      <input type="text" id="judul-video-teks" maxlength="90" placeholder="Contoh: Letusan Terdahsyat dalam Sejarah">
-      <label for="tema">Tema latar</label>
+      <h2 id="judul-video"><span class="no">3</span><span data-i18n="sec_video">Video vertikal</span></h2>
+      <p class="hint" data-i18n="video_hint">Narasi dan subtitle dirakit menjadi video 1080 x 1920, siap untuk Reels, Shorts, dan TikTok.</p>
+      <label for="judul-video-teks" data-i18n="title_label">Judul kait di layar (boleh kosong)</label>
+      <input type="text" id="judul-video-teks" maxlength="90" data-i18n-ph="title_placeholder" placeholder="Contoh: Letusan Terdahsyat dalam Sejarah">
+      <label for="tema" data-i18n="theme_label">Tema latar</label>
       <select id="tema"></select>
-      <label for="gambar">Gambar latar (opsional, JPG atau PNG)</label>
+      <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG atau PNG)</label>
       <input type="file" id="gambar" accept=".jpg,.jpeg,.png,.webp">
-      <label for="musik">Musik latar (opsional, MP3 atau WAV)</label>
+      <label for="musik" data-i18n="music_label">Musik latar (opsional, MP3 atau WAV)</label>
       <input type="file" id="musik" accept=".mp3,.wav,.m4a,.ogg">
-      <button id="tombol-render" type="button" disabled>Render video</button>
+      <button id="tombol-render" type="button" disabled data-i18n="btn_render">Render video</button>
       <p class="status" id="status-render" aria-live="polite"></p>
-      <div id="video-kosong" class="empty">Video hasil render akan muncul di sini.</div>
+      <div id="video-kosong" class="empty" data-i18n="video_empty">Video hasil render akan muncul di sini.</div>
       <div id="video-isi" hidden>
         <video id="pemutar-video" controls playsinline></video>
-        <div class="downloads"><a id="unduh-video" href="#" download>Unduh MP4</a></div>
+        <div class="downloads"><a id="unduh-video" href="#" download data-i18n="dl_mp4">Unduh MP4</a></div>
       </div>
     </section>
   </div>
 </main>
 
-<footer>
-  Studio Narasi Indonesia adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos.
-  Suara bawaan dibuat lokal oleh Piper TTS (suara Bahasa Indonesia, tanpa internet), subtitle dibuat lokal oleh Faster-Whisper, video dirakit oleh FFmpeg.
-</footer>
+<footer data-i18n="footer">Studio Narasi Indonesia adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet), subtitle dibuat lokal oleh Faster-Whisper, video dirakit oleh FFmpeg.</footer>
 
 <script>
 const $ = (id) => document.getElementById(id);
 let takeId = null;
+let daftarTema = [];
 
-const CONTOH = "Tahukah kamu, Gunung Krakatau pernah meletus begitu dahsyat hingga suaranya terdengar sampai ke Australia, sejauh tiga ribu kilometer. Letusan tahun 1883 itu menghancurkan sebagian besar pulau, memicu tsunami setinggi tiga puluh meter, dan menurunkan suhu bumi selama bertahun-tahun. Dari sisa letusan itu lahir gunung baru yang kita kenal sebagai Anak Krakatau.";
+const I18N = {
+  id: {
+    tagline: "Tempel naskah, dapatkan video vertikal bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.",
+    lang_label: "Bahasa",
+    sec_script: "Naskah",
+    script_hint: "Tulis atau tempel naskah dalam Bahasa Indonesia atau Inggris. Satu video pendek biasanya 90 sampai 160 kata.",
+    script_label: "Isi naskah",
+    script_placeholder: "Contoh: Tahukah kamu, pada tahun 1883 Gunung Krakatau meletus begitu dahsyat hingga suaranya terdengar sampai Australia.",
+    voice_label: "Suara narator",
+    tempo_label: "Tempo bicara",
+    tempo_normal: "normal",
+    btn_narrate: "Buat narasi dan subtitle",
+    btn_example: "Muat naskah contoh",
+    sec_result: "Hasil narasi",
+    result_empty: "Belum ada narasi. Hasil suara dan subtitle akan muncul di sini.",
+    dl_mp3: "Unduh MP3",
+    dl_srt: "Unduh subtitle SRT",
+    sec_video: "Video vertikal",
+    video_hint: "Narasi dan subtitle dirakit menjadi video 1080 x 1920, siap untuk Reels, Shorts, dan TikTok.",
+    title_label: "Judul kait di layar (boleh kosong)",
+    title_placeholder: "Contoh: Letusan Terdahsyat dalam Sejarah",
+    theme_label: "Tema latar",
+    bg_label: "Gambar latar (opsional, JPG atau PNG)",
+    music_label: "Musik latar (opsional, MP3 atau WAV)",
+    btn_render: "Render video",
+    video_empty: "Video hasil render akan muncul di sini.",
+    dl_mp4: "Unduh MP4",
+    footer: "Studio Narasi Indonesia adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet), subtitle dibuat lokal oleh Faster-Whisper, video dirakit oleh FFmpeg.",
+    count: "{kata} kata, {karakter} karakter",
+    estimate: "Perkiraan durasi: {detik} detik",
+    working: "Sedang bekerja...",
+    failed: "Gagal: ",
+    empty_script: "Naskahnya masih kosong.",
+    server_reject: "Server menolak permintaan (kode {kode}).",
+    generic_error: "Terjadi kesalahan.",
+    narrate_done: "Selesai. Durasi narasi {durasi} detik, {jumlah} baris subtitle.",
+    need_narration: "Buat narasi dulu.",
+    render_done: "Video selesai dirender.",
+    step_narrating: "Membuat suara narasi",
+    step_downloading_voice: "Mengunduh model suara Inggris (sekitar 63 MB)",
+    step_subtitling: "Menyusun subtitle dari suara",
+    step_rendering: "Merender video",
+    themes: {
+      tinta: "Tinta (hitam hangat)", kertas: "Kertas (terang)", hutan: "Hutan (hijau tua)",
+      laut: "Laut (biru tua)", bara: "Bara (merah tua)", samudra: "Samudra (teal tua)",
+      malam: "Malam (ungu malam)"
+    }
+  },
+  en: {
+    tagline: "Paste a script, get a narrated vertical video with subtitles, in Indonesian or English. Free, no API key, runs on your own computer.",
+    lang_label: "Language",
+    sec_script: "Script",
+    script_hint: "Write or paste a script in Indonesian or English. A short video usually takes 90 to 160 words.",
+    script_label: "Script text",
+    script_placeholder: "Example: Did you know that in 1883 Mount Krakatoa erupted so violently that the sound was heard all the way in Australia?",
+    voice_label: "Narrator voice",
+    tempo_label: "Speaking tempo",
+    tempo_normal: "normal",
+    btn_narrate: "Create narration and subtitles",
+    btn_example: "Load example script",
+    sec_result: "Narration result",
+    result_empty: "No narration yet. The audio and subtitle results will appear here.",
+    dl_mp3: "Download MP3",
+    dl_srt: "Download SRT subtitles",
+    sec_video: "Vertical video",
+    video_hint: "The narration and subtitles are assembled into a 1080 x 1920 video, ready for Reels, Shorts, and TikTok.",
+    title_label: "On-screen hook title (optional)",
+    title_placeholder: "Example: The Loudest Eruption in History",
+    theme_label: "Background theme",
+    bg_label: "Background image (optional, JPG or PNG)",
+    music_label: "Background music (optional, MP3 or WAV)",
+    btn_render: "Render video",
+    video_empty: "The rendered video will appear here.",
+    dl_mp4: "Download MP4",
+    footer: "Studio Narasi Indonesia is free software under the MIT license, made by Lytoos. Voices are generated locally by Piper TTS (Indonesian and English, no internet), subtitles are generated locally by Faster-Whisper, and videos are assembled by FFmpeg.",
+    count: "{kata} words, {karakter} characters",
+    estimate: "Estimated duration: {detik} seconds",
+    working: "Working...",
+    failed: "Failed: ",
+    empty_script: "The script is still empty.",
+    server_reject: "The server rejected the request (code {kode}).",
+    generic_error: "Something went wrong.",
+    narrate_done: "Done. The narration is {durasi} seconds long, with {jumlah} subtitle lines.",
+    need_narration: "Create the narration first.",
+    render_done: "The video has finished rendering.",
+    step_narrating: "Creating the narration voice",
+    step_downloading_voice: "Downloading the English voice model (about 63 MB)",
+    step_subtitling: "Building subtitles from the audio",
+    step_rendering: "Rendering the video",
+    themes: {
+      tinta: "Ink (warm black)", kertas: "Paper (light)", hutan: "Forest (dark green)",
+      laut: "Sea (dark blue)", bara: "Ember (dark red)", samudra: "Ocean (dark teal)",
+      malam: "Night (purple night)"
+    }
+  }
+};
+
+const CONTOH = {
+  id: "Tahukah kamu, Gunung Krakatau pernah meletus begitu dahsyat hingga suaranya terdengar sampai ke Australia, sejauh tiga ribu kilometer. Letusan tahun 1883 itu menghancurkan sebagian besar pulau, memicu tsunami setinggi tiga puluh meter, dan menurunkan suhu bumi selama bertahun-tahun. Dari sisa letusan itu lahir gunung baru yang kita kenal sebagai Anak Krakatau.",
+  en: "Did you know that Mount Krakatoa once erupted so violently that its sound was heard as far away as Australia, three thousand kilometers across the ocean? The eruption of 1883 destroyed most of the island, triggered a tsunami thirty meters high, and cooled the Earth for years. From its remains a new volcano rose, the one we now know as Anak Krakatau."
+};
+
+let bahasa = (() => {
+  const dariUrl = new URLSearchParams(location.search).get("lang");
+  if (dariUrl === "en" || dariUrl === "id") return dariUrl;
+  const tersimpan = localStorage.getItem("sni-lang");
+  return tersimpan === "en" ? "en" : "id";
+})();
+
+function t(kunci, isi) {
+  let teks = (I18N[bahasa] && I18N[bahasa][kunci]) || I18N.id[kunci] || kunci;
+  if (isi) for (const k in isi) teks = teks.replace("{" + k + "}", isi[k]);
+  return teks;
+}
+
+function labelTema(tema) {
+  const peta = I18N[bahasa].themes || {};
+  return peta[tema.id] || tema.label;
+}
+
+function gambarTema() {
+  const terpilih = $("tema").value;
+  $("tema").innerHTML = daftarTema.map(x =>
+    '<option value="' + x.id + '"' + (x.id === terpilih ? " selected" : "") + ">" + labelTema(x) + "</option>"
+  ).join("");
+}
+
+function terapkanBahasa() {
+  document.documentElement.lang = bahasa;
+  $("bahasa").value = bahasa;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  gambarTema();
+  hitung();
+}
 
 function hitung() {
   const teks = $("naskah").value;
   const kata = teks.trim() ? teks.trim().split(/\s+/).length : 0;
-  $("hitung").textContent = kata + " kata, " + teks.length + " karakter";
+  $("hitung").textContent = t("count", {kata: kata, karakter: teks.length});
   const detik = Math.round((kata / 2.4) * (100 / (100 + Number($("tempo").value))));
-  $("perkiraan").textContent = "Perkiraan durasi: " + detik + " detik";
-  const t = Number($("tempo").value);
-  $("tempo-nilai").textContent = t === 0 ? "normal" : (t > 0 ? "+" + t + "% lebih cepat" : t + "% lebih lambat");
+  $("perkiraan").textContent = t("estimate", {detik: detik});
+  const nilai = Number($("tempo").value);
+  if (nilai === 0) $("tempo-nilai").textContent = t("tempo_normal");
+  else if (bahasa === "en") $("tempo-nilai").textContent = nilai > 0 ? "+" + nilai + "% faster" : Math.abs(nilai) + "% slower";
+  else $("tempo-nilai").textContent = nilai > 0 ? "+" + nilai + "% lebih cepat" : nilai + "% lebih lambat";
 }
 
 async function muatPilihan() {
   const suara = await (await fetch("/api/voices")).json();
   $("suara").innerHTML = suara.voices.map(v => '<option value="' + v.id + '">' + v.label + "</option>").join("");
   const tema = await (await fetch("/api/themes")).json();
-  $("tema").innerHTML = tema.themes.map(t => '<option value="' + t.id + '">' + t.label + "</option>").join("");
+  daftarTema = tema.themes;
+  gambarTema();
 }
 
 async function tungguPekerjaan(jobId, statusEl) {
   for (;;) {
     const job = await (await fetch("/api/jobs/" + jobId)).json();
     if (job.status === "running" || job.status === "queued") {
-      statusEl.textContent = job.step ? job.step + "..." : "Sedang bekerja...";
+      statusEl.textContent = job.step ? t("step_" + job.step) + "..." : t("working");
       await new Promise(r => setTimeout(r, 1500));
       continue;
     }
-    if (job.status === "error") throw new Error(job.error || "Terjadi kesalahan.");
+    if (job.status === "error") throw new Error(job.error || t("generic_error"));
     return job.result;
   }
 }
 
-$("tombol-contoh").addEventListener("click", () => { $("naskah").value = CONTOH; hitung(); });
+$("bahasa").addEventListener("change", () => {
+  bahasa = $("bahasa").value === "en" ? "en" : "id";
+  localStorage.setItem("sni-lang", bahasa);
+  terapkanBahasa();
+});
+$("tombol-contoh").addEventListener("click", () => { $("naskah").value = CONTOH[bahasa]; hitung(); });
 $("naskah").addEventListener("input", hitung);
 $("tempo").addEventListener("input", hitung);
 
@@ -266,14 +420,14 @@ $("tombol-narasi").addEventListener("click", async () => {
   const status = $("status-narasi");
   const tombol = $("tombol-narasi");
   status.className = "status";
-  if (!$("naskah").value.trim()) { status.textContent = "Naskahnya masih kosong."; status.classList.add("err"); return; }
+  if (!$("naskah").value.trim()) { status.textContent = t("empty_script"); status.classList.add("err"); return; }
   tombol.disabled = true;
   try {
     const res = await fetch("/api/narrate", {
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({ text: $("naskah").value, voice: $("suara").value, rate: Number($("tempo").value) })
     });
-    if (!res.ok) throw new Error("Server menolak permintaan (kode " + res.status + ").");
+    if (!res.ok) throw new Error(t("server_reject", {kode: res.status}));
     const { job_id } = await res.json();
     const hasil = await tungguPekerjaan(job_id, status);
     takeId = hasil.take_id;
@@ -285,11 +439,11 @@ $("tombol-narasi").addEventListener("click", async () => {
     $("daftar-cue").innerHTML = hasil.cues.map(c =>
       '<p><span class="t">' + c.start.toFixed(1) + "s</span>" + c.text.replace(/</g, "&lt;") + "</p>"
     ).join("");
-    status.textContent = "Selesai. Durasi narasi " + hasil.duration + " detik, " + hasil.cues.length + " baris subtitle.";
+    status.textContent = t("narrate_done", {durasi: hasil.duration, jumlah: hasil.cues.length});
     status.classList.add("ok");
     $("tombol-render").disabled = false;
   } catch (e) {
-    status.textContent = "Gagal: " + e.message;
+    status.textContent = t("failed") + e.message;
     status.classList.add("err");
   } finally {
     tombol.disabled = false;
@@ -300,7 +454,7 @@ $("tombol-render").addEventListener("click", async () => {
   const status = $("status-render");
   const tombol = $("tombol-render");
   status.className = "status";
-  if (!takeId) { status.textContent = "Buat narasi dulu."; status.classList.add("err"); return; }
+  if (!takeId) { status.textContent = t("need_narration"); status.classList.add("err"); return; }
   tombol.disabled = true;
   try {
     const form = new FormData();
@@ -312,7 +466,7 @@ $("tombol-render").addEventListener("click", async () => {
     const res = await fetch("/api/render", { method: "POST", body: form });
     if (!res.ok) {
       const pesan = await res.json().catch(() => null);
-      throw new Error((pesan && pesan.detail) || ("Server menolak permintaan (kode " + res.status + ")."));
+      throw new Error((pesan && pesan.detail) || t("server_reject", {kode: res.status}));
     }
     const { job_id } = await res.json();
     const hasil = await tungguPekerjaan(job_id, status);
@@ -320,10 +474,10 @@ $("tombol-render").addEventListener("click", async () => {
     $("video-isi").hidden = false;
     $("pemutar-video").src = hasil.video_url;
     $("unduh-video").href = hasil.video_url;
-    status.textContent = "Video selesai dirender.";
+    status.textContent = t("render_done");
     status.classList.add("ok");
   } catch (e) {
-    status.textContent = "Gagal: " + e.message;
+    status.textContent = t("failed") + e.message;
     status.classList.add("err");
   } finally {
     tombol.disabled = false;
@@ -331,7 +485,7 @@ $("tombol-render").addEventListener("click", async () => {
 });
 
 muatPilihan();
-hitung();
+terapkanBahasa();
 </script>
 </body>
 </html>

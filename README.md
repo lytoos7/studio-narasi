@@ -12,8 +12,8 @@ Contoh hasil render dari naskah Krakatau di folder `examples/`:
 
 ## Cara kerja
 
-1. **Narasi**: naskah dibacakan oleh suara Bahasa Indonesia dari Piper TTS yang berjalan lokal dan luring, dengan tempo yang bisa diatur.
-2. **Subtitle**: suara narasi ditranskrip otomatis di komputer sendiri memakai Faster-Whisper, lalu disusun menjadi subtitle SRT dan subtitle terbakar di video.
+1. **Narasi**: naskah dibacakan oleh suara Piper TTS yang berjalan lokal dan luring, dengan tempo yang bisa diatur. Ada dua pilihan suara: Pembaca Berita Bahasa Indonesia (bawaan) dan English Narrator berbahasa Inggris (opsional, modelnya diunduh otomatis saat pertama kali dipilih). Antarmuka web tersedia dalam Bahasa Indonesia dan English, dapat diganti dari pilihan bahasa di bagian atas halaman.
+2. **Subtitle**: suara narasi ditranskrip otomatis di komputer sendiri memakai Faster-Whisper dengan bahasa yang mengikuti suara narasi (Bahasa Indonesia atau Inggris), lalu disusun menjadi subtitle SRT dan subtitle terbakar di video.
 3. **Render**: FFmpeg merakit video vertikal: tujuh tema latar (dengan vignette halus dan grain tipis) atau gambar sendiri, judul kait di layar, bilah kemajuan tipis di tepi bawah yang melebar mengikuti waktu putar, musik latar opsional, dan audio narasi yang dinormalisasi ke -14 LUFS.
 
 Hasil yang bisa diunduh: MP3 narasi, berkas subtitle SRT, dan video MP4.
@@ -92,11 +92,15 @@ Mesin narasi dirancang agar mudah diganti: modul baru di `app/engines/` cukup me
 
 ## Tentang suara
 
-Suara bawaan adalah `id_ID-news_tts-medium` dari katalog Piper (rhasspy/piper-voices), suara pembaca berita Bahasa Indonesia. Kualitasnya di bawah suara neural daring seperti Edge-TTS, tetapi sepenuhnya lokal: tanpa internet, tanpa antrean server, dan tanpa batas jumlah video. Ganti berkas model di folder `models/` dengan suara Piper Bahasa Indonesia lain bila ingin karakter suara berbeda.
+Suara bawaan adalah `id_ID-news_tts-medium` dari katalog Piper (rhasspy/piper-voices), suara pembaca berita Bahasa Indonesia. Kualitasnya di bawah suara neural daring seperti Edge-TTS, tetapi sepenuhnya lokal: tanpa internet, tanpa antrean server, dan tanpa batas jumlah video.
+
+Satu suara lagi tersedia sebagai pilihan: `en_US-lessac-medium`, narator berbahasa Inggris (AS). Suara ini opsional dan malas (lazy): modelnya (sekitar 63 MB) tidak ikut unduhan pemakaian pertama, melainkan diunduh oleh aplikasi sendiri saat suara Inggris pertama kali dipilih, lengkap dengan pemeriksaan ukuran berkas. Setelah terunduh, suara Inggris berjalan luring sama seperti suara bawaan. Subtitle otomatis mengikuti bahasa suara yang dipilih.
+
+Ganti berkas model di folder `models/` dengan suara Piper lain bila ingin karakter suara berbeda.
 
 ## Batasan saat ini
 
-- Suara bawaan hanya satu. Pilihan suara lain perlu mengganti berkas model secara manual.
+- Suara bawaan dua pilihan: Bahasa Indonesia dan Inggris (AS). Suara Piper lain perlu mengganti berkas model secara manual.
 - Satu pekerjaan diproses dalam satu waktu antrean sederhana di memori; aplikasi ini ditujukan untuk pemakaian pribadi dan tim kecil, bukan server publik.
 - Tema latar berupa gradasi berwarna dengan vignette dan grain; belum ada penyunting garis waktu.
 
@@ -117,4 +121,4 @@ Dibuat oleh [Lytoos](https://github.com/LYTOOS).
 
 ## English summary
 
-Studio Narasi Indonesia is a free, fully local web app that turns an Indonesian script into a narrated vertical video (1080 x 1920) with automatic subtitles. Narration runs offline with Piper TTS (Indonesian voice id_ID-news_tts-medium), transcription runs locally with Faster-Whisper, and FFmpeg assembles the final MP4. No account, no API key, MIT licensed.
+Studio Narasi Indonesia is a free, fully local web app that turns a script into a narrated vertical video (1080 x 1920) with automatic subtitles. Narration runs offline with Piper TTS: the Indonesian voice id_ID-news_tts-medium is built in, and an optional US English voice (en_US-lessac-medium) downloads itself the first time it is selected. Subtitles follow the narration language and are transcribed locally with Faster-Whisper, and FFmpeg assembles the final MP4. The web interface speaks Indonesian and English. No account, no API key, MIT licensed.
