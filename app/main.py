@@ -8,6 +8,7 @@ dapat ditanya lewat /api/jobs/<id>.
 
 from __future__ import annotations
 
+import json
 import re
 import threading
 import uuid
@@ -54,6 +55,9 @@ class NarrateRequest(BaseModel):
     text: str
     voice: str = "piper-id-news"
     rate: int = 0
+    # Tingkat ketepatan subtitle: fast (Whisper base), balanced (small,
+    # bawaan), best (medium). SNI_WHISPER_MODEL tetap menang bila diatur.
+    accuracy: str = "balanced"
 
 
 @app.get("/api/health")
@@ -78,6 +82,12 @@ def themes():
 
 @app.post("/api/narrate")
 def narrate(req: NarrateRequest):
+    if req.accuracy not in subtitle_engine.ACCURACY_LEVELS:
+        raise HTTPException(
+            400,
+            "Tingkat ketepatan tidak dikenal. Pilih fast, balanced, atau best. / "
+            "Unknown accuracy level. Choose fast, balanced, or best.",
+        )
     job_id = _new_job("narasi")
     take_id = job_id
 
@@ -91,10 +101,17 @@ def narrate(req: NarrateRequest):
         duration = narasi_engine.probe_duration(mp3)
         job["step"] = "subtitling"
         cues = subtitle_engine.build_cues(
-            mp3, language=narasi_engine.voice_language(req.voice)
+            mp3,
+            language=narasi_engine.voice_language(req.voice),
+            model_size=subtitle_engine.ACCURACY_LEVELS[req.accuracy],
         )
         subtitle_engine.write_srt(cues, OUTPUTS / f"{take_id}.srt")
         subtitle_engine.write_ass(cues, OUTPUTS / f"{take_id}.ass")
+        # Simpan isyarat apa adanya agar tahap render dapat menulis ulang
+        # ASS sesuai format video yang dipilih (9:16 atau 16:9).
+        (OUTPUTS / f"{take_id}.cues.json").write_text(
+            json.dumps(cues), encoding="utf-8"
+        )
         return {
             "take_id": take_id,
             "audio_url": f"/files/{take_id}.mp3",
@@ -112,15 +129,27 @@ async def render(
     take_id: str = Form(...),
     title: str = Form(""),
     theme: str = Form("tinta"),
+    format: str = Form("9:16"),
     bg_image: UploadFile | None = File(None),
     music: UploadFile | None = File(None),
 ):
     if not re.fullmatch(r"[a-f0-9]{12}", take_id):
         raise HTTPException(400, "take_id tidak sah. / Invalid take_id.")
+    if format not in render_engine.FORMATS:
+        raise HTTPException(400, "Format tidak dikenal. Pilih 9:16 atau 16:9. / Unknown format. Choose 9:16 or 16:9.")
     mp3 = OUTPUTS / f"{take_id}.mp3"
     ass = OUTPUTS / f"{take_id}.ass"
     if not mp3.exists() or not ass.exists():
         raise HTTPException(404, "Hasil narasi tidak ditemukan. Buat narasi dulu. / Narration not found. Create the narration first.")
+
+    # Tulis ulang ASS dari isyarat tersimpan agar tata letaknya mengikuti
+    # format yang dipilih. Take lama tanpa berkas isyarat memakai ASS
+    # bawaan 9:16 apa adanya.
+    cues_path = OUTPUTS / f"{take_id}.cues.json"
+    if cues_path.exists():
+        cues = json.loads(cues_path.read_text(encoding="utf-8"))
+        ass = OUTPUTS / f"{take_id}-{format.replace(':', 'x')}.ass"
+        subtitle_engine.write_ass(cues, ass, fmt=format)
 
     bg_path = None
     if bg_image is not None and bg_image.filename:
@@ -147,6 +176,7 @@ async def render(
             mp3, ass, out_mp4,
             title=title, theme=theme,
             bg_image=bg_path, music=music_path,
+            fmt=format,
         )
         return {"video_url": f"/files/{take_id}-video.mp4"}
 

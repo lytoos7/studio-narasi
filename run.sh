@@ -20,7 +20,13 @@ if [ ! -d .venv ]; then
 fi
 
 if [ ! -f tools/piper.bin ] || [ ! -f models/id_ID-news_tts-medium.onnx ]; then
-  bash scripts/ambil-aset.sh
+  bash scripts/ambil-aset.sh || true
+fi
+
+# Cadangan lintas platform: bila model suara masih belum ada, coba
+# pengunduh Python murni (urllib) sebelum menyerah.
+if [ ! -f models/id_ID-news_tts-medium.onnx ] && command -v python3 >/dev/null 2>&1; then
+  python3 scripts/ambil-aset.py || true
 fi
 
 if [ ! -f tools/piper.bin ]; then

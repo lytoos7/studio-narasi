@@ -43,6 +43,16 @@ if defined NEED_ASSETS (
   )
 )
 
+REM Cadangan lintas platform: bila model suara masih belum ada, coba
+REM pengunduh Python murni dari .venv.
+REM Cross-platform fallback: if the voice model is still missing, try
+REM the pure Python downloader from .venv.
+if not exist models\id_ID-news_tts-medium.onnx (
+  if exist .venv\Scripts\python.exe (
+    .venv\Scripts\python scripts\ambil-aset.py
+  )
+)
+
 if not exist tools\piper\piper.exe (
   echo Berkas tools\piper\piper.exe tidak ditemukan, unduhan aset Piper tidak lengkap.
   echo The file tools\piper\piper.exe is missing, the Piper download was incomplete.

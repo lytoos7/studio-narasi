@@ -2,20 +2,22 @@
 
 Piper dipilih sebagai mesin bawaan karena benar-benar lokal dan luring:
 tidak ada kunci API, tidak ada biaya, tidak ada data yang keluar dari
-komputer pengguna. Dua suara tersedia:
+komputer pengguna. Tiga suara tersedia:
 
 - Bahasa Indonesia: id_ID-news_tts-medium dari katalog suara Piper
   (rhasspy/piper-voices). Ikut diunduh saat pemakaian pertama oleh
   `scripts/ambil-aset.sh` / `scripts/ambil-aset.ps1`.
-- Inggris (AS): en_US-lessac-medium dari katalog yang sama. Opsional dan
-  malas (lazy): berkasnya baru diunduh oleh aplikasi sendiri saat suara
-  ini pertama kali dipilih, jadi paket dasar tetap ramping.
+- Inggris (AS): en_US-lessac-medium dan en_US-amy-medium dari katalog
+  yang sama. Keduanya opsional dan malas (lazy): berkasnya baru diunduh
+  oleh aplikasi sendiri saat suara itu pertama kali dipilih, jadi paket
+  dasar tetap ramping.
 
 Kebutuhan berkas (tidak ikut Git karena ukurannya besar):
 
 - tools/piper.bin            biner Piper (dan folder espeak-ng-data di sisinya)
 - models/id_ID-news_tts-medium.onnx (+ .onnx.json)
 - models/en_US-lessac-medium.onnx (+ .onnx.json), diunduh saat dibutuhkan
+- models/en_US-amy-medium.onnx (+ .onnx.json), diunduh saat dibutuhkan
 
 Kontrak modul ini sama dengan mesin narasi mana pun di aplikasi ini:
 `VOICES`, `synthesize(text, voice, rate_percent, out_path)`, dan
@@ -67,6 +69,12 @@ VOICES = [
         "gender": "netral",
         "lang": "en",
     },
+    {
+        "id": "piper-en-amy",
+        "label": "English Narrator, Female (Piper, US English)",
+        "gender": "perempuan",
+        "lang": "en",
+    },
 ]
 
 # Berkas model per suara. Suara malas (lazy) tidak ikut unduhan pemakaian
@@ -83,6 +91,22 @@ _VOICE_FILES = {
         "url_base": (
             "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
             "en/en_US/lessac/medium"
+        ),
+    },
+    # Amy di cabang utama piper-voices sudah dilatih ulang dengan Piper
+    # yang lebih baru: konfigurasinya memakai simbol diftong banyak
+    # codepoint (aɪ, aʊ, ...) yang tidak dapat dimuat biner Piper 1.2
+    # bawaan paket ini (proses berhenti dengan galat phoneme). Karena itu
+    # URL dipaku ke revisi terakhir yang masih memakai konfigurasi klasik
+    # satu codepoint, generasi yang sama dengan Lessac, dan pasangan
+    # model + konfigurasi pada revisi itu terverifikasi cocok.
+    "piper-en-amy": {
+        "model": "en_US-amy-medium.onnx",
+        "lazy": True,
+        "url_base": (
+            "https://huggingface.co/rhasspy/piper-voices/resolve/"
+            "e70533d22ac02da609b7427dd1a8bd5349295e98/"
+            "en/en_US/amy/medium"
         ),
     },
 }
@@ -150,7 +174,7 @@ def _split_chunks(text: str, limit: int = 700) -> list[str]:
 
 def _download_file(url: str, dest: Path) -> None:
     """Unduh satu berkas: urllib lebih dulu, curl atau wget sebagai cadangan."""
-    request = urllib.request.Request(url, headers={"User-Agent": "StudioNarasi/1.2"})
+    request = urllib.request.Request(url, headers={"User-Agent": "StudioNarasi/1.3"})
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
             with open(dest, "wb") as fh:

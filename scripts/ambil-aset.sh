@@ -43,6 +43,13 @@ download_voice() {
   curl -sL -o "$MODEL.json" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
 }
 
+# Bila Python tersedia, pengunduh Python lintas platform
+# (scripts/ambil-aset.py) mengurus model lebih dulu; unduhan curl di
+# bawah ini menjadi cadangannya.
+if ! voice_ok && command -v python3 >/dev/null 2>&1 && [ -f scripts/ambil-aset.py ]; then
+  python3 scripts/ambil-aset.py || true
+fi
+
 # Unduhan model diverifikasi ukurannya dan diulang sekali bila tidak lengkap.
 if ! voice_ok; then
   echo "Mengunduh suara Bahasa Indonesia (sekitar 63 MB)..."

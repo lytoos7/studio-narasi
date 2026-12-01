@@ -49,6 +49,14 @@ if (-not (Test-Path $PiperExe)) {
     Remove-Item -Recurse -Force $ExtractDir
 }
 
+# Bila Python tersedia, pengunduh Python lintas platform
+# (scripts\ambil-aset.py) mengurus model lebih dulu; unduhan langsung
+# di bawah ini menjadi cadangannya.
+$PythonCmd = Get-Command python -ErrorAction SilentlyContinue
+if ($PythonCmd -and (Test-Path "scripts\ambil-aset.py") -and -not (Test-VoiceOk)) {
+    try { & $PythonCmd.Source "scripts\ambil-aset.py" } catch { Write-Host "Pengunduh Python gagal: $($_.Exception.Message)" }
+}
+
 if (-not (Test-VoiceOk)) {
     Write-Host "Mengunduh suara Bahasa Indonesia (sekitar 63 MB)..."
     try { Download-Voice } catch { Write-Host "Percobaan pertama gagal: $($_.Exception.Message)" }

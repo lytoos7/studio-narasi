@@ -159,7 +159,7 @@
     <svg width="46" height="46" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#131F38"/><g fill="#D9A441"><rect x="114" y="208" width="36" height="96" rx="18"/><rect x="176" y="172" width="36" height="168" rx="18"/><rect x="238" y="132" width="36" height="248" rx="18"/><rect x="300" y="172" width="36" height="168" rx="18"/><rect x="362" y="208" width="36" height="96" rx="18"/></g></svg>
     <div>
       <h1>Studio Narasi Indonesia</h1>
-      <p data-i18n="tagline">Tempel naskah, dapatkan video vertikal bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
+      <p data-i18n="tagline">Tempel naskah, dapatkan video bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
     </div>
     <div class="pilihan-bahasa">
       <label for="bahasa" data-i18n="lang_label">Bahasa</label>
@@ -188,7 +188,16 @@
           <label for="tempo"><span data-i18n="tempo_label">Tempo bicara</span>: <span id="tempo-nilai">normal</span></label>
           <input type="range" id="tempo" min="-30" max="30" step="5" value="0">
         </div>
+        <div>
+          <label for="akurasi" data-i18n="accuracy_label">Ketepatan subtitle</label>
+          <select id="akurasi">
+            <option value="fast" data-i18n="accuracy_fast">Cepat (Whisper base)</option>
+            <option value="balanced" selected data-i18n="accuracy_balanced">Seimbang (Whisper small)</option>
+            <option value="best" data-i18n="accuracy_best">Terbaik (Whisper medium)</option>
+          </select>
+        </div>
       </div>
+      <p class="hint" data-i18n="accuracy_hint">Model yang lebih besar diunduh saat pertama kali dipakai, prosesnya lebih lambat, tetapi subtitle lebih tepat.</p>
       <button id="tombol-narasi" type="button" data-i18n="btn_narrate">Buat narasi dan subtitle</button>
       <button id="tombol-contoh" type="button" class="secondary" data-i18n="btn_example">Muat naskah contoh</button>
       <p class="status" id="status-narasi" aria-live="polite"></p>
@@ -210,10 +219,15 @@
 
   <div>
     <section aria-labelledby="judul-video">
-      <h2 id="judul-video"><span class="no">3</span><span data-i18n="sec_video">Video vertikal</span></h2>
-      <p class="hint" data-i18n="video_hint">Narasi dan subtitle dirakit menjadi video 1080 x 1920, siap untuk Reels, Shorts, dan TikTok.</p>
+      <h2 id="judul-video"><span class="no">3</span><span data-i18n="sec_video">Video</span></h2>
+      <p class="hint" data-i18n="video_hint">Narasi dan subtitle dirakit menjadi video 9:16 (1080 x 1920) untuk Reels, Shorts, dan TikTok, atau 16:9 (1920 x 1080) untuk YouTube biasa.</p>
       <label for="judul-video-teks" data-i18n="title_label">Judul kait di layar (boleh kosong)</label>
       <input type="text" id="judul-video-teks" maxlength="90" data-i18n-ph="title_placeholder" placeholder="Contoh: Letusan Terdahsyat dalam Sejarah">
+      <label for="format" data-i18n="format_label">Format video</label>
+      <select id="format">
+        <option value="9:16" data-i18n="format_916">9:16 vertikal (1080 x 1920)</option>
+        <option value="16:9" data-i18n="format_169">16:9 mendatar (1920 x 1080)</option>
+      </select>
       <label for="tema" data-i18n="theme_label">Tema latar</label>
       <select id="tema"></select>
       <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG atau PNG)</label>
@@ -240,13 +254,18 @@ let daftarTema = [];
 
 const I18N = {
   id: {
-    tagline: "Tempel naskah, dapatkan video vertikal bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.",
+    tagline: "Tempel naskah, dapatkan video bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.",
     lang_label: "Bahasa",
     sec_script: "Naskah",
     script_hint: "Tulis atau tempel naskah dalam Bahasa Indonesia atau Inggris. Satu video pendek biasanya 90 sampai 160 kata.",
     script_label: "Isi naskah",
     script_placeholder: "Contoh: Tahukah kamu, pada tahun 1883 Gunung Krakatau meletus begitu dahsyat hingga suaranya terdengar sampai Australia.",
     voice_label: "Suara narator",
+    accuracy_label: "Ketepatan subtitle",
+    accuracy_fast: "Cepat (Whisper base)",
+    accuracy_balanced: "Seimbang (Whisper small)",
+    accuracy_best: "Terbaik (Whisper medium)",
+    accuracy_hint: "Model yang lebih besar diunduh saat pertama kali dipakai, prosesnya lebih lambat, tetapi subtitle lebih tepat.",
     tempo_label: "Tempo bicara",
     tempo_normal: "normal",
     btn_narrate: "Buat narasi dan subtitle",
@@ -255,8 +274,11 @@ const I18N = {
     result_empty: "Belum ada narasi. Hasil suara dan subtitle akan muncul di sini.",
     dl_mp3: "Unduh MP3",
     dl_srt: "Unduh subtitle SRT",
-    sec_video: "Video vertikal",
-    video_hint: "Narasi dan subtitle dirakit menjadi video 1080 x 1920, siap untuk Reels, Shorts, dan TikTok.",
+    sec_video: "Video",
+    video_hint: "Narasi dan subtitle dirakit menjadi video 9:16 (1080 x 1920) untuk Reels, Shorts, dan TikTok, atau 16:9 (1920 x 1080) untuk YouTube biasa.",
+    format_label: "Format video",
+    format_916: "9:16 vertikal (1080 x 1920)",
+    format_169: "16:9 mendatar (1920 x 1080)",
     title_label: "Judul kait di layar (boleh kosong)",
     title_placeholder: "Contoh: Letusan Terdahsyat dalam Sejarah",
     theme_label: "Tema latar",
@@ -287,13 +309,18 @@ const I18N = {
     }
   },
   en: {
-    tagline: "Paste a script, get a narrated vertical video with subtitles, in Indonesian or English. Free, no API key, runs on your own computer.",
+    tagline: "Paste a script, get a narrated video with subtitles, in Indonesian or English. Free, no API key, runs on your own computer.",
     lang_label: "Language",
     sec_script: "Script",
     script_hint: "Write or paste a script in Indonesian or English. A short video usually takes 90 to 160 words.",
     script_label: "Script text",
     script_placeholder: "Example: Did you know that in 1883 Mount Krakatoa erupted so violently that the sound was heard all the way in Australia?",
     voice_label: "Narrator voice",
+    accuracy_label: "Subtitle accuracy",
+    accuracy_fast: "Fast (Whisper base)",
+    accuracy_balanced: "Balanced (Whisper small)",
+    accuracy_best: "Best (Whisper medium)",
+    accuracy_hint: "Larger models download the first time they are used; they are slower, but the subtitles are more accurate.",
     tempo_label: "Speaking tempo",
     tempo_normal: "normal",
     btn_narrate: "Create narration and subtitles",
@@ -302,8 +329,11 @@ const I18N = {
     result_empty: "No narration yet. The audio and subtitle results will appear here.",
     dl_mp3: "Download MP3",
     dl_srt: "Download SRT subtitles",
-    sec_video: "Vertical video",
-    video_hint: "The narration and subtitles are assembled into a 1080 x 1920 video, ready for Reels, Shorts, and TikTok.",
+    sec_video: "Video",
+    video_hint: "The narration and subtitles are assembled into a 9:16 video (1080 x 1920) for Reels, Shorts, and TikTok, or a 16:9 video (1920 x 1080) for regular YouTube.",
+    format_label: "Video format",
+    format_916: "9:16 vertical (1080 x 1920)",
+    format_169: "16:9 landscape (1920 x 1080)",
     title_label: "On-screen hook title (optional)",
     title_placeholder: "Example: The Loudest Eruption in History",
     theme_label: "Background theme",
@@ -425,7 +455,7 @@ $("tombol-narasi").addEventListener("click", async () => {
   try {
     const res = await fetch("/api/narrate", {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ text: $("naskah").value, voice: $("suara").value, rate: Number($("tempo").value) })
+      body: JSON.stringify({ text: $("naskah").value, voice: $("suara").value, rate: Number($("tempo").value), accuracy: $("akurasi").value })
     });
     if (!res.ok) throw new Error(t("server_reject", {kode: res.status}));
     const { job_id } = await res.json();
@@ -461,6 +491,7 @@ $("tombol-render").addEventListener("click", async () => {
     form.append("take_id", takeId);
     form.append("title", $("judul-video-teks").value);
     form.append("theme", $("tema").value);
+    form.append("format", $("format").value);
     if ($("gambar").files[0]) form.append("bg_image", $("gambar").files[0]);
     if ($("musik").files[0]) form.append("music", $("musik").files[0]);
     const res = await fetch("/api/render", { method: "POST", body: form });

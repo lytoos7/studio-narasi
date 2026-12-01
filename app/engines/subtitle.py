@@ -1,7 +1,9 @@
 """Mesin subtitle: audio narasi menjadi SRT dan ASS memakai Faster-Whisper.
 
-Model dimuat sekali secara malas (lazy) lalu dipakai ulang. Ukuran model
-diatur lewat variabel lingkungan SNI_WHISPER_MODEL (bawaan: small).
+Model dimuat secara malas (lazy) per ukuran lalu disimpan di cache dan
+dipakai ulang. Ukuran model dipilih per pekerjaan dari UI atau API
+(base, small, medium); variabel lingkungan SNI_WHISPER_MODEL, bila
+diatur, menggantikan pilihan itu sebagai bawaan paksa.
 """
 
 from __future__ import annotations
@@ -10,23 +12,44 @@ import os
 import threading
 from pathlib import Path
 
-_model = None
+_models: dict[str, object] = {}
 _model_lock = threading.Lock()
 
 MAX_WORDS_PER_CUE = 7
 MAX_CUE_SECONDS = 2.6
 
+MODEL_SIZES = ("base", "small", "medium")
+DEFAULT_MODEL_SIZE = "small"
 
-def _get_model():
-    global _model
-    if _model is None:
+# Tingkat ketepatan yang disajikan UI dan API, dipetakan ke ukuran model.
+ACCURACY_LEVELS = {"fast": "base", "balanced": "small", "best": "medium"}
+
+
+def resolve_model_size(model_size: str | None = None) -> str:
+    """Tentukan ukuran model Whisper yang dipakai satu pekerjaan.
+
+    SNI_WHISPER_MODEL menang atas pilihan per pekerjaan; pilihan yang
+    tidak dikenal jatuh ke ukuran bawaan.
+    """
+    env = os.environ.get("SNI_WHISPER_MODEL")
+    if env:
+        return env
+    if model_size in MODEL_SIZES:
+        return model_size
+    return DEFAULT_MODEL_SIZE
+
+
+def _get_model(size: str):
+    model = _models.get(size)
+    if model is None:
         with _model_lock:
-            if _model is None:
+            model = _models.get(size)
+            if model is None:
                 from faster_whisper import WhisperModel
 
-                size = os.environ.get("SNI_WHISPER_MODEL", "small")
-                _model = WhisperModel(size, device="cpu", compute_type="int8")
-    return _model
+                model = WhisperModel(size, device="cpu", compute_type="int8")
+                _models[size] = model
+    return model
 
 
 def _fmt_srt(seconds: float) -> str:
@@ -45,13 +68,17 @@ def _fmt_ass(seconds: float) -> str:
     return f"{h:d}:{m:02d}:{s:02d}.{cs:02d}"
 
 
-def build_cues(audio_path: Path, language: str = "id") -> list[dict]:
+def build_cues(
+    audio_path: Path, language: str = "id", model_size: str | None = None
+) -> list[dict]:
     """Transkrip audio lalu kelompokkan kata menjadi isyarat subtitle.
 
     `language` mengikuti bahasa suara narasi ("id" atau "en") agar
     transkripsi Faster-Whisper memakai model bahasa yang benar.
+    `model_size` memilih ukuran model Whisper untuk pekerjaan ini
+    ("base", "small", atau "medium"); SNI_WHISPER_MODEL tetap menang.
     """
-    model = _get_model()
+    model = _get_model(resolve_model_size(model_size))
     segments, _info = model.transcribe(
         str(audio_path), language=language, word_timestamps=True,
         vad_filter=True,
@@ -94,24 +121,44 @@ def write_srt(cues: list[dict], out_path: Path) -> Path:
     return out_path
 
 
-ASS_HEADER = """[Script Info]
+# Tata letak ASS per format video: resolusi acuan, ukuran huruf, dan
+# margin untuk gaya Narasi (subtitle bawah) dan Judul (kait di atas).
+ASS_LAYOUTS = {
+    "9:16": {
+        "play_x": 1080, "play_y": 1920,
+        "narasi_size": 64, "narasi_ml": 60, "narasi_mr": 60, "narasi_mv": 420,
+        "judul_size": 84, "judul_ml": 80, "judul_mr": 80, "judul_mv": 150,
+    },
+    "16:9": {
+        "play_x": 1920, "play_y": 1080,
+        "narasi_size": 54, "narasi_ml": 140, "narasi_mr": 140, "narasi_mv": 56,
+        "judul_size": 76, "judul_ml": 140, "judul_mr": 140, "judul_mv": 64,
+    },
+}
+
+
+def _ass_header(fmt: str) -> str:
+    lay = ASS_LAYOUTS[fmt]
+    return f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: {lay['play_x']}
+PlayResY: {lay['play_y']}
 WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narasi,DejaVu Sans,64,&H00FFFFFF,&H000000FF,&H00141414,&H64000000,-1,0,0,0,100,100,0,0,1,6,0,2,60,60,420,1
-Style: Judul,DejaVu Sans,84,&H00FFFFFF,&H000000FF,&H00141414,&HAA000000,-1,0,0,0,100,100,0,0,3,6,0,8,80,80,150,1
+Style: Narasi,DejaVu Sans,{lay['narasi_size']},&H00FFFFFF,&H000000FF,&H00141414,&H64000000,-1,0,0,0,100,100,0,0,1,6,0,2,{lay['narasi_ml']},{lay['narasi_mr']},{lay['narasi_mv']},1
+Style: Judul,DejaVu Sans,{lay['judul_size']},&H00FFFFFF,&H000000FF,&H00141414,&HAA000000,-1,0,0,0,100,100,0,0,3,6,0,8,{lay['judul_ml']},{lay['judul_mr']},{lay['judul_mv']},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 
-def write_ass(cues: list[dict], out_path: Path) -> Path:
-    lines = [ASS_HEADER]
+def write_ass(cues: list[dict], out_path: Path, fmt: str = "9:16") -> Path:
+    if fmt not in ASS_LAYOUTS:
+        raise ValueError("Format tidak dikenal. / Unknown format.")
+    lines = [_ass_header(fmt)]
     for cue in cues:
         text = cue["text"].replace("\n", " ")
         lines.append(
