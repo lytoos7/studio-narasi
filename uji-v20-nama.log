@@ -1,0 +1,42 @@
+/home/hatch/workspace/studio-narasi-indonesia/scripts/uji-v20.py:76: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.getdata())
+
+=== UJI 1: Piper + 3 gambar adegan + Karaoke (9:16) ===
+OK Uji 1: {'duration': 25.9, 'width': 1080, 'height': 1920, 'vcodec': 'h264', 'acodec': 'aac'}, durasi narasi=25.9s, jarak RGB (d12=116.5, d23=58.9, d13=75.8)
+   Bingkai: /home/hatch/workspace/agensi-galeri/v20-adegan1.png, /home/hatch/workspace/agensi-galeri/v20-adegan2.png, /home/hatch/workspace/agensi-galeri/v20-adegan3.png, /home/hatch/workspace/agensi-galeri/v20-crossfade.png
+
+=== UJI 2: Sama bentuknya di 16:9 (1920x1080) ===
+OK Uji 2: {'duration': 25.9, 'width': 1920, 'height': 1080, 'vcodec': 'h264', 'acodec': 'aac'}, bingkai=/home/hatch/workspace/agensi-galeri/v20-16x9.png
+
+=== UJI 3: Regresi tanpa gambar (tema gradasi) + gaya Klasik ===
+OK Uji 3: {'duration': 26.3, 'width': 1080, 'height': 1920, 'vcodec': 'h264', 'acodec': 'aac'}, ASS klasik terverifikasi tanpa tag karaoke
+
+=== UJI 4: Mode Produksi (9:16 dan 16:9) ===
+OK Uji 4 (9:16): {'duration': 28.9, 'width': 1080, 'height': 1920, 'vcodec': 'h264', 'acodec': 'aac'}
+   Bingkai: /home/hatch/workspace/agensi-galeri/v20-produksi-hook.png, /home/hatch/workspace/agensi-galeri/v20-produksi-chip.png, /home/hatch/workspace/agensi-galeri/v20-produksi-debat.png
+OK Uji 4 (16:9): {'duration': 28.9, 'width': 1920, 'height': 1080, 'vcodec': 'h264', 'acodec': 'aac'}, bingkai=/home/hatch/workspace/agensi-galeri/v20-produksi-16x9.png
+
+=== UJI 5: Server tiruan lokal (ElevenLabs, Gemini TTS, Plat Gemini) ===
+OK Uji 5: ElevenLabs durasi=5.3s, Gemini TTS durasi=5.3s, Video Produksi Plat Gemini={'duration': 8.3, 'width': 1080, 'height': 1920, 'vcodec': 'h264', 'acodec': 'aac'}
+   Ringkasan permintaan tertangkap (kunci tersamar):
+   - POST /v1/text-to-speech/customVoiceMock99 | headers={'xi-api-key': '••••9876'} | json_keys=['model_id', 'text', 'voice_settings']
+   - POST /v1beta/models/gemini-2.5-flash-preview-tts:generateContent | headers={'x-goog-api-key': '••••4321'} | json_keys=['contents', 'generationConfig']
+   - POST /v1beta/models/gemini-2.5-flash:generateContent | headers={'x-goog-api-key': '••••4321'} | json_keys=['contents', 'generationConfig']
+   - POST /v1beta/models/gemini-2.5-flash-image:generateContent | headers={'x-goog-api-key': '••••4321'} | json_keys=['contents', 'generationConfig']
+   - POST /v1/text-to-speech/21m00Tcm4TlvDq8ikWAM | headers={'xi-api-key': '••••9876'} | json_keys=['model_id', 'text', 'voice_settings']
+   CATATAN WAJIB: Panggilan awan asli TIDAK terverifikasi karena tidak ada kunci API asli di lingkungan ini.
+
+=== UJI 6: Audit gitignore, CRLF, batch safety, dan nol em dash ===
+OK Uji 6: settings.json terabaikan git, berkas .bat CRLF murni, nol em dash di UI & README.
+
+============================================================
+ RINGKASAN HASIL UJI WAJIB v2.0
+============================================================
+[LULUS] UJI 1: Piper + 3 gambar adegan + Karaoke (9:16) -> 1080x1920, durasi=25.90s, dRGB=(116.5, 58.9, 75.8)
+[LULUS] UJI 2: Sama bentuknya di 16:9 (1920x1080) -> 1920x1080, durasi=25.90s
+[LULUS] UJI 3: Regresi tanpa gambar (tema gradasi) + gaya Klasik -> 1080x1920, durasi=26.30s, ASS klasik bersih
+[LULUS] UJI 4: Mode Produksi (9:16 dan 16:9) -> 9:16 (28.90s) dan 16:9 (28.90s)
+[LULUS] UJI 5: Server tiruan lokal (ElevenLabs, Gemini TTS, Plat Gemini) -> ElevenLabs=5.3s, GeminiTTS=5.3s, 3 plat mock OK
+[LULUS] UJI 6: Audit gitignore, CRLF, batch safety, dan nol em dash -> gitignore, CRLF .bat, dan nol em dash terverifikasi
+============================================================
+Total: 6/6 lulus, 0 gagal.

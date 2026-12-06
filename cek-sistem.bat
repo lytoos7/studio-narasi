@@ -1,5 +1,5 @@
 @echo off
-REM Pemeriksa sistem Studio Narasi Indonesia untuk Windows (system checker).
+REM Pemeriksa sistem Studio Narasi untuk Windows (system checker).
 REM Jalankan berkas ini bila pemasangan atau pemakaian pertama gagal.
 REM Setiap baris yang BELUM ADA disertai satu petunjuk perbaikan singkat.
 setlocal EnableDelayedExpansion
@@ -7,7 +7,7 @@ cd /d "%~dp0"
 set GAGAL=0
 
 echo ============================================================
-echo  Studio Narasi Indonesia - Cek Sistem (System Check)
+echo  Studio Narasi - Cek Sistem (System Check)
 echo ============================================================
 echo.
 

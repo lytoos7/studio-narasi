@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jalankan Studio Narasi Indonesia.
+# Jalankan Studio Narasi.
 # Pemakaian pertama: skrip ini membuat .venv dan memasang kebutuhan.
 set -e
 cd "$(dirname "$0")"
@@ -40,5 +40,5 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "Studio Narasi Indonesia berjalan. Buka http://127.0.0.1:8000 di browser."
+echo "Studio Narasi berjalan. Buka http://127.0.0.1:8000 di browser."
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000

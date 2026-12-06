@@ -1,4 +1,4 @@
-# Unduh aset Studio Narasi Indonesia untuk Windows yang tidak ikut Git:
+# Unduh aset Studio Narasi untuk Windows yang tidak ikut Git:
 # biner Piper 1.2.0 (piper_windows_amd64.zip) dan suara Bahasa Indonesia
 # id_ID-news_tts-medium. Pasangan scripts/ambil-aset.sh untuk Linux/macOS.
 # Unduhan model suara diverifikasi ukurannya (minimal 60 MB) dan diulang

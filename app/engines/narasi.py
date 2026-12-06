@@ -18,11 +18,6 @@ Kebutuhan berkas (tidak ikut Git karena ukurannya besar):
 - models/id_ID-news_tts-medium.onnx (+ .onnx.json)
 - models/en_US-lessac-medium.onnx (+ .onnx.json), diunduh saat dibutuhkan
 - models/en_US-amy-medium.onnx (+ .onnx.json), diunduh saat dibutuhkan
-
-Kontrak modul ini sama dengan mesin narasi mana pun di aplikasi ini:
-`VOICES`, `synthesize(text, voice, rate_percent, out_path)`, dan
-`probe_duration(path)`. Mesin lain (misalnya Edge-TTS untuk suara
-neural daring) dapat ditambahkan sebagai modul terpisah.
 """
 
 from __future__ import annotations
@@ -31,10 +26,14 @@ import os
 import re
 import subprocess
 import urllib.request
+import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS_DIR = ROOT / "models"
+
+# Jeda tetap antaradegan (detik) saat menggabungkan audio multi-adegan.
+SCENE_PAUSE_SECONDS = 0.25
 
 
 def _find_piper() -> Path:
@@ -95,11 +94,8 @@ _VOICE_FILES = {
     },
     # Amy di cabang utama piper-voices sudah dilatih ulang dengan Piper
     # yang lebih baru: konfigurasinya memakai simbol diftong banyak
-    # codepoint (aɪ, aʊ, ...) yang tidak dapat dimuat biner Piper 1.2
-    # bawaan paket ini (proses berhenti dengan galat phoneme). Karena itu
-    # URL dipaku ke revisi terakhir yang masih memakai konfigurasi klasik
-    # satu codepoint, generasi yang sama dengan Lessac, dan pasangan
-    # model + konfigurasi pada revisi itu terverifikasi cocok.
+    # codepoint yang tidak dapat dimuat biner Piper 1.2 bawaan paket ini.
+    # URL dipaku ke revisi terakhir yang masih memakai konfigurasi klasik.
     "piper-en-amy": {
         "model": "en_US-amy-medium.onnx",
         "lazy": True,
@@ -117,6 +113,12 @@ MODEL = MODELS_DIR / _VOICE_FILES["piper-id-news"]["model"]
 MIN_MODEL_BYTES = 50_000_000
 
 MAX_CHARS = 6000
+
+
+def _concat_entry(path: Path) -> str:
+    """Format satu baris file untuk demuxer concat FFmpeg (aman di Windows/Linux)."""
+    posix = path.resolve().as_posix().replace("'", "'\\''")
+    return f"file '{posix}'\n"
 
 
 def _voice_entry(voice: str) -> dict:
@@ -174,7 +176,7 @@ def _split_chunks(text: str, limit: int = 700) -> list[str]:
 
 def _download_file(url: str, dest: Path) -> None:
     """Unduh satu berkas: urllib lebih dulu, curl atau wget sebagai cadangan."""
-    request = urllib.request.Request(url, headers={"User-Agent": "StudioNarasi/1.3"})
+    request = urllib.request.Request(url, headers={"User-Agent": "StudioNarasi/2.0"})
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
             with open(dest, "wb") as fh:
@@ -248,12 +250,171 @@ def _ensure_assets(voice: str, progress=None) -> Path:
     return _download_model(voice)
 
 
-def synthesize(text: str, voice: str, rate_percent: int, out_path: Path, progress=None) -> Path:
-    """Buat satu berkas audio narasi (MP3) dari naskah utuh.
+def split_scenes(text: str) -> list[str]:
+    """Pecah naskah menjadi adegan untuk mode gambar adegan dan produksi.
 
-    `progress`, bila diberikan, dipanggil dengan kunci tahap
-    ("downloading_voice", lalu "narrating") agar UI dapat menampilkannya.
+    Paragraf (dipisah baris kosong) adalah adegan. Bila seluruh naskah
+    hanya satu blok, kalimat dikelompokkan dua sampai tiga per adegan
+    agar jumlah adegan masuk akal untuk jumlah gambar yang wajar.
     """
+    raw = text.replace("\r\n", "\n").strip()
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", raw) if p.strip()]
+    if len(paragraphs) > 1:
+        return [" ".join(p.split()) for p in paragraphs]
+    block = " ".join(raw.split())
+    if not block:
+        return []
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", block) if s.strip()]
+    if len(sentences) <= 3:
+        return [block]
+    scenes: list[str] = []
+    i = 0
+    while i < len(sentences):
+        remaining = len(sentences) - i
+        if remaining == 4:
+            take = 2
+        elif remaining <= 3:
+            take = remaining
+        else:
+            take = 3
+        scenes.append(" ".join(sentences[i : i + take]))
+        i += take
+    return scenes
+
+
+def _make_silence_wav(ref_wav: Path, duration: float, out_wav: Path) -> Path:
+    """Buat WAV hening dengan format persis mengikuti ref_wav."""
+    with wave.open(str(ref_wav), "rb") as src:
+        nchannels = src.getnchannels()
+        sampwidth = src.getsampwidth()
+        framerate = src.getframerate()
+    nframes = max(1, int(round(framerate * duration)))
+    with wave.open(str(out_wav), "wb") as dst:
+        dst.setnchannels(nchannels)
+        dst.setsampwidth(sampwidth)
+        dst.setframerate(framerate)
+        dst.writeframes(b"\x00" * (nframes * nchannels * sampwidth))
+    return out_wav
+
+
+def _synthesize_piper_wav(
+    text: str, model: Path, length_scale: float, workdir: Path, tag: str
+) -> Path:
+    """Sintesis satu teks (satu adegan) menjadi satu berkas WAV."""
+    chunks = _split_chunks(text)
+    wavs: list[Path] = []
+    for i, chunk in enumerate(chunks):
+        wav = workdir / f"{tag}-{i:03d}.wav"
+        subprocess.run(
+            [
+                str(PIPER_BIN),
+                "--model", str(model),
+                "--length-scale", f"{length_scale:.3f}",
+                "--output_file", str(wav),
+            ],
+            input=chunk.encode("utf-8"),
+            check=True, capture_output=True,
+        )
+        wavs.append(wav)
+    if len(wavs) == 1:
+        return wavs[0]
+    merged = workdir / f"{tag}-gabung.wav"
+    list_file = workdir / f"{tag}-concat.txt"
+    list_file.write_text(
+        "".join(_concat_entry(p) for p in wavs), encoding="utf-8"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file),
+         "-c:a", "pcm_s16le", str(merged)],
+        check=True, capture_output=True,
+    )
+    return merged
+
+
+def concat_wavs_to_mp3(
+    wavs: list[Path], out_path: Path, workdir: Path, pause_seconds: float = 0.0
+) -> Path:
+    """Gabung beberapa WAV menjadi satu MP3 narasi (opsional dengan jeda tetap)."""
+    if len(wavs) == 1:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(wavs[0]), "-codec:a", "libmp3lame",
+             "-q:a", "2", str(out_path)],
+            check=True, capture_output=True,
+        )
+        return out_path
+    entries: list[Path] = []
+    silence: Path | None = None
+    if pause_seconds > 0.0:
+        silence = _make_silence_wav(wavs[0], pause_seconds, workdir / "jeda-adegan.wav")
+    for idx, wav in enumerate(wavs):
+        entries.append(wav)
+        if silence is not None and idx < len(wavs) - 1:
+            entries.append(silence)
+    list_file = workdir / "concat-adegan.txt"
+    list_file.write_text(
+        "".join(_concat_entry(p) for p in entries), encoding="utf-8"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file),
+         "-codec:a", "libmp3lame", "-q:a", "2", str(out_path)],
+        check=True, capture_output=True,
+    )
+    return out_path
+
+
+def concat_scenes_to_mp3(
+    scene_results: list[dict],
+    out_path: Path,
+    workdir: Path,
+    pause_seconds: float = SCENE_PAUSE_SECONDS,
+) -> list[dict]:
+    """Gabung audio per adegan dengan jeda tetap dan hitung ulang waktu adegan."""
+    wavs = [s["wav"] for s in scene_results]
+    effective_pause = pause_seconds if len(wavs) > 1 and pause_seconds > 0.0 else 0.0
+    concat_wavs_to_mp3(wavs, out_path, workdir, pause_seconds=effective_pause)
+    updated: list[dict] = []
+    cursor = 0.0
+    for i, item in enumerate(scene_results):
+        raw_dur = float(item["duration"])
+        seg_dur = raw_dur + (effective_pause if i < len(scene_results) - 1 else 0.0)
+        updated.append(
+            {
+                "index": item["index"],
+                "text": item["text"],
+                "wav": item["wav"],
+                "start": cursor,
+                "duration": seg_dur,
+            }
+        )
+        cursor += seg_dur
+    return updated
+
+
+def synthesize_scenes(
+    scenes: list[str], voice: str, rate_percent: int, workdir: Path, progress=None
+) -> list[dict]:
+    """Sintesis tiap adegan dengan Piper; kembalikan jalur + durasi per adegan."""
+    _voice_entry(voice)
+    model = _ensure_assets(voice, progress=progress)
+    if progress is not None:
+        progress("narrating")
+    rate_percent = max(-50, min(50, rate_percent))
+    length_scale = 1.0 - rate_percent / 100.0
+    workdir.mkdir(parents=True, exist_ok=True)
+    results: list[dict] = []
+    cursor = 0.0
+    for i, scene in enumerate(scenes):
+        wav = _synthesize_piper_wav(scene, model, length_scale, workdir, f"adegan-{i:02d}")
+        duration = probe_duration(wav)
+        results.append(
+            {"index": i, "text": scene, "wav": wav, "start": cursor, "duration": duration}
+        )
+        cursor += duration
+    return results
+
+
+def synthesize(text: str, voice: str, rate_percent: int, out_path: Path, progress=None) -> Path:
+    """Buat satu berkas audio narasi (MP3) dari naskah utuh."""
     text = " ".join(text.split())
     if not text:
         raise ValueError("Naskah kosong. / The script is empty.")
@@ -267,7 +428,6 @@ def synthesize(text: str, voice: str, rate_percent: int, out_path: Path, progres
     if progress is not None:
         progress("narrating")
 
-    # Tempo Piper memakai length_scale: >1 lebih lambat, <1 lebih cepat.
     rate_percent = max(-50, min(50, rate_percent))
     length_scale = 1.0 - rate_percent / 100.0
 
@@ -290,24 +450,7 @@ def synthesize(text: str, voice: str, rate_percent: int, out_path: Path, progres
         )
         wavs.append(wav)
 
-    if len(wavs) == 1:
-        src = wavs[0]
-        subprocess.run(
-            ["ffmpeg", "-y", "-i", str(src), "-codec:a", "libmp3lame", "-q:a", "2", str(out_path)],
-            check=True, capture_output=True,
-        )
-    else:
-        list_file = workdir / "concat.txt"
-        list_file.write_text(
-            "".join(f"file '{p.name}'\n" for p in wavs), encoding="utf-8"
-        )
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-                "-i", str(list_file), "-codec:a", "libmp3lame", "-q:a", "2", str(out_path),
-            ],
-            check=True, capture_output=True,
-        )
+    concat_wavs_to_mp3(wavs, out_path, workdir, pause_seconds=0.0)
     return out_path
 
 

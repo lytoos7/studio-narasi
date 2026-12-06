@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Unduh aset Studio Narasi Indonesia yang tidak ikut Git:
+# Unduh aset Studio Narasi yang tidak ikut Git:
 # biner Piper 1.2.0 dan suara Bahasa Indonesia id_ID-news_tts-medium.
 set -euo pipefail
 cd "$(dirname "$0")/.."

@@ -1,5 +1,5 @@
 @echo off
-REM Jalankan Studio Narasi Indonesia di Windows.
+REM Jalankan Studio Narasi di Windows.
 REM Pemakaian pertama: skrip ini membuat .venv dan memasang kebutuhan.
 cd /d "%~dp0"
 
@@ -70,7 +70,7 @@ if errorlevel 1 (
 )
 
 echo ============================================================
-echo  Studio Narasi Indonesia berjalan.
+echo  Studio Narasi berjalan.
 echo  Buka alamat ini di browser / Open this address in your browser:
 echo    http://127.0.0.1:8000
 echo  Tutup jendela ini untuk berhenti / Close this window to stop.

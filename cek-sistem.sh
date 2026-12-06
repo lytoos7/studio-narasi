@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pemeriksa sistem Studio Narasi Indonesia (system checker), Linux dan macOS.
+# Pemeriksa sistem Studio Narasi (system checker), Linux dan macOS.
 # Jalankan berkas ini bila pemasangan atau pemakaian pertama gagal.
 # Setiap baris yang BELUM ADA disertai satu petunjuk perbaikan singkat.
 cd "$(dirname "$0")"
@@ -9,7 +9,7 @@ ok()   { echo "[OK]        $1"; }
 miss() { echo "[BELUM ADA] $1"; echo "            Perbaikan (fix): $2"; GAGAL=1; }
 
 echo "============================================================"
-echo " Studio Narasi Indonesia - Cek Sistem (System Check)"
+echo " Studio Narasi - Cek Sistem (System Check)"
 echo "============================================================"
 
 # Python 3.10+

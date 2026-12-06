@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Narasi Indonesia</title>
+<title>Studio Narasi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='104' fill='%230C1425'/%3E%3Cg fill='%23D9A441'%3E%3Crect x='114' y='208' width='36' height='96' rx='18'/%3E%3Crect x='176' y='172' width='36' height='168' rx='18'/%3E%3Crect x='238' y='132' width='36' height='248' rx='18'/%3E%3Crect x='300' y='172' width='36' height='168' rx='18'/%3E%3Crect x='362' y='208' width='36' height='96' rx='18'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   @font-face{
@@ -75,20 +75,35 @@
   }
   section{
     background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-panel);
-    padding:22px 24px;margin-bottom:24px;
+    padding:22px 24px;margin-bottom:24px;overflow-wrap:break-word;
   }
   h2{
     margin:0 0 4px;font-size:1.12rem;
     font-family:"Montserrat","Inter",sans-serif;font-weight:800;
   }
   h2 .no{color:var(--gold);margin-right:10px}
-  .hint{margin:0 0 14px;color:var(--ink-mute);font-size:0.9rem}
+  .hint{margin:8px 0 12px;color:var(--ink-mute);font-size:0.88rem}
+  section > .hint:first-of-type{margin-top:0;margin-bottom:14px}
   label{display:block;font-weight:600;font-size:0.92rem;margin:16px 0 6px}
   label:first-of-type{margin-top:0}
-  textarea,input[type="text"],select{
+  textarea,input[type="text"],input[type="password"],select{
     width:100%;padding:11px 12px;border:1px solid var(--field-line);border-radius:var(--radius-field);
     font:inherit;font-weight:600;background:var(--field);color:var(--ink);
   }
+  .blok-penyedia{
+    border:1px solid var(--line);border-radius:var(--radius-field);
+    padding:12px 16px 16px;margin-top:14px;background:var(--field);
+  }
+  .blok-penyedia label:first-of-type{margin-top:4px}
+  .sub-blok{
+    border-top:1px solid var(--line);margin-top:14px;padding-top:12px;
+  }
+  .cek{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-weight:600;font-size:0.92rem}
+  .cek input[type="checkbox"]{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--gold);cursor:pointer}
+  .cek label{margin:0;cursor:pointer}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .actions button{margin-top:0}
+  button.kecil{min-height:40px;padding:8px 16px;margin-top:12px;font-size:0.9rem}
   textarea{min-height:220px;resize:vertical;line-height:1.6}
   ::placeholder{color:#7E8DB0}
   input[type="file"]{font:inherit;font-size:0.9rem;color:var(--ink-soft);width:100%}
@@ -97,8 +112,9 @@
     border:1px solid var(--gold);border-radius:6px;padding:8px 14px;margin-right:12px;cursor:pointer;
   }
   input[type="range"]{width:100%;accent-color:var(--gold);min-height:32px}
-  .row{display:flex;gap:16px;flex-wrap:wrap}
-  .row > div{flex:1 1 180px}
+  .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+  .row > div{flex:1 1 170px;min-width:0}
+  .row label{margin-top:0}
   .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-mute);font-size:0.85rem;margin-top:6px}
   button{
     appearance:none;border:1px solid var(--gold);background:var(--gold);color:var(--gold-ink);
@@ -108,13 +124,14 @@
   button:hover{background:var(--gold-hover);border-color:var(--gold-hover)}
   button:active{background:var(--gold-press);border-color:var(--gold-press)}
   button:disabled{background:var(--disabled-bg);border-color:var(--disabled-bg);color:var(--disabled-ink)}
-  button.secondary{background:transparent;color:var(--gold);border-color:var(--gold);margin-left:10px}
+  button.secondary{background:transparent;color:var(--gold);border-color:var(--gold)}
   button.secondary:hover{background:rgba(217,164,65,0.12)}
   button.secondary:active{background:rgba(217,164,65,0.22)}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .status{margin:14px 0 0;font-size:0.92rem;min-height:1.4em}
+  .status{margin:12px 0 0;font-size:0.9rem;min-height:1.35em}
   .status.err{color:var(--err)}
   .status.ok{color:var(--ok)}
+  .info-berkas{margin:6px 0 0;color:var(--gold);font-size:0.85rem}
   audio,video{width:100%;margin-top:12px;border-radius:var(--radius-field)}
   video{background:#000;border:1px solid var(--line)}
   .cues{
@@ -132,7 +149,7 @@
   .downloads a:active{background:rgba(217,164,65,0.22)}
   .empty{
     color:var(--ink-mute);font-size:0.92rem;border:1px dashed var(--field-line);
-    border-radius:var(--radius-field);padding:18px;text-align:center;
+    border-radius:var(--radius-field);padding:18px;text-align:center;margin-top:14px;
   }
   footer{
     max-width:1180px;margin:0 auto;padding:20px 24px 34px;
@@ -145,10 +162,9 @@
   }
   @media (max-width:900px){
     main{grid-template-columns:1fr;padding:20px 16px 4px}
-    .header-dalam{padding:18px 16px}
+    .header-dalam{padding:18px 16px;flex-wrap:wrap}
     header h1{font-size:1.45rem}
     section{padding:18px 16px}
-    button.secondary{margin-left:0}
     footer{padding:18px 16px 28px}
   }
 </style>
@@ -158,8 +174,8 @@
   <div class="header-dalam">
     <svg width="46" height="46" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#131F38"/><g fill="#D9A441"><rect x="114" y="208" width="36" height="96" rx="18"/><rect x="176" y="172" width="36" height="168" rx="18"/><rect x="238" y="132" width="36" height="248" rx="18"/><rect x="300" y="172" width="36" height="168" rx="18"/><rect x="362" y="208" width="36" height="96" rx="18"/></g></svg>
     <div>
-      <h1>Studio Narasi Indonesia</h1>
-      <p data-i18n="tagline">Tempel naskah, dapatkan video bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.</p>
+      <h1>Studio Narasi</h1>
+      <p data-i18n="tagline">Tempel naskah, dapatkan video bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Suara lokal gratis, atau suara premium dengan kunci API milikmu. Render tetap berjalan di komputer sendiri.</p>
     </div>
     <div class="pilihan-bahasa">
       <label for="bahasa" data-i18n="lang_label">Bahasa</label>
@@ -175,15 +191,44 @@
   <div>
     <section aria-labelledby="judul-naskah">
       <h2 id="judul-naskah"><span class="no">1</span><span data-i18n="sec_script">Naskah</span></h2>
-      <p class="hint" data-i18n="script_hint">Tulis atau tempel naskah dalam Bahasa Indonesia atau Inggris. Satu video pendek biasanya 90 sampai 160 kata.</p>
+      <p class="hint" data-i18n="script_hint">Tulis atau tempel naskah dalam Bahasa Indonesia atau Inggris. Pisahkan paragraf dengan baris kosong untuk membentuk adegan.</p>
       <label for="naskah" data-i18n="script_label">Isi naskah</label>
       <textarea id="naskah" data-i18n-ph="script_placeholder" placeholder="Contoh: Tahukah kamu, pada tahun 1883 Gunung Krakatau meletus begitu dahsyat hingga suaranya terdengar sampai Australia."></textarea>
       <div class="meta"><span id="hitung">0 kata, 0 karakter</span><span id="perkiraan">Perkiraan durasi: 0 detik</span></div>
+
+      <label for="penyedia" data-i18n="provider_label">Sumber suara</label>
+      <select id="penyedia"></select>
+
+      <div id="blok-piper">
+        <label for="suara" data-i18n="voice_label">Suara narator</label>
+        <select id="suara"></select>
+      </div>
+
+      <div id="blok-elevenlabs" class="blok-penyedia" hidden>
+        <label for="suara-elevenlabs" data-i18n="voice_label">Suara narator</label>
+        <select id="suara-elevenlabs"></select>
+        <label for="suara-kustom-elevenlabs" data-i18n="custom_voice_label">ID suara kustom (opsional, menimpa pilihan di atas)</label>
+        <input type="text" id="suara-kustom-elevenlabs" autocomplete="off">
+        <label for="kunci-elevenlabs" data-i18n="key_elevenlabs_label">Kunci API ElevenLabs</label>
+        <input type="password" id="kunci-elevenlabs" autocomplete="off">
+      </div>
+
+      <div id="blok-gemini" class="blok-penyedia" hidden>
+        <label for="suara-gemini" data-i18n="voice_label">Suara narator</label>
+        <select id="suara-gemini"></select>
+        <label for="gaya-gemini" data-i18n="style_label">Instruksi gaya baca (opsional)</label>
+        <input type="text" id="gaya-gemini" data-i18n-ph="style_placeholder" placeholder="Contoh: Baca dengan gaya dokumenter yang hangat dan tegas" autocomplete="off">
+        <label for="kunci-gemini" data-i18n="key_gemini_label">Kunci API Google AI Studio</label>
+        <input type="password" id="kunci-gemini" autocomplete="off">
+      </div>
+
+      <div id="blok-kunci" hidden>
+        <button id="tombol-simpan-kunci" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
+        <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
+        <p class="status" id="status-kunci" aria-live="polite"></p>
+      </div>
+
       <div class="row">
-        <div>
-          <label for="suara" data-i18n="voice_label">Suara narator</label>
-          <select id="suara"></select>
-        </div>
         <div>
           <label for="tempo"><span data-i18n="tempo_label">Tempo bicara</span>: <span id="tempo-nilai">normal</span></label>
           <input type="range" id="tempo" min="-30" max="30" step="5" value="0">
@@ -196,10 +241,20 @@
             <option value="best" data-i18n="accuracy_best">Terbaik (Whisper medium)</option>
           </select>
         </div>
+        <div>
+          <label for="gaya-subtitle" data-i18n="substyle_label">Gaya subtitle</label>
+          <select id="gaya-subtitle">
+            <option value="karaoke" selected data-i18n="substyle_karaoke">Karaoke (kata disorot)</option>
+            <option value="klasik" data-i18n="substyle_classic">Klasik</option>
+          </select>
+        </div>
       </div>
       <p class="hint" data-i18n="accuracy_hint">Model yang lebih besar diunduh saat pertama kali dipakai, prosesnya lebih lambat, tetapi subtitle lebih tepat.</p>
-      <button id="tombol-narasi" type="button" data-i18n="btn_narrate">Buat narasi dan subtitle</button>
-      <button id="tombol-contoh" type="button" class="secondary" data-i18n="btn_example">Muat naskah contoh</button>
+
+      <div class="actions">
+        <button id="tombol-narasi" type="button" data-i18n="btn_narrate">Buat narasi dan subtitle</button>
+        <button id="tombol-contoh" type="button" class="secondary" data-i18n="btn_example">Muat naskah contoh</button>
+      </div>
       <p class="status" id="status-narasi" aria-live="polite"></p>
     </section>
 
@@ -221,19 +276,67 @@
     <section aria-labelledby="judul-video">
       <h2 id="judul-video"><span class="no">3</span><span data-i18n="sec_video">Video</span></h2>
       <p class="hint" data-i18n="video_hint">Narasi dan subtitle dirakit menjadi video 9:16 (1080 x 1920) untuk Reels, Shorts, dan TikTok, atau 16:9 (1920 x 1080) untuk YouTube biasa.</p>
+
       <label for="judul-video-teks" data-i18n="title_label">Judul kait di layar (boleh kosong)</label>
       <input type="text" id="judul-video-teks" maxlength="90" data-i18n-ph="title_placeholder" placeholder="Contoh: Letusan Terdahsyat dalam Sejarah">
+
       <label for="format" data-i18n="format_label">Format video</label>
       <select id="format">
         <option value="9:16" data-i18n="format_916">9:16 vertikal (1080 x 1920)</option>
         <option value="16:9" data-i18n="format_169">16:9 mendatar (1920 x 1080)</option>
       </select>
-      <label for="tema" data-i18n="theme_label">Tema latar</label>
-      <select id="tema"></select>
-      <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG atau PNG)</label>
-      <input type="file" id="gambar" accept=".jpg,.jpeg,.png,.webp">
+
+      <label for="mode" data-i18n="mode_label">Mode video</label>
+      <select id="mode">
+        <option value="sederhana" selected data-i18n="mode_simple">Sederhana</option>
+        <option value="produksi" data-i18n="mode_production">Produksi (gaya kanal)</option>
+      </select>
+
+      <div id="blok-produksi" class="blok-penyedia" hidden>
+        <label for="nama-kanal" data-i18n="channel_label">Nama kanal</label>
+        <input type="text" id="nama-kanal" maxlength="40" data-i18n-ph="channel_placeholder" placeholder="Contoh: LYTOOS" autocomplete="off">
+
+        <label for="pertanyaan-debat" data-i18n="debate_label">Pertanyaan debat (kartu penutup)</label>
+        <input type="text" id="pertanyaan-debat" maxlength="140" autocomplete="off">
+
+        <label for="sumber-plat" data-i18n="plate_source_label">Sumber plat adegan</label>
+        <select id="sumber-plat">
+          <option value="upload" selected data-i18n="plate_upload">Gambar unggahan saya</option>
+          <option value="gemini" data-i18n="plate_gemini">Buat dengan Gemini (kunci sendiri)</option>
+        </select>
+
+        <div id="blok-kunci-plat" class="sub-blok" hidden>
+          <label for="kunci-gemini-plat" data-i18n="key_gemini_plate_label">Kunci API Google AI Studio (untuk membuat plat)</label>
+          <input type="password" id="kunci-gemini-plat" autocomplete="off">
+          <button id="tombol-simpan-kunci-plat" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
+          <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
+          <p class="status" id="status-kunci-plat" aria-live="polite"></p>
+        </div>
+
+        <div class="cek">
+          <input type="checkbox" id="chip-fakta" checked>
+          <label for="chip-fakta" data-i18n="chips_label">Chip fakta (pil emas berisi angka penting dari naskah)</label>
+        </div>
+        <p class="hint" data-i18n="production_hint">Mode produksi memakai plat layar penuh, judul hook kata per kata, chip fakta, wordmark kanal, dan kartu debat di 3 detik terakhir. Tanpa bilah progres tipis.</p>
+      </div>
+
+      <div id="blok-latar-sederhana">
+        <label for="tema" data-i18n="theme_label">Tema latar</label>
+        <select id="tema"></select>
+        <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG atau PNG)</label>
+        <input type="file" id="gambar" accept=".jpg,.jpeg,.png,.webp">
+      </div>
+
+      <div id="blok-gambar-adegan">
+        <label for="gambar-adegan" data-i18n="scenes_label">Gambar adegan (opsional, maksimal 10 gambar JPG atau PNG)</label>
+        <input type="file" id="gambar-adegan" accept=".jpg,.jpeg,.png,.webp" multiple>
+        <p class="info-berkas" id="info-gambar-adegan" hidden></p>
+        <p class="hint" data-i18n="scenes_hint">Gambar dipasangkan ke adegan secara berurutan dan dipakai bergiliran bila jumlah gambar lebih sedikit daripada adegan. Di mode produksi, gambar ini menjadi plat adegan.</p>
+      </div>
+
       <label for="musik" data-i18n="music_label">Musik latar (opsional, MP3 atau WAV)</label>
       <input type="file" id="musik" accept=".mp3,.wav,.m4a,.ogg">
+
       <button id="tombol-render" type="button" disabled data-i18n="btn_render">Render video</button>
       <p class="status" id="status-render" aria-live="polite"></p>
       <div id="video-kosong" class="empty" data-i18n="video_empty">Video hasil render akan muncul di sini.</div>
@@ -245,22 +348,64 @@
   </div>
 </main>
 
-<footer data-i18n="footer">Studio Narasi Indonesia adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet), subtitle dibuat lokal oleh Faster-Whisper, video dirakit oleh FFmpeg.</footer>
+<footer data-i18n="footer">Studio Narasi adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet) atau oleh ElevenLabs dan Google AI Studio dengan kunci API milikmu. Subtitle dibuat lokal oleh Faster-Whisper, video dirakit lokal oleh FFmpeg.</footer>
 
 <script>
 const $ = (id) => document.getElementById(id);
 let takeId = null;
 let daftarTema = [];
+let daftarPenyedia = [];
+let statusKunciTersimpan = {
+  elevenlabs_api_key_set: false,
+  elevenlabs_api_key_masked: "",
+  gemini_api_key_set: false,
+  gemini_api_key_masked: ""
+};
+const kunciKotor = { elevenlabs_api_key: false, gemini_api_key: false };
 
 const I18N = {
   id: {
-    tagline: "Tempel naskah, dapatkan video bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Gratis, tanpa kunci API, jalan di komputer sendiri.",
+    tagline: "Tempel naskah, dapatkan video bernarasi lengkap dengan subtitle, dalam Bahasa Indonesia atau Inggris. Suara lokal gratis, atau suara premium dengan kunci API milikmu. Render tetap berjalan di komputer sendiri.",
     lang_label: "Bahasa",
     sec_script: "Naskah",
-    script_hint: "Tulis atau tempel naskah dalam Bahasa Indonesia atau Inggris. Satu video pendek biasanya 90 sampai 160 kata.",
+    script_hint: "Tulis atau tempel naskah dalam Bahasa Indonesia atau Inggris. Pisahkan paragraf dengan baris kosong untuk membentuk adegan.",
     script_label: "Isi naskah",
     script_placeholder: "Contoh: Tahukah kamu, pada tahun 1883 Gunung Krakatau meletus begitu dahsyat hingga suaranya terdengar sampai Australia.",
     voice_label: "Suara narator",
+    provider_label: "Sumber suara",
+    custom_voice_label: "ID suara kustom (opsional, menimpa pilihan di atas)",
+    style_label: "Instruksi gaya baca (opsional)",
+    style_placeholder: "Contoh: Baca dengan gaya dokumenter yang hangat dan tegas",
+    key_elevenlabs_label: "Kunci API ElevenLabs",
+    key_gemini_label: "Kunci API Google AI Studio",
+    key_gemini_plate_label: "Kunci API Google AI Studio (untuk membuat plat)",
+    btn_save_key: "Simpan kunci di komputer ini",
+    key_note: "Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.",
+    key_saved: "Kunci tersimpan di komputer ini.",
+    key_saved_state: "Sudah tersimpan",
+    key_not_set: "Belum diisi",
+    key_no_change: "Ketik kunci baru untuk menyimpan, atau kosongkan lalu simpan untuk menghapus.",
+    substyle_label: "Gaya subtitle",
+    substyle_karaoke: "Karaoke (kata disorot)",
+    substyle_classic: "Klasik",
+    mode_label: "Mode video",
+    mode_simple: "Sederhana",
+    mode_production: "Produksi (gaya kanal)",
+    channel_label: "Nama kanal",
+    channel_placeholder: "Contoh: LYTOOS",
+    debate_label: "Pertanyaan debat (kartu penutup)",
+    debate_template: "Bagaimana menurutmu? Tulis pendapatmu di kolom komentar.",
+    plate_source_label: "Sumber plat adegan",
+    plate_upload: "Gambar unggahan saya",
+    plate_gemini: "Buat dengan Gemini (kunci sendiri)",
+    chips_label: "Chip fakta (pil emas berisi angka penting dari naskah)",
+    production_hint: "Mode produksi memakai plat layar penuh, judul hook kata per kata, chip fakta, wordmark kanal, dan kartu debat di 3 detik terakhir. Tanpa bilah progres tipis.",
+    scenes_label: "Gambar adegan (opsional, maksimal 10 gambar JPG atau PNG)",
+    scenes_hint: "Gambar dipasangkan ke adegan secara berurutan dan dipakai bergiliran bila jumlah gambar lebih sedikit daripada adegan. Di mode produksi, gambar ini menjadi plat adegan.",
+    scenes_selected: "{jumlah} gambar adegan dipilih.",
+    scenes_capped: "{jumlah} gambar dipilih, hanya 10 gambar pertama yang akan dipakai.",
+    step_plate_prompts: "Menulis prompt plat gambar",
+    step_plates: "Membuat plat gambar adegan",
     accuracy_label: "Ketepatan subtitle",
     accuracy_fast: "Cepat (Whisper base)",
     accuracy_balanced: "Seimbang (Whisper small)",
@@ -287,7 +432,7 @@ const I18N = {
     btn_render: "Render video",
     video_empty: "Video hasil render akan muncul di sini.",
     dl_mp4: "Unduh MP4",
-    footer: "Studio Narasi Indonesia adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet), subtitle dibuat lokal oleh Faster-Whisper, video dirakit oleh FFmpeg.",
+    footer: "Studio Narasi adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet) atau oleh ElevenLabs dan Google AI Studio dengan kunci API milikmu. Subtitle dibuat lokal oleh Faster-Whisper, video dirakit lokal oleh FFmpeg.",
     count: "{kata} kata, {karakter} karakter",
     estimate: "Perkiraan durasi: {detik} detik",
     working: "Sedang bekerja...",
@@ -295,7 +440,7 @@ const I18N = {
     empty_script: "Naskahnya masih kosong.",
     server_reject: "Server menolak permintaan (kode {kode}).",
     generic_error: "Terjadi kesalahan.",
-    narrate_done: "Selesai. Durasi narasi {durasi} detik, {jumlah} baris subtitle.",
+    narrate_done: "Selesai. Durasi narasi {durasi} detik, {adegan} adegan, {jumlah} baris subtitle.",
     need_narration: "Buat narasi dulu.",
     render_done: "Video selesai dirender.",
     step_narrating: "Membuat suara narasi",
@@ -309,13 +454,47 @@ const I18N = {
     }
   },
   en: {
-    tagline: "Paste a script, get a narrated video with subtitles, in Indonesian or English. Free, no API key, runs on your own computer.",
+    tagline: "Paste a script, get a narrated video with subtitles, in Indonesian or English. Free local voices, or premium voices with your own API key. Rendering always runs on your own computer.",
     lang_label: "Language",
     sec_script: "Script",
-    script_hint: "Write or paste a script in Indonesian or English. A short video usually takes 90 to 160 words.",
+    script_hint: "Write or paste a script in Indonesian or English. Separate paragraphs with a blank line to split into scenes.",
     script_label: "Script text",
     script_placeholder: "Example: Did you know that in 1883 Mount Krakatoa erupted so violently that the sound was heard all the way in Australia?",
     voice_label: "Narrator voice",
+    provider_label: "Voice source",
+    custom_voice_label: "Custom voice ID (optional, overrides the choice above)",
+    style_label: "Style instruction (optional)",
+    style_placeholder: "Example: Read in a warm, firm documentary style",
+    key_elevenlabs_label: "ElevenLabs API key",
+    key_gemini_label: "Google AI Studio API key",
+    key_gemini_plate_label: "Google AI Studio API key (for generating plates)",
+    btn_save_key: "Save key on this computer",
+    key_note: "Keys are stored only on this computer and are never sent anywhere except to the provider you choose. API usage costs belong to the key owner.",
+    key_saved: "Key saved on this computer.",
+    key_saved_state: "Saved",
+    key_not_set: "Not set",
+    key_no_change: "Type a new key to save, or clear the field and save to remove it.",
+    substyle_label: "Subtitle style",
+    substyle_karaoke: "Karaoke (words highlighted)",
+    substyle_classic: "Classic",
+    mode_label: "Video mode",
+    mode_simple: "Simple",
+    mode_production: "Production (channel style)",
+    channel_label: "Channel name",
+    channel_placeholder: "Example: LYTOOS",
+    debate_label: "Debate question (closing card)",
+    debate_template: "What do you think? Share your take in the comments.",
+    plate_source_label: "Scene plate source",
+    plate_upload: "My uploaded images",
+    plate_gemini: "Generate with Gemini (own key)",
+    chips_label: "Fact chips (gold pills with key numbers from the script)",
+    production_hint: "Production mode uses full-screen plates, a word-by-word hook title, fact chips, a channel wordmark, and a debate card in the last 3 seconds. No progress bar.",
+    scenes_label: "Scene images (optional, up to 10 JPG or PNG images)",
+    scenes_hint: "Images are matched to scenes in script order and repeat in rotation when there are fewer images than scenes. In production mode these images become the scene plates.",
+    scenes_selected: "{jumlah} scene image(s) selected.",
+    scenes_capped: "{jumlah} images selected, only the first 10 will be used.",
+    step_plate_prompts: "Writing plate image prompts",
+    step_plates: "Generating scene plates",
     accuracy_label: "Subtitle accuracy",
     accuracy_fast: "Fast (Whisper base)",
     accuracy_balanced: "Balanced (Whisper small)",
@@ -342,7 +521,7 @@ const I18N = {
     btn_render: "Render video",
     video_empty: "The rendered video will appear here.",
     dl_mp4: "Download MP4",
-    footer: "Studio Narasi Indonesia is free software under the MIT license, made by Lytoos. Voices are generated locally by Piper TTS (Indonesian and English, no internet), subtitles are generated locally by Faster-Whisper, and videos are assembled by FFmpeg.",
+    footer: "Studio Narasi is free software under the MIT license, made by Lytoos. Voices are generated locally by Piper TTS (Indonesian and English, no internet) or by ElevenLabs and Google AI Studio with your own API key. Subtitles are generated locally by Faster-Whisper, and videos are assembled locally by FFmpeg.",
     count: "{kata} words, {karakter} characters",
     estimate: "Estimated duration: {detik} seconds",
     working: "Working...",
@@ -350,7 +529,7 @@ const I18N = {
     empty_script: "The script is still empty.",
     server_reject: "The server rejected the request (code {kode}).",
     generic_error: "Something went wrong.",
-    narrate_done: "Done. The narration is {durasi} seconds long, with {jumlah} subtitle lines.",
+    narrate_done: "Done. The narration is {durasi} seconds long, {adegan} scene(s), {jumlah} subtitle lines.",
     need_narration: "Create the narration first.",
     render_done: "The video has finished rendering.",
     step_narrating: "Creating the narration voice",
@@ -366,8 +545,8 @@ const I18N = {
 };
 
 const CONTOH = {
-  id: "Tahukah kamu, Gunung Krakatau pernah meletus begitu dahsyat hingga suaranya terdengar sampai ke Australia, sejauh tiga ribu kilometer. Letusan tahun 1883 itu menghancurkan sebagian besar pulau, memicu tsunami setinggi tiga puluh meter, dan menurunkan suhu bumi selama bertahun-tahun. Dari sisa letusan itu lahir gunung baru yang kita kenal sebagai Anak Krakatau.",
-  en: "Did you know that Mount Krakatoa once erupted so violently that its sound was heard as far away as Australia, three thousand kilometers across the ocean? The eruption of 1883 destroyed most of the island, triggered a tsunami thirty meters high, and cooled the Earth for years. From its remains a new volcano rose, the one we now know as Anak Krakatau."
+  id: "Tahukah kamu, Gunung Krakatau pernah meletus begitu dahsyat hingga suaranya terdengar sampai ke Australia, sejauh 3.000 kilometer.\n\nLetusan tahun 1883 itu menghancurkan sebagian besar pulau, memicu tsunami setinggi 30 meter, dan menurunkan suhu bumi selama bertahun-tahun.\n\nDari sisa letusan itu lahir gunung baru yang kini kita kenal sebagai Anak Krakatau.",
+  en: "Did you know that Mount Krakatoa once erupted so violently that its sound was heard all the way in Australia, 3,000 kilometers across the ocean?\n\nThe eruption of 1883 destroyed most of the island, triggered a tsunami 30 meters high, and cooled the Earth for years.\n\nFrom its remains a new volcano rose, the one we now know as Anak Krakatau."
 };
 
 let bahasa = (() => {
@@ -395,12 +574,69 @@ function gambarTema() {
   ).join("");
 }
 
+function labelPenyedia(p) {
+  return bahasa === "en" ? (p.label_en || p.label) : p.label;
+}
+
+function segarkanPenyedia() {
+  const terpilih = $("penyedia").value || "piper";
+  $("penyedia").innerHTML = daftarPenyedia.map(p =>
+    '<option value="' + p.id + '"' + (p.id === terpilih ? " selected" : "") + ">" + labelPenyedia(p) + "</option>"
+  ).join("");
+  $("blok-piper").hidden = terpilih !== "piper";
+  $("blok-elevenlabs").hidden = terpilih !== "elevenlabs";
+  $("blok-gemini").hidden = terpilih !== "gemini";
+  $("blok-kunci").hidden = terpilih === "piper";
+}
+
+function segarkanModeVideo() {
+  const produksi = $("mode").value === "produksi";
+  const platGemini = $("sumber-plat").value === "gemini";
+  $("blok-produksi").hidden = !produksi;
+  $("blok-kunci-plat").hidden = !(produksi && platGemini);
+  $("blok-latar-sederhana").hidden = produksi;
+  $("blok-gambar-adegan").hidden = produksi && platGemini;
+}
+
+function terapkanStatusKunci() {
+  const s = statusKunciTersimpan;
+  const elPlaceholder = s.elevenlabs_api_key_set
+    ? s.elevenlabs_api_key_masked + " (" + t("key_saved_state") + ")"
+    : t("key_not_set");
+  const gmPlaceholder = s.gemini_api_key_set
+    ? s.gemini_api_key_masked + " (" + t("key_saved_state") + ")"
+    : t("key_not_set");
+  $("kunci-elevenlabs").placeholder = elPlaceholder;
+  $("kunci-gemini").placeholder = gmPlaceholder;
+  $("kunci-gemini-plat").placeholder = gmPlaceholder;
+}
+
+function segarkanInfoGambarAdegan() {
+  const total = $("gambar-adegan").files.length;
+  const info = $("info-gambar-adegan");
+  if (!total) {
+    info.hidden = true;
+    info.textContent = "";
+    return;
+  }
+  info.hidden = false;
+  info.textContent = total > 10
+    ? t("scenes_capped", {jumlah: total})
+    : t("scenes_selected", {jumlah: total});
+}
+
 function terapkanBahasa() {
   document.documentElement.lang = bahasa;
   $("bahasa").value = bahasa;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   gambarTema();
+  if (daftarPenyedia.length) segarkanPenyedia();
+  terapkanStatusKunci();
+  segarkanInfoGambarAdegan();
+  const debat = $("pertanyaan-debat");
+  const templatLain = bahasa === "en" ? I18N.id.debate_template : I18N.en.debate_template;
+  if (!debat.value || debat.value === templatLain) debat.value = t("debate_template");
   hitung();
 }
 
@@ -416,12 +652,59 @@ function hitung() {
   else $("tempo-nilai").textContent = nilai > 0 ? "+" + nilai + "% lebih cepat" : nilai + "% lebih lambat";
 }
 
+async function muatPengaturan() {
+  try {
+    const s = await (await fetch("/api/settings")).json();
+    statusKunciTersimpan = s;
+    terapkanStatusKunci();
+  } catch (e) { /* pengaturan opsional */ }
+}
+
+async function simpanKunci(badan, statusEl) {
+  statusEl.className = "status";
+  if (!Object.keys(badan).length) {
+    statusEl.textContent = t("key_no_change");
+    return;
+  }
+  try {
+    const res = await fetch("/api/settings", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(badan)
+    });
+    if (!res.ok) throw new Error(t("server_reject", {kode: res.status}));
+    statusKunciTersimpan = await res.json();
+    if ("elevenlabs_api_key" in badan) {
+      kunciKotor.elevenlabs_api_key = false;
+      $("kunci-elevenlabs").value = "";
+    }
+    if ("gemini_api_key" in badan) {
+      kunciKotor.gemini_api_key = false;
+      $("kunci-gemini").value = "";
+      $("kunci-gemini-plat").value = "";
+    }
+    terapkanStatusKunci();
+    statusEl.textContent = t("key_saved");
+    statusEl.classList.add("ok");
+  } catch (e) {
+    statusEl.textContent = t("failed") + e.message;
+    statusEl.classList.add("err");
+  }
+}
+
 async function muatPilihan() {
-  const suara = await (await fetch("/api/voices")).json();
-  $("suara").innerHTML = suara.voices.map(v => '<option value="' + v.id + '">' + v.label + "</option>").join("");
+  const data = await (await fetch("/api/voice-providers")).json();
+  daftarPenyedia = data.providers;
+  for (const p of daftarPenyedia) {
+    if (p.id === "piper") $("suara").innerHTML = p.voices.map(v => '<option value="' + v.id + '">' + v.label + "</option>").join("");
+    if (p.id === "elevenlabs") $("suara-elevenlabs").innerHTML = p.voices.map(v => '<option value="' + v.id + '">' + v.label + "</option>").join("");
+    if (p.id === "gemini") $("suara-gemini").innerHTML = p.voices.map(v => '<option value="' + v.id + '">' + v.label + "</option>").join("");
+  }
+  segarkanPenyedia();
   const tema = await (await fetch("/api/themes")).json();
   daftarTema = tema.themes;
   gambarTema();
+  await muatPengaturan();
 }
 
 async function tungguPekerjaan(jobId, statusEl) {
@@ -442,6 +725,21 @@ $("bahasa").addEventListener("change", () => {
   localStorage.setItem("sni-lang", bahasa);
   terapkanBahasa();
 });
+$("penyedia").addEventListener("change", segarkanPenyedia);
+$("mode").addEventListener("change", segarkanModeVideo);
+$("sumber-plat").addEventListener("change", segarkanModeVideo);
+$("gambar-adegan").addEventListener("change", segarkanInfoGambarAdegan);
+$("kunci-elevenlabs").addEventListener("input", () => { kunciKotor.elevenlabs_api_key = true; });
+$("kunci-gemini").addEventListener("input", () => { kunciKotor.gemini_api_key = true; });
+$("tombol-simpan-kunci").addEventListener("click", () => {
+  const badan = {};
+  if (kunciKotor.elevenlabs_api_key) badan.elevenlabs_api_key = $("kunci-elevenlabs").value;
+  if (kunciKotor.gemini_api_key) badan.gemini_api_key = $("kunci-gemini").value;
+  simpanKunci(badan, $("status-kunci"));
+});
+$("tombol-simpan-kunci-plat").addEventListener("click", () => {
+  simpanKunci({ gemini_api_key: $("kunci-gemini-plat").value }, $("status-kunci-plat"));
+});
 $("tombol-contoh").addEventListener("click", () => { $("naskah").value = CONTOH[bahasa]; hitung(); });
 $("naskah").addEventListener("input", hitung);
 $("tempo").addEventListener("input", hitung);
@@ -453,23 +751,50 @@ $("tombol-narasi").addEventListener("click", async () => {
   if (!$("naskah").value.trim()) { status.textContent = t("empty_script"); status.classList.add("err"); return; }
   tombol.disabled = true;
   try {
+    const penyedia = $("penyedia").value || "piper";
+    const badanNarasi = {
+      text: $("naskah").value,
+      provider: penyedia,
+      rate: Number($("tempo").value),
+      accuracy: $("akurasi").value,
+      subtitle_style: $("gaya-subtitle").value
+    };
+    if (penyedia === "piper") badanNarasi.voice = $("suara").value;
+    if (penyedia === "elevenlabs") {
+      badanNarasi.voice = $("suara-elevenlabs").value;
+      badanNarasi.custom_voice = $("suara-kustom-elevenlabs").value;
+    }
+    if (penyedia === "gemini") {
+      badanNarasi.voice = $("suara-gemini").value;
+      badanNarasi.style = $("gaya-gemini").value;
+    }
     const res = await fetch("/api/narrate", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ text: $("naskah").value, voice: $("suara").value, rate: Number($("tempo").value), accuracy: $("akurasi").value })
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(badanNarasi)
     });
-    if (!res.ok) throw new Error(t("server_reject", {kode: res.status}));
+    if (!res.ok) {
+      const pesan = await res.json().catch(() => null);
+      throw new Error((pesan && pesan.detail) || t("server_reject", {kode: res.status}));
+    }
     const { job_id } = await res.json();
     const hasil = await tungguPekerjaan(job_id, status);
     takeId = hasil.take_id;
+    const cap = "?t=" + Date.now();
     $("hasil-kosong").hidden = true;
     $("hasil-isi").hidden = false;
-    $("pemutar").src = hasil.audio_url;
+    $("pemutar").src = hasil.audio_url + cap;
     $("unduh-mp3").href = hasil.audio_url;
     $("unduh-srt").href = hasil.srt_url;
     $("daftar-cue").innerHTML = hasil.cues.map(c =>
       '<p><span class="t">' + c.start.toFixed(1) + "s</span>" + c.text.replace(/</g, "&lt;") + "</p>"
     ).join("");
-    status.textContent = t("narrate_done", {durasi: hasil.duration, jumlah: hasil.cues.length});
+    const jmlAdegan = (hasil.scenes && hasil.scenes.length) || 1;
+    status.textContent = t("narrate_done", {
+      durasi: hasil.duration,
+      adegan: jmlAdegan,
+      jumlah: hasil.cues.length
+    });
     status.classList.add("ok");
     $("tombol-render").disabled = false;
   } catch (e) {
@@ -492,7 +817,15 @@ $("tombol-render").addEventListener("click", async () => {
     form.append("title", $("judul-video-teks").value);
     form.append("theme", $("tema").value);
     form.append("format", $("format").value);
+    form.append("mode", $("mode").value);
+    form.append("subtitle_style", $("gaya-subtitle").value);
+    form.append("channel_name", $("nama-kanal").value);
+    form.append("debate_question", $("pertanyaan-debat").value);
+    form.append("chips", $("chip-fakta").checked ? "true" : "false");
+    form.append("plate_source", $("sumber-plat").value);
     if ($("gambar").files[0]) form.append("bg_image", $("gambar").files[0]);
+    const adeganTerpilih = Array.from($("gambar-adegan").files).slice(0, 10);
+    for (const berkas of adeganTerpilih) form.append("scene_images", berkas);
     if ($("musik").files[0]) form.append("music", $("musik").files[0]);
     const res = await fetch("/api/render", { method: "POST", body: form });
     if (!res.ok) {
@@ -501,9 +834,10 @@ $("tombol-render").addEventListener("click", async () => {
     }
     const { job_id } = await res.json();
     const hasil = await tungguPekerjaan(job_id, status);
+    const cap = "?t=" + Date.now();
     $("video-kosong").hidden = true;
     $("video-isi").hidden = false;
-    $("pemutar-video").src = hasil.video_url;
+    $("pemutar-video").src = hasil.video_url + cap;
     $("unduh-video").href = hasil.video_url;
     status.textContent = t("render_done");
     status.classList.add("ok");
@@ -516,6 +850,7 @@ $("tombol-render").addEventListener("click", async () => {
 });
 
 muatPilihan();
+segarkanModeVideo();
 terapkanBahasa();
 </script>
 </body>
