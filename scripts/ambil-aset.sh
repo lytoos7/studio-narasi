@@ -16,10 +16,22 @@ esac
 
 if [ ! -f tools/piper.bin ]; then
   echo "Mengunduh Piper..."
-  curl -sL -o /tmp/piper.tar.gz "https://github.com/rhasspy/piper/releases/download/${PIPER_VERSION}/${PIPER_TGZ}"
+  curl -sfL -o /tmp/piper.tar.gz "https://github.com/rhasspy/piper/releases/download/${PIPER_VERSION}/${PIPER_TGZ}"
   tar xzf /tmp/piper.tar.gz -C /tmp
   cp /tmp/piper/piper tools/piper.bin
-  cp /tmp/piper/libespeak-ng.so* /tmp/piper/libonnxruntime.so* /tmp/piper/libpiper_phonemize.so* /tmp/piper/libtashkeel_model.ort tools/
+  # Pustaka pendamping Piper berbeda akhiran per platform:
+  # Linux memakai .so, macOS memakai .dylib.
+  if [ "$(uname -s)" = "Darwin" ]; then
+    POLA_PUSTAKA="libespeak-ng*.dylib libonnxruntime*.dylib libpiper_phonemize*.dylib"
+  else
+    POLA_PUSTAKA="libespeak-ng.so* libonnxruntime.so* libpiper_phonemize.so*"
+  fi
+  for pola in $POLA_PUSTAKA; do
+    for berkas in /tmp/piper/$pola; do
+      if [ -e "$berkas" ]; then cp "$berkas" tools/; fi
+    done
+  done
+  cp /tmp/piper/libtashkeel_model.ort tools/
   cp -r /tmp/piper/espeak-ng-data tools/
   chmod +x tools/piper.bin
 fi
@@ -39,8 +51,8 @@ voice_ok() {
 }
 
 download_voice() {
-  curl -sL -o "$MODEL" "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
-  curl -sL -o "$MODEL.json" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
+  curl -sfL -o "$MODEL" "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
+  curl -sfL -o "$MODEL.json" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
 }
 
 # Bila Python tersedia, pengunduh Python lintas platform

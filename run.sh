@@ -13,24 +13,39 @@ fi
 
 if [ ! -d .venv ]; then
   python3 -m venv .venv
+fi
+
+# Pulihkan .venv yang setengah jadi: foldernya mungkin sudah ada tetapi
+# paketnya belum terpasang, misalnya karena internet putus di tengah
+# pemasangan pertama. Keberadaan uvicorn yang menjadi bukti paket utuh.
+if ! .venv/bin/python -c "import uvicorn" >/dev/null 2>&1; then
   if ! .venv/bin/pip install -r requirements.txt; then
     echo "Gagal memasang kebutuhan Python. Periksa koneksi internet, lalu jalankan lagi run.sh."
     exit 1
   fi
 fi
 
-if [ ! -f tools/piper.bin ] || [ ! -f models/id_ID-news_tts-medium.onnx ]; then
+if [ ! -f tools/piper.bin ] || [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
   bash scripts/ambil-aset.sh || true
 fi
 
-# Cadangan lintas platform: bila model suara masih belum ada, coba
+# Cadangan lintas platform: bila model suara masih belum lengkap, coba
 # pengunduh Python murni (urllib) sebelum menyerah.
-if [ ! -f models/id_ID-news_tts-medium.onnx ] && command -v python3 >/dev/null 2>&1; then
-  python3 scripts/ambil-aset.py || true
+if [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
+  if command -v python3 >/dev/null 2>&1; then
+    python3 scripts/ambil-aset.py || true
+  fi
 fi
 
 if [ ! -f tools/piper.bin ]; then
   echo "Berkas tools/piper.bin tidak ditemukan, unduhan aset Piper tidak lengkap."
+  echo "Jalankan ./cek-sistem.sh untuk melihat bagian mana yang belum lengkap."
+  exit 1
+fi
+
+# Server tidak boleh menyala sebelum model suara lengkap dua berkasnya.
+if [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
+  echo "Model suara Bahasa Indonesia belum lengkap: berkas .onnx dan .onnx.json harus ada."
   echo "Jalankan ./cek-sistem.sh untuk melihat bagian mana yang belum lengkap."
   exit 1
 fi

@@ -8,7 +8,7 @@ if errorlevel 1 goto :python_missing
 python --version >nul 2>nul
 if errorlevel 1 goto :python_missing
 
-if not exist .venv (
+if not exist .venv\Scripts\python.exe (
   python -m venv .venv
   if errorlevel 1 (
     echo Gagal membuat folder .venv.
@@ -18,6 +18,15 @@ if not exist .venv (
     pause
     exit /b 1
   )
+)
+
+REM Pulihkan .venv yang setengah jadi: foldernya mungkin sudah ada tetapi
+REM paketnya belum terpasang, misalnya karena internet putus di tengah
+REM pemasangan pertama. Keberadaan uvicorn menjadi bukti paket utuh.
+REM Recover a half-finished .venv: the folder may exist while its packages
+REM were never installed, for example when the connection dropped midway.
+.venv\Scripts\python -c "import uvicorn" >nul 2>nul
+if errorlevel 1 (
   .venv\Scripts\pip install -r requirements.txt
   if errorlevel 1 (
     echo ============================================================
@@ -34,6 +43,7 @@ if not exist .venv (
 set NEED_ASSETS=
 if not exist tools\piper\piper.exe set NEED_ASSETS=1
 if not exist models\id_ID-news_tts-medium.onnx set NEED_ASSETS=1
+if not exist models\id_ID-news_tts-medium.onnx.json set NEED_ASSETS=1
 if defined NEED_ASSETS (
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\ambil-aset.ps1
   if errorlevel 1 (
@@ -47,7 +57,10 @@ REM Cadangan lintas platform: bila model suara masih belum ada, coba
 REM pengunduh Python murni dari .venv.
 REM Cross-platform fallback: if the voice model is still missing, try
 REM the pure Python downloader from .venv.
-if not exist models\id_ID-news_tts-medium.onnx (
+set NEED_PYDL=
+if not exist models\id_ID-news_tts-medium.onnx set NEED_PYDL=1
+if not exist models\id_ID-news_tts-medium.onnx.json set NEED_PYDL=1
+if defined NEED_PYDL (
   if exist .venv\Scripts\python.exe (
     .venv\Scripts\python scripts\ambil-aset.py
   )
@@ -56,6 +69,15 @@ if not exist models\id_ID-news_tts-medium.onnx (
 if not exist tools\piper\piper.exe (
   echo Berkas tools\piper\piper.exe tidak ditemukan, unduhan aset Piper tidak lengkap.
   echo The file tools\piper\piper.exe is missing, the Piper download was incomplete.
+  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
+  echo Run cek-sistem.bat to see which part is incomplete.
+  pause
+  exit /b 1
+)
+
+if not exist models\id_ID-news_tts-medium.onnx.json (
+  echo Berkas model suara belum lengkap, berkas .onnx.json tidak ditemukan.
+  echo The voice model files are incomplete, the .onnx.json file is missing.
   echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
   echo Run cek-sistem.bat to see which part is incomplete.
   pause

@@ -30,7 +30,7 @@ import urllib.request
 import wave
 from pathlib import Path
 
-from .narasi import probe_duration
+from .narasi import _concat_entry, _split_chunks, probe_duration
 
 DEFAULT_ELEVENLABS_BASE = "https://api.elevenlabs.io"
 DEFAULT_GEMINI_BASE = "https://generativelanguage.googleapis.com"
@@ -225,6 +225,21 @@ def _gemini_scene(
     return _to_wav(raw_wav, workdir / f"{tag}.wav")
 
 
+def _merge_chunk_wavs(wavs: list[Path], workdir: Path, tag: str) -> Path:
+    """Gabung WAV potongan-potongan satu adegan menjadi satu WAV adegan."""
+    merged = workdir / f"{tag}.wav"
+    list_file = workdir / f"{tag}-concat.txt"
+    list_file.write_text(
+        "".join(_concat_entry(p) for p in wavs), encoding="utf-8"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file),
+         "-c:a", "pcm_s16le", str(merged)],
+        check=True, capture_output=True,
+    )
+    return merged
+
+
 def synthesize_scenes_api(
     provider: str,
     scenes: list[str],
@@ -236,7 +251,13 @@ def synthesize_scenes_api(
     progress=None,
 ) -> list[dict]:
     """Sintesis tiap adegan lewat penyedia eksternal; bentuk hasil sama
-    dengan synthesize_scenes milik Piper (index, text, wav, start, duration)."""
+    dengan synthesize_scenes milik Piper (index, text, wav, start, duration).
+
+    Adegan panjang dipecah dulu menjadi potongan aman di batas kalimat
+    (batas yang sama seperti Piper, sekitar 700 karakter) agar penyedia
+    eksternal tidak menolak atau kehabisan waktu pada satu permintaan
+    raksasa; audio potongan lalu digabung kembali menjadi satu WAV
+    per adegan."""
     if not api_key:
         name = "ElevenLabs" if provider == "elevenlabs" else "Google AI Studio"
         raise RuntimeError(
@@ -250,12 +271,27 @@ def synthesize_scenes_api(
     cursor = 0.0
     for i, scene in enumerate(scenes):
         tag = f"adegan-{i:02d}"
-        if provider == "elevenlabs":
-            wav = _elevenlabs_scene(scene, voice_id, api_key, rate_percent, workdir, tag)
-        elif provider == "gemini":
-            wav = _gemini_scene(scene, voice_id, api_key, style, workdir, tag)
-        else:
-            raise ValueError("Penyedia tidak dikenal. / Unknown provider.")
+        chunks = _split_chunks(scene) or [scene]
+        chunk_wavs: list[Path] = []
+        for j, chunk in enumerate(chunks):
+            chunk_tag = f"{tag}-{j:03d}" if len(chunks) > 1 else tag
+            if provider == "elevenlabs":
+                chunk_wavs.append(
+                    _elevenlabs_scene(
+                        chunk, voice_id, api_key, rate_percent, workdir, chunk_tag
+                    )
+                )
+            elif provider == "gemini":
+                chunk_wavs.append(
+                    _gemini_scene(chunk, voice_id, api_key, style, workdir, chunk_tag)
+                )
+            else:
+                raise ValueError("Penyedia tidak dikenal. / Unknown provider.")
+        wav = (
+            _merge_chunk_wavs(chunk_wavs, workdir, tag)
+            if len(chunk_wavs) > 1
+            else chunk_wavs[0]
+        )
         duration = probe_duration(wav)
         results.append(
             {"index": i, "text": scene, "wav": wav, "start": cursor, "duration": duration}

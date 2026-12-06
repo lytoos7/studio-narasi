@@ -17,7 +17,7 @@ $MinModelBytes = 60000000
 
 function Download-File($Url, $Out) {
     if (Get-Command curl.exe -ErrorAction SilentlyContinue) {
-        curl.exe -L -o $Out $Url
+        curl.exe -fL -o $Out $Url
         if ($LASTEXITCODE -ne 0) { throw "Unduhan gagal (download failed): $Url" }
     } else {
         Invoke-WebRequest -Uri $Url -OutFile $Out

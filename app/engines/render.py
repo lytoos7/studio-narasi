@@ -55,7 +55,10 @@ def _ycbcr(hex_color: str) -> tuple[int, int, int]:
 
 
 def _escape_filter_path(path: Path) -> str:
-    return str(path).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+    text = str(path).replace("\\", "/")
+    for ch in (":", "'", ";", ",", "[", "]"):
+        text = text.replace(ch, "\\" + ch)
+    return text
 
 
 def _with_title(
@@ -271,7 +274,10 @@ def render_video(
         ]
         filters.append("[0:v]setsar=1[bgbase]")
 
-    filters.append("[bgbase]vignette=angle=PI/4,noise=alls=4:allf=t[bg]")
+    # Paksa yuv420p sejak awal rantai: sumber gradasi lavfi keluar sebagai
+    # RGB, sedangkan filter geq bilah progres di bawah mengasumsikan
+    # subsampling kroma YUV 4:2:0 (lebar kroma = lebar // 2).
+    filters.append("[bgbase]format=yuv420p,vignette=angle=PI/4,noise=alls=4:allf=t[bg]")
 
     inputs += ["-i", str(narration)]
     narration_idx = 1

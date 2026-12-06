@@ -45,7 +45,7 @@ def _voice_ok() -> bool:
 
 def _download(url: str, dest: Path) -> None:
     request = urllib.request.Request(
-        url, headers={"User-Agent": "StudioNarasi/1.3"}
+        url, headers={"User-Agent": "StudioNarasi/2.0"}
     )
     tmp = dest.with_name(dest.name + ".part")
     try:

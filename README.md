@@ -35,9 +35,45 @@ Hasil yang bisa diunduh: MP3 narasi, berkas subtitle SRT, dan video MP4.
 
 ## Mulai cepat
 
+Cara paling mudah untuk pembeli paket ZIP: ekstrak ZIP di folder mana pun, lalu jalankan skrip mulai. Tidak perlu git clone.
+
 Linux dan macOS:
 
 ```bash
-git clone [https://github.com/lytoos7/studio-narasi-indonesia.git](https://github.com/lytoos7/studio-narasi-indonesia.git)
+./run.sh
+```
+
+Windows: klik dua kali `run.bat`, atau jalankan dari terminal:
+
+```bat
+run.bat
+```
+
+Dari repositori Git (untuk yang mengambil kode sumber):
+
+```bash
+git clone https://github.com/lytoos7/studio-narasi-indonesia.git
 cd studio-narasi-indonesia
 ./run.sh
+```
+
+Pemakaian pertama memasang paket Python ke folder `.venv` dan mengunduh biner Piper serta model suara Indonesia (sekitar 63 MB). Skrip mulai juga memulihkan `.venv` yang setengah jadi: bila foldernya ada tetapi paketnya belum terpasang, pemasangan diulang otomatis. Setelah server menyala, buka http://127.0.0.1:8000 di browser. Bila ada yang gagal, jalankan pemeriksa sistem: `cek-sistem.bat` di Windows atau `./cek-sistem.sh` di Linux dan macOS.
+
+## Memakai aplikasi
+
+1. Tempel naskah di halaman utama. Paragraf yang dipisah baris kosong menjadi adegan.
+2. Pilih sumber suara: Piper lokal (bawaan, gratis, luring) atau penyedia API dengan kunci milik sendiri.
+3. Klik Buat narasi dan subtitle, tunggu sampai MP3 dan subtitle selesai.
+4. Atur judul, format, mode video, gambar, dan musik, lalu klik Render video. Hasil MP4 tersimpan di folder `outputs/`.
+
+## Catatan jujur tentang fitur awan
+
+Suara ElevenLabs, Gemini TTS, dan pembuatan plat gambar Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji memakai kunci API awan asli, jadi hasil, ketersediaan model, dan perilakunya bisa berbeda saat dipakai dengan kunci sungguhan. Suara lokal Piper tidak terpengaruh catatan ini dan berjalan sepenuhnya luring.
+
+## API HTTP
+
+Server lokal menyediakan endpoint JSON untuk agen dan skrip: GET /api/health, GET /api/voices, GET /api/voice-providers, GET dan POST /api/settings (kunci selalu tampil tersamar), GET /api/themes, POST /api/narrate, POST /api/render (multipart), GET /api/jobs/{id}, dan GET /files/{name} untuk mengunduh hasil. Pekerjaan berjalan satu per satu; permintaan narasi atau render saat pekerjaan lain masih berjalan ditolak dengan kode 409.
+
+## Lisensi
+
+Studio Narasi adalah perangkat lunak komersial berlisensi satu proyek dari Lytoos. Video hasil render boleh dipakai dan dijual secara komersial, tetapi kode sumbernya tidak boleh dibagikan ulang atau dijual kembali. Teks lengkap ada di berkas LICENSE.

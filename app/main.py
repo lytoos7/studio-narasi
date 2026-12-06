@@ -1,4 +1,4 @@
-"""Server Studio Narasi Indonesia.
+"""Server Studio Narasi.
 
 Satu proses FastAPI melayani UI web dan tiga tahap kerja:
 narasi (Piper lokal, ElevenLabs, atau Google AI Studio), subtitle
@@ -14,7 +14,7 @@ import threading
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -31,10 +31,30 @@ OUTPUTS = ROOT / "outputs"
 STATIC = Path(__file__).resolve().parent / "static"
 OUTPUTS.mkdir(exist_ok=True)
 
-app = FastAPI(title="Studio Narasi Indonesia", version="2.0.0")
+app = FastAPI(title="Studio Narasi", version="2.0.0")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 _jobs: dict[str, dict] = {}
+
+# Kunci pekerjaan global: hanya satu pekerjaan narasi/render berjalan
+# pada satu waktu, sesuai janji dokumentasi "jobs run one at a time".
+_job_lock = threading.Lock()
+
+
+def _check_origin(request: Request) -> None:
+    """Tolak POST yang membawa header Origin dari situs lain.
+
+    Permintaan tanpa header Origin (curl, agen lokal, klien uji) tetap
+    diizinkan; yang ditolak hanya Origin yang host-nya berbeda dari
+    host server ini, untuk mencegah pemicuan lintas situs dari browser.
+    """
+    origin = request.headers.get("origin")
+    if not origin:
+        return
+    host = request.headers.get("host", "")
+    if host and origin.rstrip("/").lower().endswith("://" + host.lower()):
+        return
+    raise HTTPException(403, "Origin tidak diizinkan. / Origin not allowed.")
 
 
 def _new_job(kind: str) -> str:
@@ -58,6 +78,29 @@ def _run_job(job_id: str, fn) -> None:
     except Exception as exc:
         job["status"] = "error"
         job["error"] = settings_store.sanitize_text(str(exc))
+
+
+def _start_job(job_id: str, fn) -> None:
+    """Mulai pekerjaan latar sambil memegang kunci pekerjaan global.
+
+    Bila pekerjaan lain masih berjalan, permintaan ditolak dengan 409
+    agar tidak ada dua render/narasi yang berebut berkas keluaran.
+    """
+    if not _job_lock.acquire(blocking=False):
+        raise HTTPException(
+            409,
+            "Masih ada pekerjaan yang berjalan. Tunggu sampai selesai, "
+            "lalu coba lagi. / Another job is still running. Wait for "
+            "it to finish, then try again.",
+        )
+
+    def runner() -> None:
+        try:
+            _run_job(job_id, fn)
+        finally:
+            _job_lock.release()
+
+    threading.Thread(target=runner, daemon=True).start()
 
 
 class NarrateRequest(BaseModel):
@@ -115,7 +158,8 @@ def themes():
 
 
 @app.post("/api/narrate")
-def narrate(req: NarrateRequest):
+def narrate(req: NarrateRequest, request: Request):
+    _check_origin(request)
     if req.accuracy not in subtitle_engine.ACCURACY_LEVELS:
         raise HTTPException(
             400,
@@ -217,7 +261,7 @@ def narrate(req: NarrateRequest):
             "scenes": scenes_meta,
         }
 
-    threading.Thread(target=_run_job, args=(job_id, work), daemon=True).start()
+    _start_job(job_id, work)
     return {"job_id": job_id}
 
 
@@ -250,6 +294,7 @@ def _compute_hook_schedule(
 
 @app.post("/api/render")
 async def render(
+    request: Request,
     take_id: str = Form(...),
     title: str = Form(""),
     theme: str = Form("tinta"),
@@ -264,6 +309,7 @@ async def render(
     scene_images: list[UploadFile] | None = File(None),
     music: UploadFile | None = File(None),
 ):
+    _check_origin(request)
     if not re.fullmatch(r"[a-f0-9]{12}", take_id):
         raise HTTPException(400, "take_id tidak sah. / Invalid take_id.")
     if format not in render_engine.FORMATS:
@@ -508,7 +554,7 @@ async def render(
             )
         return {"video_url": f"/files/{take_id}-video.mp4"}
 
-    threading.Thread(target=_run_job, args=(job_id, work), daemon=True).start()
+    _start_job(job_id, work)
     return {"job_id": job_id}
 
 
@@ -524,6 +570,10 @@ def job_status(job_id: str):
 def files(name: str):
     if not re.fullmatch(r"[A-Za-z0-9._-]+", name):
         raise HTTPException(400, "Nama berkas tidak sah. / Invalid file name.")
+    # Berkas metadata internal pekerjaan (daftar adegan dan isyarat
+    # subtitle) bukan hasil unduhan; jangan pernah disajikan.
+    if name.startswith(".") or name.endswith((".scenes.json", ".cues.json")):
+        raise HTTPException(404, "Berkas tidak ditemukan. / File not found.")
     path = OUTPUTS / name
     if not path.exists() or not path.is_file():
         raise HTTPException(404, "Berkas tidak ditemukan. / File not found.")

@@ -1,1 +1,1 @@
-"""Paket mesin Studio Narasi Indonesia."""
+"""Paket mesin Studio Narasi."""

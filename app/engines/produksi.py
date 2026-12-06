@@ -57,7 +57,7 @@ def make_wordmark(channel: str, out_path: Path, fmt: str = "9:16") -> Path:
     font = _font(FONT_XBOLD, size)
     probe = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
     draw = ImageDraw.Draw(probe)
-    name = " ".join(channel.split())[:36].upper() or "LYTOOS"
+    name = " ".join(channel.split())[:36].upper()
     tw, th = _text_size(draw, name, font)
     pad_x, pad_y, bar_w, gap = 20, 14, 10, 14
     width = pad_x * 2 + bar_w + gap + tw
@@ -228,7 +228,7 @@ def make_debate_card(
         width=3,
     )
 
-    name = " ".join(channel.split())[:36] or "LYTOOS"
+    name = " ".join(channel.split())[:36]
     is_vertical = height > width
 
     # Nama kanal berhuruf kapital di bagian atas.

@@ -225,6 +225,7 @@
       <div id="blok-kunci" hidden>
         <button id="tombol-simpan-kunci" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
         <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
+        <p class="hint" data-i18n="api_beta_note">Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.</p>
         <p class="status" id="status-kunci" aria-live="polite"></p>
       </div>
 
@@ -249,6 +250,7 @@
           </select>
         </div>
       </div>
+      <p class="hint" id="catatan-tempo-gemini" data-i18n="tempo_gemini_note" hidden>Tempo bicara tidak berlaku untuk suara Google AI Studio (Gemini TTS); penyedia itu membaca dengan tempo bawaannya.</p>
       <p class="hint" data-i18n="accuracy_hint">Model yang lebih besar diunduh saat pertama kali dipakai, prosesnya lebih lambat, tetapi subtitle lebih tepat.</p>
 
       <div class="actions">
@@ -310,6 +312,7 @@
           <input type="password" id="kunci-gemini-plat" autocomplete="off">
           <button id="tombol-simpan-kunci-plat" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
           <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
+          <p class="hint" data-i18n="api_beta_note">Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.</p>
           <p class="status" id="status-kunci-plat" aria-live="polite"></p>
         </div>
 
@@ -348,7 +351,7 @@
   </div>
 </main>
 
-<footer data-i18n="footer">Studio Narasi adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet) atau oleh ElevenLabs dan Google AI Studio dengan kunci API milikmu. Subtitle dibuat lokal oleh Faster-Whisper, video dirakit lokal oleh FFmpeg.</footer>
+<footer data-i18n="footer">Studio Narasi adalah perangkat lunak komersial berlisensi satu proyek dari Lytoos (lihat berkas LICENSE). Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet) atau oleh ElevenLabs dan Google AI Studio dengan kunci API milikmu. Subtitle dibuat lokal oleh Faster-Whisper, video dirakit lokal oleh FFmpeg.</footer>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -385,6 +388,9 @@ const I18N = {
     key_saved_state: "Sudah tersimpan",
     key_not_set: "Belum diisi",
     key_no_change: "Ketik kunci baru untuk menyimpan, atau kosongkan lalu simpan untuk menghapus.",
+    api_beta_note: "Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.",
+    tempo_gemini_note: "Tempo bicara tidak berlaku untuk suara Google AI Studio (Gemini TTS); penyedia itu membaca dengan tempo bawaannya.",
+    key_unsaved_warn: "Kunci API yang kamu ketik belum disimpan. Klik tombol Simpan kunci di komputer ini dulu, lalu buat narasi.",
     substyle_label: "Gaya subtitle",
     substyle_karaoke: "Karaoke (kata disorot)",
     substyle_classic: "Klasik",
@@ -432,7 +438,7 @@ const I18N = {
     btn_render: "Render video",
     video_empty: "Video hasil render akan muncul di sini.",
     dl_mp4: "Unduh MP4",
-    footer: "Studio Narasi adalah perangkat lunak bebas berlisensi MIT, dibuat oleh Lytoos. Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet) atau oleh ElevenLabs dan Google AI Studio dengan kunci API milikmu. Subtitle dibuat lokal oleh Faster-Whisper, video dirakit lokal oleh FFmpeg.",
+    footer: "Studio Narasi adalah perangkat lunak komersial berlisensi satu proyek dari Lytoos (lihat berkas LICENSE). Suara dibuat lokal oleh Piper TTS (Bahasa Indonesia dan Inggris, tanpa internet) atau oleh ElevenLabs dan Google AI Studio dengan kunci API milikmu. Subtitle dibuat lokal oleh Faster-Whisper, video dirakit lokal oleh FFmpeg.",
     count: "{kata} kata, {karakter} karakter",
     estimate: "Perkiraan durasi: {detik} detik",
     working: "Sedang bekerja...",
@@ -474,6 +480,9 @@ const I18N = {
     key_saved_state: "Saved",
     key_not_set: "Not set",
     key_no_change: "Type a new key to save, or clear the field and save to remove it.",
+    api_beta_note: "Note: ElevenLabs voices, Gemini TTS, and Gemini plate generation are experimental (beta) features. They have only been verified against a local mock server and have not yet been tested with real cloud API keys, so results and availability may differ.",
+    tempo_gemini_note: "The speaking tempo does not apply to Google AI Studio voices (Gemini TTS); that provider reads at its own default pace.",
+    key_unsaved_warn: "The API key you typed has not been saved yet. Click the Save key on this computer button first, then create the narration.",
     substyle_label: "Subtitle style",
     substyle_karaoke: "Karaoke (words highlighted)",
     substyle_classic: "Classic",
@@ -521,7 +530,7 @@ const I18N = {
     btn_render: "Render video",
     video_empty: "The rendered video will appear here.",
     dl_mp4: "Download MP4",
-    footer: "Studio Narasi is free software under the MIT license, made by Lytoos. Voices are generated locally by Piper TTS (Indonesian and English, no internet) or by ElevenLabs and Google AI Studio with your own API key. Subtitles are generated locally by Faster-Whisper, and videos are assembled locally by FFmpeg.",
+    footer: "Studio Narasi is commercial software licensed for a single project by Lytoos (see the LICENSE file). Voices are generated locally by Piper TTS (Indonesian and English, no internet) or by ElevenLabs and Google AI Studio with your own API key. Subtitles are generated locally by Faster-Whisper, and videos are assembled locally by FFmpeg.",
     count: "{kata} words, {karakter} characters",
     estimate: "Estimated duration: {detik} seconds",
     working: "Working...",
@@ -587,6 +596,7 @@ function segarkanPenyedia() {
   $("blok-elevenlabs").hidden = terpilih !== "elevenlabs";
   $("blok-gemini").hidden = terpilih !== "gemini";
   $("blok-kunci").hidden = terpilih === "piper";
+  $("catatan-tempo-gemini").hidden = terpilih !== "gemini";
 }
 
 function segarkanModeVideo() {
@@ -709,7 +719,9 @@ async function muatPilihan() {
 
 async function tungguPekerjaan(jobId, statusEl) {
   for (;;) {
-    const job = await (await fetch("/api/jobs/" + jobId)).json();
+    const res = await fetch("/api/jobs/" + jobId);
+    if (!res.ok) throw new Error(t("server_reject", {kode: res.status}));
+    const job = await res.json();
     if (job.status === "running" || job.status === "queued") {
       statusEl.textContent = job.step ? t("step_" + job.step) + "..." : t("working");
       await new Promise(r => setTimeout(r, 1500));
@@ -731,6 +743,7 @@ $("sumber-plat").addEventListener("change", segarkanModeVideo);
 $("gambar-adegan").addEventListener("change", segarkanInfoGambarAdegan);
 $("kunci-elevenlabs").addEventListener("input", () => { kunciKotor.elevenlabs_api_key = true; });
 $("kunci-gemini").addEventListener("input", () => { kunciKotor.gemini_api_key = true; });
+$("kunci-gemini-plat").addEventListener("input", () => { kunciKotor.gemini_api_key = true; });
 $("tombol-simpan-kunci").addEventListener("click", () => {
   const badan = {};
   if (kunciKotor.elevenlabs_api_key) badan.elevenlabs_api_key = $("kunci-elevenlabs").value;
@@ -738,7 +751,9 @@ $("tombol-simpan-kunci").addEventListener("click", () => {
   simpanKunci(badan, $("status-kunci"));
 });
 $("tombol-simpan-kunci-plat").addEventListener("click", () => {
-  simpanKunci({ gemini_api_key: $("kunci-gemini-plat").value }, $("status-kunci-plat"));
+  const badan = {};
+  if (kunciKotor.gemini_api_key) badan.gemini_api_key = $("kunci-gemini-plat").value;
+  simpanKunci(badan, $("status-kunci-plat"));
 });
 $("tombol-contoh").addEventListener("click", () => { $("naskah").value = CONTOH[bahasa]; hitung(); });
 $("naskah").addEventListener("input", hitung);
@@ -752,6 +767,12 @@ $("tombol-narasi").addEventListener("click", async () => {
   tombol.disabled = true;
   try {
     const penyedia = $("penyedia").value || "piper";
+    if ((penyedia === "elevenlabs" && kunciKotor.elevenlabs_api_key) ||
+        (penyedia === "gemini" && kunciKotor.gemini_api_key)) {
+      status.textContent = t("key_unsaved_warn");
+      status.classList.add("err");
+      return;
+    }
     const badanNarasi = {
       text: $("naskah").value,
       provider: penyedia,
