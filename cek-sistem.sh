@@ -23,11 +23,18 @@ else
   miss "Python 3 tidak ditemukan" "Pasang Python 3.10+, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
 fi
 
-# FFmpeg
+# FFmpeg 5.0+
 if command -v ffmpeg >/dev/null 2>&1; then
-  ok "FFmpeg ditemukan di PATH"
+  FFMAJ=$(ffmpeg -version 2>/dev/null | head -n 1 | sed -n 's/^ffmpeg version \([0-9][0-9]*\).*/\1/p')
+  if [ -z "$FFMAJ" ]; then
+    ok "FFmpeg ditemukan di PATH (nomor versi tidak terbaca, syarat 5.0+ tidak dapat dipastikan)"
+  elif [ "$FFMAJ" -ge 5 ]; then
+    ok "FFmpeg versi $FFMAJ.x (memenuhi syarat 5.0 atau lebih baru)"
+  else
+    miss "FFmpeg versi $FFMAJ.x lebih lama dari syarat 5.0" "Perbarui FFmpeg ke 5.0 atau lebih baru, contoh Ubuntu: sudo apt install ffmpeg, macOS: brew install ffmpeg"
+  fi
 else
-  miss "FFmpeg tidak ditemukan di PATH" "Pasang FFmpeg, contoh Ubuntu: sudo apt install ffmpeg, macOS: brew install ffmpeg"
+  miss "FFmpeg tidak ditemukan di PATH" "Pasang FFmpeg 5.0 atau lebih baru, contoh Ubuntu: sudo apt install ffmpeg, macOS: brew install ffmpeg"
 fi
 
 # Lingkungan virtual

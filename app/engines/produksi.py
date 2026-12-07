@@ -231,26 +231,29 @@ def make_debate_card(
     name = " ".join(channel.split())[:36]
     is_vertical = height > width
 
-    # Nama kanal berhuruf kapital di bagian atas.
-    label_size = 34 if is_vertical else 36
-    label_font = _font(FONT_SEMIBOLD, label_size)
-    label_y = int(height * (0.12 if is_vertical else 0.14))
-    draw.text(
-        (width / 2, label_y),
-        name.upper(),
-        font=label_font,
-        fill=GOLD + (255,),
-        anchor="mm",
-    )
+    # Nama kanal berhuruf kapital di bagian atas, hanya bila nama kanal
+    # diisi; tanpa nama, garis aksen emasnya pun tidak digambar agar
+    # tidak ada garis melayang tanpa label.
+    if name:
+        label_size = 34 if is_vertical else 36
+        label_font = _font(FONT_SEMIBOLD, label_size)
+        label_y = int(height * (0.12 if is_vertical else 0.14))
+        draw.text(
+            (width / 2, label_y),
+            name.upper(),
+            font=label_font,
+            fill=GOLD + (255,),
+            anchor="mm",
+        )
 
-    # Garis aksen emas pendek di bawah label.
-    rule_w = int(width * (0.18 if is_vertical else 0.12))
-    rule_y = label_y + int(label_size * 0.95)
-    draw.rounded_rectangle(
-        [(width - rule_w) / 2, rule_y, (width + rule_w) / 2, rule_y + 8],
-        radius=4,
-        fill=GOLD + (255,),
-    )
+        # Garis aksen emas pendek di bawah label.
+        rule_w = int(width * (0.18 if is_vertical else 0.12))
+        rule_y = label_y + int(label_size * 0.95)
+        draw.rounded_rectangle(
+            [(width - rule_w) / 2, rule_y, (width + rule_w) / 2, rule_y + 8],
+            radius=4,
+            fill=GOLD + (255,),
+        )
 
     # Pertanyaan besar, menyusut sampai muat baik lebar maupun tinggi.
     q = " ".join(question.split()) or "Bagaimana menurutmu?"

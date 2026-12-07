@@ -65,11 +65,28 @@ goto :eof
 where ffmpeg >nul 2>nul
 if errorlevel 1 (
   echo [BELUM ADA] FFmpeg tidak ditemukan di PATH.
-  echo             Perbaikan: unduh FFmpeg dari https://ffmpeg.org/download.html, ekstrak, lalu tambahkan folder bin-nya ke PATH.
+  echo             Perbaikan: unduh FFmpeg 5.0 atau lebih baru dari https://ffmpeg.org/download.html, ekstrak, lalu tambahkan folder bin-nya ke PATH.
   set GAGAL=1
-) else (
-  echo [OK]        FFmpeg ditemukan di PATH
+  goto :eof
 )
+set FFVER=
+for /f "tokens=3" %%v in ('ffmpeg -version 2^>^&1 ^| findstr /C:"ffmpeg version"') do set FFVER=%%v
+if not defined FFVER goto :ffmpeg_ver_unreadable
+for /f "tokens=1 delims=." %%a in ("!FFVER!") do set FFMAJ=%%a
+if not defined FFMAJ goto :ffmpeg_ver_unreadable
+set FFBAD=
+for /f "delims=0123456789" %%x in ("!FFMAJ!") do set FFBAD=1
+if defined FFBAD goto :ffmpeg_ver_unreadable
+if !FFMAJ! GEQ 5 (
+  echo [OK]        FFmpeg !FFVER!, memenuhi syarat 5.0 atau lebih baru
+) else (
+  echo [BELUM ADA] FFmpeg !FFVER! lebih lama dari syarat 5.0.
+  echo             Perbaikan: perbarui FFmpeg ke 5.0 atau lebih baru dari https://ffmpeg.org/download.html
+  set GAGAL=1
+)
+goto :eof
+:ffmpeg_ver_unreadable
+echo [OK]        FFmpeg ditemukan di PATH, nomor versi tidak terbaca.
 goto :eof
 
 :cek_venv

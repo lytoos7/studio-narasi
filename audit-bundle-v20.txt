@@ -1,23 +1,16 @@
 BUNDLE AUDIT: Studio Narasi v2.0
 Sumber: isi ZIP paket Agensi studio-narasi-agensi.zip
-Ukuran ZIP: 1611230 byte
+Ukuran ZIP: 1616181 byte
 
 === MANIFEST ISI ZIP ===
 .gitattributes	40
 .gitignore	112
 LICENSE	1831
-README-PAKET.md	18559
-README.md	6921
-SKILL.md	7163
-cek-sistem.bat	4466
-cek-sistem.sh	3475
-requirements.txt	107
-run.bat	4439
-run.sh	2235
+README-PAKET.md	18669
+README.md	6754
+SKILL.md	7175
 app/	0
 app/__init__.py	36
-app/main.py	20786
-app/settings_store.py	2959
 app/assets/	0
 app/assets/fonts/	0
 app/assets/fonts/LICENSE-Montserrat.txt	4400
@@ -27,16 +20,20 @@ app/engines/	0
 app/engines/__init__.py	33
 app/engines/narasi.py	16036
 app/engines/narasi_api.py	15958
-app/engines/produksi.py	9733
-app/engines/render.py	19552
+app/engines/produksi.py	9953
+app/engines/render.py	19564
 app/engines/subtitle.py	11508
+app/main.py	22651
+app/settings_store.py	2959
 app/static/	0
-app/static/index.html	45210
 app/static/fonts/	0
 app/static/fonts/LICENSE-Inter.txt	4380
 app/static/fonts/inter-600.woff2	24452
 app/static/fonts/inter-700.woff2	24356
 app/static/fonts/montserrat-800.woff2	19012
+app/static/index.html	48587
+cek-sistem.bat	5238
+cek-sistem.sh	3978
 docs/	0
 docs/pratinjau.gif	961636
 docs/tampilan.png	140420
@@ -44,10 +41,13 @@ examples/	0
 examples/naskah-contoh.txt	363
 outputs/	0
 outputs/.gitkeep	0
+requirements.txt	109
+run.bat	5280
+run.sh	2708
 scripts/	0
-scripts/ambil-aset.ps1	3480
+scripts/ambil-aset.ps1	3785
 scripts/ambil-aset.py	3914
-scripts/ambil-aset.sh	3034
+scripts/ambil-aset.sh	3291
 
 === ISI BERKAS TEKS (27 berkas) ===
 Berkas biner/kosong yang dikecualikan dari isi bundle: app/assets/fonts/Montserrat-ExtraBold.ttf, app/assets/fonts/Montserrat-SemiBold.ttf, app/static/fonts/inter-600.woff2, app/static/fonts/inter-700.woff2, app/static/fonts/montserrat-800.woff2, docs/pratinjau.gif, docs/tampilan.png, outputs/.gitkeep
@@ -192,7 +192,7 @@ Thank you for buying Studio Narasi. This package is the complete app: paste a sc
 
 ## Quick start (English)
 
-1. Install Python 3.10 or newer from python.org (on Windows, tick "Add Python to PATH" during setup) and FFmpeg from ffmpeg.org.
+1. Install Python 3.10 to 3.12 from python.org (on Windows, tick "Add Python to PATH" during setup) and FFmpeg 5.0 or newer from ffmpeg.org.
 2. Unzip this package anywhere on your computer.
 3. Windows: double-click `run.bat`. Linux and macOS: run `./run.sh` from a terminal.
 4. Wait for the first run to finish: it installs the Python packages and downloads the voice assets (about 63 MB). The first subtitle job also downloads the Whisper model once (about 500 MB). Local Piper mode works offline after that.
@@ -200,7 +200,7 @@ Thank you for buying Studio Narasi. This package is the complete app: paste a sc
 
 ## Mulai cepat (Bahasa Indonesia)
 
-1. Pasang Python 3.10 atau lebih baru dari python.org (di Windows, centang "Add Python to PATH" saat memasang) dan FFmpeg dari ffmpeg.org.
+1. Pasang Python 3.10 sampai 3.12 dari python.org (di Windows, centang "Add Python to PATH" saat memasang) dan FFmpeg 5.0 atau lebih baru dari ffmpeg.org.
 2. Ekstrak paket ini di folder mana pun di komputer Anda.
 3. Windows: klik dua kali `run.bat`. Linux dan macOS: jalankan `./run.sh` dari terminal.
 4. Tunggu pemakaian pertama selesai: kebutuhan Python dipasang dan aset suara diunduh (sekitar 63 MB). Pembuatan subtitle pertama juga mengunduh model Whisper sekali saja (sekitar 500 MB). Sesudah itu mode Piper lokal berjalan luring.
@@ -210,15 +210,15 @@ Your results (MP3 narration, SRT subtitles, MP4 video) are saved in the `outputs
 
 ## If anything fails, run the checker first
 
-Run the system checker before anything else: `cek-sistem.bat` on Windows, `./cek-sistem.sh` on Linux and macOS. It checks Python 3.10+, FFmpeg, the virtual environment, the Piper binary, the voice model, and app imports, and prints one fix line for every missing item.
+Run the system checker before anything else: `cek-sistem.bat` on Windows, `./cek-sistem.sh` on Linux and macOS. It checks Python 3.10 to 3.12, FFmpeg 5.0 or newer, the virtual environment, the Piper binary, the voice model, and app imports, and prints one fix line for every missing item.
 
 ## Masalah umum / Troubleshooting
 
 **Python tidak ditemukan (Python is not recognized, or the Microsoft Store opens).**
 Pasang Python dari python.org, bukan dari Microsoft Store, dan centang "Add Python to PATH" saat memasang. Tutup jendela run.bat lalu buka lagi setelah pemasangan selesai. Install Python from python.org, not the Microsoft Store, tick "Add Python to PATH", then reopen the run window.
 
-**FFmpeg tidak ditemukan (FFmpeg is not found).**
-Pasang FFmpeg dan pastikan perintah `ffmpeg` bisa dijalankan dari terminal. Di Windows, ekstrak paket rilis FFmpeg lalu tambahkan folder `bin` di dalamnya ke PATH, kemudian tutup dan buka lagi jendela run.bat. Install FFmpeg, on Windows add its `bin` folder to PATH, then reopen the run window.
+**FFmpeg tidak ditemukan atau terlalu lama (FFmpeg is not found or too old).**
+Pasang FFmpeg 5.0 atau lebih baru dan pastikan perintah `ffmpeg` bisa dijalankan dari terminal. Di Windows, ekstrak paket rilis FFmpeg lalu tambahkan folder `bin` di dalamnya ke PATH, kemudian tutup dan buka lagi jendela run.bat. Install FFmpeg 5.0 or newer, on Windows add its `bin` folder to PATH, then reopen the run window.
 
 **Port 8000 sudah dipakai (address already in use).**
 Kemungkinan ada jendela Studio Narasi lain yang masih berjalan. Tutup jendela run yang lain itu (tekan Ctrl+C lalu tutup), karena menutup jendela run menghentikan server dan membebaskan port 8000. Bila tetap gagal, mulai ulang komputer. Close the other run window; closing it stops the server and frees port 8000.
@@ -295,13 +295,13 @@ Hasil yang bisa diunduh: MP3 narasi, berkas subtitle SRT, dan video MP4.
 
 ## Kebutuhan
 
-- Python 3.10 atau lebih baru
-- FFmpeg (di Ubuntu: `sudo apt install ffmpeg`; di Windows unduh dari ffmpeg.org)
+- Python 3.10 sampai 3.12 (versi di luar rentang ini belum teruji)
+- FFmpeg 5.0 atau lebih baru (di Ubuntu: `sudo apt install ffmpeg`; di Windows unduh dari ffmpeg.org)
 - Internet saat pemasangan pertama untuk paket Python, biner Piper, model suara Indonesia (sekitar 63 MB), dan model Whisper (sekitar 500 MB). Setelah itu mode Piper lokal berjalan sepenuhnya luring. Pemakaian penyedia API eksternal (ElevenLabs / Google AI Studio) memerlukan koneksi internet dan kunci API milik pengguna.
 
 ## Mulai cepat
 
-Cara paling mudah untuk pembeli paket ZIP: ekstrak ZIP di folder mana pun, lalu jalankan skrip mulai. Tidak perlu git clone.
+Ekstrak ZIP di folder mana pun, lalu jalankan skrip mulai di bawah ini.
 
 Linux dan macOS:
 
@@ -313,14 +313,6 @@ Windows: klik dua kali `run.bat`, atau jalankan dari terminal:
 
 ```bat
 run.bat
-```
-
-Dari repositori Git (untuk yang mengambil kode sumber):
-
-```bash
-git clone https://github.com/lytoos7/studio-narasi-indonesia.git
-cd studio-narasi-indonesia
-./run.sh
 ```
 
 Pemakaian pertama memasang paket Python ke folder `.venv` dan mengunduh biner Piper serta model suara Indonesia (sekitar 63 MB). Skrip mulai juga memulihkan `.venv` yang setengah jadi: bila foldernya ada tetapi paketnya belum terpasang, pemasangan diulang otomatis. Setelah server menyala, buka http://127.0.0.1:8000 di browser. Bila ada yang gagal, jalankan pemeriksa sistem: `cek-sistem.bat` di Windows atau `./cek-sistem.sh` di Linux dan macOS.
@@ -367,8 +359,8 @@ A local web app (FastAPI) that converts a text script into three deliverables, w
 
 ## Requirements
 
-- Python 3.10 or newer
-- FFmpeg available on PATH
+- Python 3.10 to 3.12
+- FFmpeg 5.0 or newer available on PATH
 - Internet on the first run only for Python packages, Piper binary and Indonesian voice model (about 63 MB), and Whisper model (about 500 MB). Local Piper mode runs fully offline afterwards. Optional ElevenLabs or Google AI Studio features require internet and the user's own API key.
 
 ## Install and run
@@ -423,1119 +415,9 @@ Jobs run one at a time: a narrate or render request sent while another job is ru
 Finished files land in `outputs/`, named after the take id returned by the narration job: the narration MP3, SRT subtitles, generated scene plates, and the final MP4.
 
 ======================================================================
-BERKAS: cek-sistem.bat
-======================================================================
-@echo off
-REM Pemeriksa sistem Studio Narasi untuk Windows (system checker).
-REM Jalankan berkas ini bila pemasangan atau pemakaian pertama gagal.
-REM Setiap baris yang BELUM ADA disertai satu petunjuk perbaikan singkat.
-setlocal EnableDelayedExpansion
-cd /d "%~dp0"
-set GAGAL=0
-
-echo ============================================================
-echo  Studio Narasi - Cek Sistem (System Check)
-echo ============================================================
-echo.
-
-call :cek_python
-call :cek_ffmpeg
-call :cek_venv
-call :cek_piper
-call :cek_model
-call :cek_aplikasi
-
-echo ============================================================
-if "%GAGAL%"=="0" (
-  echo  Semua lengkap. Jalankan run.bat lalu buka http://127.0.0.1:8000
-  echo  All set. Run run.bat, then open http://127.0.0.1:8000
-) else (
-  echo  Masih ada yang kurang. Ikuti petunjuk perbaikan di atas,
-  echo  lalu jalankan cek ini lagi.
-  echo  Some items are missing. Follow the fix lines above,
-  echo  then run this check again.
-)
-echo ============================================================
-pause
-exit /b 0
-
-:cek_python
-where python >nul 2>nul
-if errorlevel 1 (
-  echo [BELUM ADA] Python tidak ditemukan di PATH.
-  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
-  set GAGAL=1
-  goto :eof
-)
-for /f "tokens=2" %%v in ('python --version 2^>^&1') do set PYVER=%%v
-if not defined PYVER (
-  echo [BELUM ADA] Python ditemukan tetapi tidak merespons, kemungkinan pintasan Microsoft Store.
-  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
-  set GAGAL=1
-  goto :eof
-)
-for /f "tokens=1,2 delims=." %%a in ("!PYVER!") do (
-  set PYMAJ=%%a
-  set PYMIN=%%b
-)
-if !PYMAJ! GTR 3 goto :py_ok
-if !PYMAJ! EQU 3 if !PYMIN! GEQ 10 goto :py_ok
-echo [BELUM ADA] Python !PYVER! masih di bawah 3.10.
-echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/
-set GAGAL=1
-goto :eof
-:py_ok
-echo [OK]        Python !PYVER!, versi 3.10 atau lebih baru
-goto :eof
-
-:cek_ffmpeg
-where ffmpeg >nul 2>nul
-if errorlevel 1 (
-  echo [BELUM ADA] FFmpeg tidak ditemukan di PATH.
-  echo             Perbaikan: unduh FFmpeg dari https://ffmpeg.org/download.html, ekstrak, lalu tambahkan folder bin-nya ke PATH.
-  set GAGAL=1
-) else (
-  echo [OK]        FFmpeg ditemukan di PATH
-)
-goto :eof
-
-:cek_venv
-if exist .venv\Scripts\python.exe (
-  echo [OK]        Lingkungan virtual .venv sudah dibuat
-) else (
-  echo [BELUM ADA] Folder .venv belum ada.
-  echo             Perbaikan: jalankan run.bat sekali, skrip itu yang membuat .venv.
-  set GAGAL=1
-)
-goto :eof
-
-:cek_piper
-if not exist tools\piper\piper.exe (
-  echo [BELUM ADA] Biner Piper di tools\piper\piper.exe belum ada.
-  echo             Perbaikan: jalankan scripts\ambil-aset.ps1 dari PowerShell untuk mengunduhnya.
-  set GAGAL=1
-  goto :eof
-)
-tools\piper\piper.exe --help >nul 2>nul
-if errorlevel 1 (
-  echo [BELUM ADA] Biner Piper ada tetapi tidak bisa dijalankan.
-  echo             Perbaikan: hapus folder tools\piper lalu jalankan scripts\ambil-aset.ps1 lagi.
-  set GAGAL=1
-) else (
-  echo [OK]        Biner Piper ada dan bisa dijalankan
-)
-goto :eof
-
-:cek_model
-if not exist models\id_ID-news_tts-medium.onnx goto :model_missing
-if not exist models\id_ID-news_tts-medium.onnx.json goto :model_missing
-for %%F in (models\id_ID-news_tts-medium.onnx) do set MSIZE=%%~zF
-if !MSIZE! GEQ 60000000 (
-  echo [OK]        Model suara Bahasa Indonesia lengkap sebesar !MSIZE! byte
-  goto :eof
-)
-echo [BELUM ADA] Model suara belum lengkap baru !MSIZE! byte, seharusnya sekitar 63 MB.
-echo             Perbaikan: hapus isi folder models lalu jalankan scripts\ambil-aset.ps1 lagi.
-set GAGAL=1
-goto :eof
-:model_missing
-echo [BELUM ADA] Model suara atau berkas .onnx.json belum ada.
-echo             Perbaikan: jalankan scripts\ambil-aset.ps1 untuk mengunduhnya.
-set GAGAL=1
-goto :eof
-
-:cek_aplikasi
-if not exist .venv\Scripts\python.exe goto :eof
-.venv\Scripts\python -c "import app.main" >nul 2>nul
-if errorlevel 1 (
-  echo [BELUM ADA] Aplikasi belum bisa diimpor dari .venv.
-  echo             Perbaikan: hapus folder .venv lalu jalankan run.bat lagi untuk memasang ulang kebutuhan.
-  set GAGAL=1
-) else (
-  echo [OK]        Aplikasi bisa dijalankan impor app.main berhasil
-)
-goto :eof
-
-======================================================================
-BERKAS: cek-sistem.sh
-======================================================================
-#!/usr/bin/env bash
-# Pemeriksa sistem Studio Narasi (system checker), Linux dan macOS.
-# Jalankan berkas ini bila pemasangan atau pemakaian pertama gagal.
-# Setiap baris yang BELUM ADA disertai satu petunjuk perbaikan singkat.
-cd "$(dirname "$0")"
-
-GAGAL=0
-ok()   { echo "[OK]        $1"; }
-miss() { echo "[BELUM ADA] $1"; echo "            Perbaikan (fix): $2"; GAGAL=1; }
-
-echo "============================================================"
-echo " Studio Narasi - Cek Sistem (System Check)"
-echo "============================================================"
-
-# Python 3.10+
-if command -v python3 >/dev/null 2>&1; then
-  if python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" 2>/dev/null; then
-    ok "Python $(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:3])))') (3.10 atau lebih baru)"
-  else
-    miss "Python ada tetapi versinya di bawah 3.10" "Pasang Python 3.10 atau lebih baru dari https://www.python.org/downloads/"
-  fi
-else
-  miss "Python 3 tidak ditemukan" "Pasang Python 3.10+, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
-fi
-
-# FFmpeg
-if command -v ffmpeg >/dev/null 2>&1; then
-  ok "FFmpeg ditemukan di PATH"
-else
-  miss "FFmpeg tidak ditemukan di PATH" "Pasang FFmpeg, contoh Ubuntu: sudo apt install ffmpeg, macOS: brew install ffmpeg"
-fi
-
-# Lingkungan virtual
-if [ -x .venv/bin/python ]; then
-  ok "Lingkungan virtual .venv sudah dibuat"
-else
-  miss "Folder .venv belum ada" "Jalankan ./run.sh sekali, skrip itu yang membuat .venv"
-fi
-
-# Biner Piper: ada dan bisa dijalankan
-PIPER=""
-[ -f tools/piper.bin ] && PIPER="tools/piper.bin"
-[ -f tools/piper/piper.exe ] && PIPER="tools/piper/piper.exe"
-if [ -n "$PIPER" ]; then
-  if "$PIPER" --help >/dev/null 2>&1; then
-    ok "Biner Piper ada dan bisa dijalankan ($PIPER)"
-  else
-    miss "Biner Piper ada tetapi tidak bisa dijalankan ($PIPER)" "Hapus isi folder tools lalu jalankan bash scripts/ambil-aset.sh lagi"
-  fi
-else
-  miss "Biner Piper belum ada" "Jalankan bash scripts/ambil-aset.sh untuk mengunduhnya"
-fi
-
-# Model suara: onnx + json ada dan ukuran onnx minimal 60 MB
-MODEL="models/id_ID-news_tts-medium.onnx"
-if [ -f "$MODEL" ] && [ -f "$MODEL.json" ]; then
-  SIZE=$(stat -c%s "$MODEL" 2>/dev/null || stat -f%z "$MODEL" 2>/dev/null || echo 0)
-  if [ "$SIZE" -ge 60000000 ]; then
-    ok "Model suara Bahasa Indonesia lengkap ($SIZE byte)"
-  else
-    miss "Model suara belum lengkap (baru $SIZE byte, seharusnya sekitar 63 MB)" "Hapus isi folder models lalu jalankan bash scripts/ambil-aset.sh lagi"
-  fi
-else
-  miss "Model suara atau berkas .onnx.json belum ada" "Jalankan bash scripts/ambil-aset.sh untuk mengunduhnya"
-fi
-
-# Aplikasi bisa diimpor dari .venv
-if [ -x .venv/bin/python ]; then
-  if .venv/bin/python -c "import app.main" >/dev/null 2>&1; then
-    ok "Aplikasi bisa dijalankan (impor app.main berhasil)"
-  else
-    miss "Aplikasi belum bisa diimpor dari .venv" "Hapus folder .venv lalu jalankan ./run.sh lagi untuk memasang ulang kebutuhan"
-  fi
-fi
-
-echo "============================================================"
-if [ "$GAGAL" -eq 0 ]; then
-  echo " Semua lengkap. Jalankan ./run.sh lalu buka http://127.0.0.1:8000"
-  echo " All set. Run ./run.sh, then open http://127.0.0.1:8000"
-else
-  echo " Masih ada yang kurang. Ikuti petunjuk perbaikan di atas,"
-  echo " lalu jalankan cek ini lagi."
-  echo " Some items are missing. Follow the fix lines above,"
-  echo " then run this check again."
-fi
-
-======================================================================
-BERKAS: requirements.txt
-======================================================================
-faster-whisper>=1.0
-Pillow>=10.0
-av==14.2.0
-fastapi>=0.110
-uvicorn[standard]>=0.29
-python-multipart>=0.0.9
-
-======================================================================
-BERKAS: run.bat
-======================================================================
-@echo off
-REM Jalankan Studio Narasi di Windows.
-REM Pemakaian pertama: skrip ini membuat .venv dan memasang kebutuhan.
-cd /d "%~dp0"
-
-where python >nul 2>nul
-if errorlevel 1 goto :python_missing
-python --version >nul 2>nul
-if errorlevel 1 goto :python_missing
-
-if not exist .venv\Scripts\python.exe (
-  python -m venv .venv
-  if errorlevel 1 (
-    echo Gagal membuat folder .venv.
-    echo Failed to create the .venv folder.
-    echo Pastikan Python terpasang lengkap, lalu jalankan lagi run.bat.
-    echo Make sure Python is fully installed, then run run.bat again.
-    pause
-    exit /b 1
-  )
-)
-
-REM Pulihkan .venv yang setengah jadi: foldernya mungkin sudah ada tetapi
-REM paketnya belum terpasang, misalnya karena internet putus di tengah
-REM pemasangan pertama. Keberadaan uvicorn menjadi bukti paket utuh.
-REM Recover a half-finished .venv: the folder may exist while its packages
-REM were never installed, for example when the connection dropped midway.
-.venv\Scripts\python -c "import uvicorn" >nul 2>nul
-if errorlevel 1 (
-  .venv\Scripts\pip install -r requirements.txt
-  if errorlevel 1 (
-    echo ============================================================
-    echo  Gagal memasang kebutuhan Python.
-    echo  Failed to install the Python packages.
-    echo  Periksa koneksi internet, lalu jalankan lagi run.bat.
-    echo  Check your internet connection, then run run.bat again.
-    echo ============================================================
-    pause
-    exit /b 1
-  )
-)
-
-set NEED_ASSETS=
-if not exist tools\piper\piper.exe set NEED_ASSETS=1
-if not exist models\id_ID-news_tts-medium.onnx set NEED_ASSETS=1
-if not exist models\id_ID-news_tts-medium.onnx.json set NEED_ASSETS=1
-if defined NEED_ASSETS (
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\ambil-aset.ps1
-  if errorlevel 1 (
-    echo Gagal mengunduh aset Piper. Periksa koneksi internet lalu coba lagi.
-    pause
-    exit /b 1
-  )
-)
-
-REM Cadangan lintas platform: bila model suara masih belum ada, coba
-REM pengunduh Python murni dari .venv.
-REM Cross-platform fallback: if the voice model is still missing, try
-REM the pure Python downloader from .venv.
-set NEED_PYDL=
-if not exist models\id_ID-news_tts-medium.onnx set NEED_PYDL=1
-if not exist models\id_ID-news_tts-medium.onnx.json set NEED_PYDL=1
-if defined NEED_PYDL (
-  if exist .venv\Scripts\python.exe (
-    .venv\Scripts\python scripts\ambil-aset.py
-  )
-)
-
-if not exist tools\piper\piper.exe (
-  echo Berkas tools\piper\piper.exe tidak ditemukan, unduhan aset Piper tidak lengkap.
-  echo The file tools\piper\piper.exe is missing, the Piper download was incomplete.
-  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
-  echo Run cek-sistem.bat to see which part is incomplete.
-  pause
-  exit /b 1
-)
-
-if not exist models\id_ID-news_tts-medium.onnx.json (
-  echo Berkas model suara belum lengkap, berkas .onnx.json tidak ditemukan.
-  echo The voice model files are incomplete, the .onnx.json file is missing.
-  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
-  echo Run cek-sistem.bat to see which part is incomplete.
-  pause
-  exit /b 1
-)
-
-where ffmpeg >nul 2>nul
-if errorlevel 1 (
-  echo FFmpeg belum terpasang. Unduh dari https://ffmpeg.org/download.html lalu coba lagi.
-  pause
-  exit /b 1
-)
-
-echo ============================================================
-echo  Studio Narasi berjalan.
-echo  Buka alamat ini di browser / Open this address in your browser:
-echo    http://127.0.0.1:8000
-echo  Tutup jendela ini untuk berhenti / Close this window to stop.
-echo ============================================================
-.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-pause
-exit /b 0
-
-:python_missing
-echo ============================================================
-echo  Python belum terpasang / Python is not installed
-echo ============================================================
-echo  Pasang Python 3.10 atau lebih baru dari:
-echo  Install Python 3.10 or newer from:
-echo    https://www.python.org/downloads/
-echo  Saat memasang, centang "Add Python to PATH".
-echo  During setup, tick "Add Python to PATH".
-echo  Setelah itu jalankan lagi run.bat ini.
-echo  After that, run this run.bat again.
-echo ============================================================
-pause
-exit /b 1
-
-======================================================================
-BERKAS: run.sh
-======================================================================
-#!/usr/bin/env bash
-# Jalankan Studio Narasi.
-# Pemakaian pertama: skrip ini membuat .venv dan memasang kebutuhan.
-set -e
-cd "$(dirname "$0")"
-
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "Python 3 belum terpasang. Pasang Python 3.10 atau lebih baru dulu,"
-  echo "contoh di Ubuntu: sudo apt install python3 python3-venv"
-  echo "di macOS: brew install python"
-  exit 1
-fi
-
-if [ ! -d .venv ]; then
-  python3 -m venv .venv
-fi
-
-# Pulihkan .venv yang setengah jadi: foldernya mungkin sudah ada tetapi
-# paketnya belum terpasang, misalnya karena internet putus di tengah
-# pemasangan pertama. Keberadaan uvicorn yang menjadi bukti paket utuh.
-if ! .venv/bin/python -c "import uvicorn" >/dev/null 2>&1; then
-  if ! .venv/bin/pip install -r requirements.txt; then
-    echo "Gagal memasang kebutuhan Python. Periksa koneksi internet, lalu jalankan lagi run.sh."
-    exit 1
-  fi
-fi
-
-if [ ! -f tools/piper.bin ] || [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
-  bash scripts/ambil-aset.sh || true
-fi
-
-# Cadangan lintas platform: bila model suara masih belum lengkap, coba
-# pengunduh Python murni (urllib) sebelum menyerah.
-if [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
-  if command -v python3 >/dev/null 2>&1; then
-    python3 scripts/ambil-aset.py || true
-  fi
-fi
-
-if [ ! -f tools/piper.bin ]; then
-  echo "Berkas tools/piper.bin tidak ditemukan, unduhan aset Piper tidak lengkap."
-  echo "Jalankan ./cek-sistem.sh untuk melihat bagian mana yang belum lengkap."
-  exit 1
-fi
-
-# Server tidak boleh menyala sebelum model suara lengkap dua berkasnya.
-if [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
-  echo "Model suara Bahasa Indonesia belum lengkap: berkas .onnx dan .onnx.json harus ada."
-  echo "Jalankan ./cek-sistem.sh untuk melihat bagian mana yang belum lengkap."
-  exit 1
-fi
-
-if ! command -v ffmpeg >/dev/null 2>&1; then
-  echo "FFmpeg belum terpasang. Pasang dulu, contoh di Ubuntu: sudo apt install ffmpeg"
-  exit 1
-fi
-
-echo "Studio Narasi berjalan. Buka http://127.0.0.1:8000 di browser."
-.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-
-======================================================================
 BERKAS: app/__init__.py
 ======================================================================
 """Paket aplikasi Studio Narasi."""
-
-======================================================================
-BERKAS: app/main.py
-======================================================================
-"""Server Studio Narasi.
-
-Satu proses FastAPI melayani UI web dan tiga tahap kerja:
-narasi (Piper lokal, ElevenLabs, atau Google AI Studio), subtitle
-(Faster-Whisper), dan render (FFmpeg lokal). Setiap tahap berjalan
-sebagai pekerjaan latar dengan status di /api/jobs/<id>.
-"""
-
-from __future__ import annotations
-
-import json
-import re
-import threading
-import uuid
-from pathlib import Path
-
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
-from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
-
-from . import settings_store
-from .engines import narasi as narasi_engine
-from .engines import narasi_api as api_engine
-from .engines import produksi as produksi_engine
-from .engines import render as render_engine
-from .engines import subtitle as subtitle_engine
-
-ROOT = Path(__file__).resolve().parent.parent
-OUTPUTS = ROOT / "outputs"
-STATIC = Path(__file__).resolve().parent / "static"
-OUTPUTS.mkdir(exist_ok=True)
-
-app = FastAPI(title="Studio Narasi", version="2.0.0")
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
-
-_jobs: dict[str, dict] = {}
-
-# Kunci pekerjaan global: hanya satu pekerjaan narasi/render berjalan
-# pada satu waktu, sesuai janji dokumentasi "jobs run one at a time".
-_job_lock = threading.Lock()
-
-
-def _check_origin(request: Request) -> None:
-    """Tolak POST yang membawa header Origin dari situs lain.
-
-    Permintaan tanpa header Origin (curl, agen lokal, klien uji) tetap
-    diizinkan; yang ditolak hanya Origin yang host-nya berbeda dari
-    host server ini, untuk mencegah pemicuan lintas situs dari browser.
-    """
-    origin = request.headers.get("origin")
-    if not origin:
-        return
-    host = request.headers.get("host", "")
-    if host and origin.rstrip("/").lower().endswith("://" + host.lower()):
-        return
-    raise HTTPException(403, "Origin tidak diizinkan. / Origin not allowed.")
-
-
-def _new_job(kind: str) -> str:
-    job_id = uuid.uuid4().hex[:12]
-    _jobs[job_id] = {
-        "kind": kind,
-        "status": "queued",
-        "step": "",
-        "result": None,
-        "error": None,
-    }
-    return job_id
-
-
-def _run_job(job_id: str, fn) -> None:
-    job = _jobs[job_id]
-    job["status"] = "running"
-    try:
-        job["result"] = fn(job)
-        job["status"] = "done"
-    except Exception as exc:
-        job["status"] = "error"
-        job["error"] = settings_store.sanitize_text(str(exc))
-
-
-def _start_job(job_id: str, fn) -> None:
-    """Mulai pekerjaan latar sambil memegang kunci pekerjaan global.
-
-    Bila pekerjaan lain masih berjalan, permintaan ditolak dengan 409
-    agar tidak ada dua render/narasi yang berebut berkas keluaran.
-    """
-    if not _job_lock.acquire(blocking=False):
-        raise HTTPException(
-            409,
-            "Masih ada pekerjaan yang berjalan. Tunggu sampai selesai, "
-            "lalu coba lagi. / Another job is still running. Wait for "
-            "it to finish, then try again.",
-        )
-
-    def runner() -> None:
-        try:
-            _run_job(job_id, fn)
-        finally:
-            _job_lock.release()
-
-    threading.Thread(target=runner, daemon=True).start()
-
-
-class NarrateRequest(BaseModel):
-    text: str
-    # Penyedia suara: piper (lokal, bawaan), elevenlabs, atau gemini.
-    provider: str = "piper"
-    voice: str = "piper-id-news"
-    custom_voice: str = ""
-    style: str = ""
-    rate: int = 0
-    # Tingkat ketepatan subtitle: fast (base), balanced (small), best (medium).
-    accuracy: str = "balanced"
-    # Gaya subtitle terbakar: karaoke (bawaan) atau klasik.
-    subtitle_style: str = "karaoke"
-
-
-class SettingsRequest(BaseModel):
-    elevenlabs_api_key: str | None = None
-    gemini_api_key: str | None = None
-
-
-@app.get("/api/health")
-def health():
-    return {"ok": True, "version": "2.0.0"}
-
-
-@app.get("/api/voices")
-def voices():
-    return {"voices": narasi_engine.VOICES}
-
-
-@app.get("/api/voice-providers")
-def voice_providers():
-    return {"providers": api_engine.voice_providers(narasi_engine.VOICES)}
-
-
-@app.get("/api/settings")
-def get_settings():
-    return settings_store.masked_view()
-
-
-@app.post("/api/settings")
-def post_settings(req: SettingsRequest):
-    return settings_store.update(req.model_dump(exclude_unset=True))
-
-
-@app.get("/api/themes")
-def themes():
-    return {
-        "themes": [
-            {"id": key, "label": value["label"]}
-            for key, value in render_engine.THEMES.items()
-        ]
-    }
-
-
-@app.post("/api/narrate")
-def narrate(req: NarrateRequest, request: Request):
-    _check_origin(request)
-    if req.accuracy not in subtitle_engine.ACCURACY_LEVELS:
-        raise HTTPException(
-            400,
-            "Tingkat ketepatan tidak dikenal. Pilih fast, balanced, atau best. / "
-            "Unknown accuracy level. Choose fast, balanced, or best.",
-        )
-    if req.provider not in ("piper", "elevenlabs", "gemini"):
-        raise HTTPException(
-            400,
-            "Penyedia suara tidak dikenal. / Unknown voice provider.",
-        )
-    if req.subtitle_style not in subtitle_engine.SUBTITLE_STYLES:
-        raise HTTPException(
-            400,
-            "Gaya subtitle tidak dikenal. Pilih karaoke atau klasik. / "
-            "Unknown subtitle style. Choose karaoke or klasik.",
-        )
-    job_id = _new_job("narasi")
-    take_id = job_id
-
-    def work(job):
-        scenes = narasi_engine.split_scenes(req.text)
-        if not scenes:
-            raise ValueError("Naskah kosong. / The script is empty.")
-        if len(req.text) > narasi_engine.MAX_CHARS:
-            raise ValueError(
-                f"Naskah terlalu panjang (maksimum {narasi_engine.MAX_CHARS} karakter). / "
-                f"The script is too long (maximum {narasi_engine.MAX_CHARS} characters)."
-            )
-        job["step"] = "narrating"
-        workdir = OUTPUTS / f"{take_id}-parts"
-        progress = lambda step: job.__setitem__("step", step)  # noqa: E731
-        if req.provider == "piper":
-            scene_results = narasi_engine.synthesize_scenes(
-                scenes, req.voice, req.rate, workdir, progress=progress
-            )
-            language: str | None = narasi_engine.voice_language(req.voice)
-        else:
-            api_key = settings_store.get_key(req.provider)
-            voice_id = req.voice
-            if req.provider == "elevenlabs" and req.custom_voice.strip():
-                voice_id = req.custom_voice.strip()
-            scene_results = api_engine.synthesize_scenes_api(
-                req.provider,
-                scenes,
-                voice_id,
-                api_key or "",
-                req.rate,
-                req.style,
-                workdir,
-                progress=progress,
-            )
-            language = None
-
-        mp3 = OUTPUTS / f"{take_id}.mp3"
-        merged_scenes = narasi_engine.concat_scenes_to_mp3(
-            scene_results, mp3, workdir
-        )
-        duration = narasi_engine.probe_duration(mp3)
-        scenes_meta = [
-            {
-                "index": s["index"],
-                "start": round(s["start"], 3),
-                "duration": round(s["duration"], 3),
-                "text": s["text"],
-            }
-            for s in merged_scenes
-        ]
-        (OUTPUTS / f"{take_id}.scenes.json").write_text(
-            json.dumps(
-                {"scenes": scenes_meta, "provider": req.provider, "voice": req.voice},
-                ensure_ascii=False,
-            ),
-            encoding="utf-8",
-        )
-        job["step"] = "subtitling"
-        cues = subtitle_engine.build_cues(
-            mp3,
-            language=language,
-            model_size=subtitle_engine.ACCURACY_LEVELS[req.accuracy],
-        )
-        subtitle_engine.write_srt(cues, OUTPUTS / f"{take_id}.srt")
-        subtitle_engine.write_ass(
-            cues, OUTPUTS / f"{take_id}.ass", style=req.subtitle_style
-        )
-        (OUTPUTS / f"{take_id}.cues.json").write_text(
-            json.dumps(
-                {"cues": cues, "subtitle_style": req.subtitle_style},
-                ensure_ascii=False,
-            ),
-            encoding="utf-8",
-        )
-        return {
-            "take_id": take_id,
-            "audio_url": f"/files/{take_id}.mp3",
-            "srt_url": f"/files/{take_id}.srt",
-            "duration": round(duration, 2),
-            "cues": cues,
-            "scenes": scenes_meta,
-        }
-
-    _start_job(job_id, work)
-    return {"job_id": job_id}
-
-
-def _compute_hook_schedule(
-    hook_words: list[str], cues: list[dict], scene0_end: float
-) -> tuple[list[float], float]:
-    """Hitung cap waktu kata hook di dalam adegan pertama agar selalu valid."""
-    safe_scene0 = max(1.0, float(scene0_end))
-    flat_words = [
-        w
-        for cue in cues
-        for w in (cue.get("words") or [])
-        if w.get("s") is not None and float(w["s"]) < max(0.4, safe_scene0 - 0.35)
-    ]
-    starts = [float(w["s"]) for w in flat_words[: len(hook_words)]]
-    if len(starts) < len(hook_words):
-        if starts:
-            base = starts[-1]
-            rem = len(hook_words) - len(starts)
-            avail = max(0.3, (safe_scene0 - 0.35) - base)
-            step = min(0.28, avail / (rem + 1))
-            starts += [base + step * (k + 1) for k in range(rem)]
-        else:
-            step = min(0.28, max(0.12, (safe_scene0 - 0.45) / max(1, len(hook_words))))
-            starts = [0.08 + step * k for k in range(len(hook_words))]
-    last_start = starts[-1] if starts else 0.1
-    hook_end = min(safe_scene0, max(last_start + 0.65, last_start + 1.8))
-    return starts, max(0.8, hook_end)
-
-
-@app.post("/api/render")
-async def render(
-    request: Request,
-    take_id: str = Form(...),
-    title: str = Form(""),
-    theme: str = Form("tinta"),
-    format: str = Form("9:16"),
-    mode: str = Form("sederhana"),
-    subtitle_style: str = Form(""),
-    channel_name: str = Form(""),
-    debate_question: str = Form(""),
-    chips: str = Form("false"),
-    plate_source: str = Form("upload"),
-    bg_image: UploadFile | None = File(None),
-    scene_images: list[UploadFile] | None = File(None),
-    music: UploadFile | None = File(None),
-):
-    _check_origin(request)
-    if not re.fullmatch(r"[a-f0-9]{12}", take_id):
-        raise HTTPException(400, "take_id tidak sah. / Invalid take_id.")
-    if format not in render_engine.FORMATS:
-        raise HTTPException(
-            400,
-            "Format tidak dikenal. Pilih 9:16 atau 16:9. / "
-            "Unknown format. Choose 9:16 or 16:9.",
-        )
-    if mode not in ("sederhana", "produksi"):
-        raise HTTPException(
-            400,
-            "Mode tidak dikenal. Pilih sederhana atau produksi. / "
-            "Unknown mode. Choose sederhana or produksi.",
-        )
-    if plate_source not in ("upload", "gemini"):
-        raise HTTPException(400, "Sumber plat tidak dikenal. / Unknown plate source.")
-    if subtitle_style and subtitle_style not in subtitle_engine.SUBTITLE_STYLES:
-        raise HTTPException(
-            400,
-            "Gaya subtitle tidak dikenal. Pilih karaoke atau klasik. / "
-            "Unknown subtitle style. Choose karaoke or klasik.",
-        )
-
-    mp3 = OUTPUTS / f"{take_id}.mp3"
-    ass = OUTPUTS / f"{take_id}.ass"
-    if not mp3.exists() or not ass.exists():
-        raise HTTPException(
-            404,
-            "Hasil narasi tidak ditemukan. Buat narasi dulu. / "
-            "Narration not found. Create the narration first.",
-        )
-
-    scenes_meta: list[dict] = []
-    scenes_path = OUTPUTS / f"{take_id}.scenes.json"
-    if scenes_path.exists():
-        scenes_meta = json.loads(scenes_path.read_text(encoding="utf-8")).get("scenes", [])
-    if not scenes_meta:
-        scenes_meta = [
-            {
-                "index": 0,
-                "start": 0.0,
-                "duration": round(narasi_engine.probe_duration(mp3), 3),
-                "text": "",
-            }
-        ]
-    scene_durations = [float(s["duration"]) for s in scenes_meta]
-
-    cues: list[dict] = []
-    resolved_style = "klasik"
-    cues_path = OUTPUTS / f"{take_id}.cues.json"
-    if cues_path.exists():
-        saved = json.loads(cues_path.read_text(encoding="utf-8"))
-        if isinstance(saved, dict):
-            cues = saved.get("cues", [])
-            resolved_style = saved.get("subtitle_style", "karaoke")
-        else:
-            cues = saved
-    if subtitle_style:
-        resolved_style = subtitle_style
-
-    if cues_path.exists():
-        ass = OUTPUTS / f"{take_id}-{format.replace(':', 'x')}.ass"
-        subtitle_engine.write_ass(cues, ass, fmt=format, style=resolved_style)
-
-    bg_path = None
-    if bg_image is not None and bg_image.filename:
-        suffix = Path(bg_image.filename).suffix.lower()
-        if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
-            raise HTTPException(
-                400,
-                "Gambar latar harus JPG, PNG, atau WebP. / "
-                "The background image must be JPG, PNG, or WebP.",
-            )
-        bg_path = OUTPUTS / f"{take_id}-bg{suffix}"
-        bg_path.write_bytes(await bg_image.read())
-
-    scene_paths: list[Path] = []
-    for i, upload in enumerate(scene_images or []):
-        if upload is None or not upload.filename:
-            continue
-        if len(scene_paths) >= 10:
-            break
-        suffix = Path(upload.filename).suffix.lower()
-        if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
-            raise HTTPException(
-                400,
-                "Gambar adegan harus JPG, PNG, atau WebP. / "
-                "Scene images must be JPG, PNG, or WebP.",
-            )
-        path = OUTPUTS / f"{take_id}-scene-{i:02d}{suffix}"
-        path.write_bytes(await upload.read())
-        scene_paths.append(path)
-
-    if mode == "produksi" and plate_source == "upload" and not scene_paths:
-        raise HTTPException(
-            400,
-            "Mode produksi butuh gambar plat. Unggah gambar adegan, atau pilih "
-            "sumber plat Gemini. / Production mode needs plate images. Upload "
-            "scene images, or choose the Gemini plate source.",
-        )
-    if mode == "produksi" and plate_source == "gemini" and not settings_store.get_key("gemini"):
-        raise HTTPException(
-            400,
-            "Kunci API Google AI Studio belum diisi, jadi plat tidak dapat "
-            "dibuat. Isi kunci dulu di bagian suara. / The Google AI Studio API "
-            "key is not set, so plates cannot be generated. Save the key in the "
-            "voice section first.",
-        )
-
-    music_path = None
-    if music is not None and music.filename:
-        suffix = Path(music.filename).suffix.lower()
-        if suffix not in {".mp3", ".wav", ".m4a", ".ogg"}:
-            raise HTTPException(
-                400,
-                "Musik harus MP3, WAV, M4A, atau OGG. / "
-                "The music must be MP3, WAV, M4A, or OGG.",
-            )
-        music_path = OUTPUTS / f"{take_id}-music{suffix}"
-        music_path.write_bytes(await music.read())
-
-    chips_on = chips.lower() in ("1", "true", "on", "ya")
-    job_id = _new_job("render")
-    out_mp4 = OUTPUTS / f"{take_id}-video.mp4"
-    width, height = render_engine.FORMATS[format]
-
-    def work(job):
-        job["step"] = "rendering"
-        if mode == "produksi":
-            plates = list(scene_paths)
-            if plate_source == "gemini":
-                api_key = settings_store.get_key("gemini") or ""
-                scene_texts = [s.get("text", "") for s in scenes_meta]
-                job["step"] = "plate_prompts"
-                try:
-                    prompts = api_engine.rewrite_plate_prompts(scene_texts, api_key, format)
-                except Exception:
-                    prompts = [
-                        api_engine.template_plate_prompt(t, format) for t in scene_texts
-                    ]
-                job["step"] = "plates"
-                plates_dir = OUTPUTS / f"{take_id}-plates"
-                plates_dir.mkdir(parents=True, exist_ok=True)
-                plates = [
-                    api_engine.generate_plate(p, api_key, format, plates_dir, i)
-                    for i, p in enumerate(prompts)
-                ]
-                job["step"] = "rendering"
-
-            prod_ass = OUTPUTS / f"{take_id}-produksi-{format.replace(':', 'x')}.ass"
-            subtitle_engine.write_ass(cues, prod_ass, fmt=format, style=resolved_style)
-
-            hook_source = title.strip()
-            if hook_source:
-                hook_words = hook_source.split()
-            else:
-                hook_words = (
-                    scenes_meta[0].get("text", "").split()[:7] if scenes_meta else []
-                )
-            scene0_end = scene_durations[0] if scene_durations else 3.0
-            starts, hook_end = _compute_hook_schedule(hook_words, cues, scene0_end)
-            prod_ass = subtitle_engine.append_hook_events(
-                prod_ass,
-                hook_words,
-                starts,
-                hook_end,
-                OUTPUTS / f"{take_id}-produksi-hook-{format.replace(':', 'x')}.ass",
-                fmt=format,
-            )
-
-            scrim = produksi_engine.make_scrim(
-                width, height, OUTPUTS / f"{take_id}-scrim.png"
-            )
-            wordmark = None
-            if channel_name.strip():
-                wordmark = produksi_engine.make_wordmark(
-                    channel_name, OUTPUTS / f"{take_id}-wordmark.png", fmt=format
-                )
-
-            chip_items: list[dict] = []
-            if chips_on:
-                for s in scenes_meta:
-                    fact = produksi_engine.extract_chip_text(s.get("text", ""))
-                    if not fact or float(s["duration"]) < 1.8:
-                        continue
-                    chip_path = produksi_engine.make_chip(
-                        fact,
-                        OUTPUTS / f"{take_id}-chip-{s['index']:02d}.png",
-                        fmt=format,
-                        frame_width=width,
-                    )
-                    start = float(s["start"]) + 0.28 * float(s["duration"])
-                    end = float(s["start"]) + 0.78 * float(s["duration"])
-                    if end - start >= 0.8:
-                        chip_items.append({"path": chip_path, "start": start, "end": end})
-
-            debate = None
-            if debate_question.strip():
-                debate = produksi_engine.make_debate_card(
-                    channel_name,
-                    debate_question,
-                    width,
-                    height,
-                    OUTPUTS / f"{take_id}-debat.png",
-                )
-
-            render_engine.render_production(
-                mp3,
-                prod_ass,
-                out_mp4,
-                plates=plates,
-                scene_durations=scene_durations,
-                scrim=scrim,
-                wordmark=wordmark,
-                chips=chip_items,
-                debate_card=debate,
-                music=music_path,
-                fmt=format,
-            )
-        elif scene_paths:
-            render_engine.render_scenes_video(
-                mp3,
-                ass,
-                out_mp4,
-                title=title,
-                theme=theme,
-                scene_images=scene_paths,
-                scene_durations=scene_durations,
-                music=music_path,
-                fmt=format,
-            )
-        else:
-            render_engine.render_video(
-                mp3,
-                ass,
-                out_mp4,
-                title=title,
-                theme=theme,
-                bg_image=bg_path,
-                music=music_path,
-                fmt=format,
-            )
-        return {"video_url": f"/files/{take_id}-video.mp4"}
-
-    _start_job(job_id, work)
-    return {"job_id": job_id}
-
-
-@app.get("/api/jobs/{job_id}")
-def job_status(job_id: str):
-    job = _jobs.get(job_id)
-    if job is None:
-        raise HTTPException(404, "Pekerjaan tidak ditemukan. / Job not found.")
-    return job
-
-
-@app.get("/files/{name}")
-def files(name: str):
-    if not re.fullmatch(r"[A-Za-z0-9._-]+", name):
-        raise HTTPException(400, "Nama berkas tidak sah. / Invalid file name.")
-    # Berkas metadata internal pekerjaan (daftar adegan dan isyarat
-    # subtitle) bukan hasil unduhan; jangan pernah disajikan.
-    if name.startswith(".") or name.endswith((".scenes.json", ".cues.json")):
-        raise HTTPException(404, "Berkas tidak ditemukan. / File not found.")
-    path = OUTPUTS / name
-    if not path.exists() or not path.is_file():
-        raise HTTPException(404, "Berkas tidak ditemukan. / File not found.")
-    return FileResponse(path)
-
-
-@app.get("/", response_class=HTMLResponse)
-def index():
-    return (STATIC / "index.html").read_text(encoding="utf-8")
-
-======================================================================
-BERKAS: app/settings_store.py
-======================================================================
-"""Penyimpanan pengaturan lokal aplikasi (kunci API milik pengguna).
-
-Kunci API penyedia suara eksternal disimpan HANYA di berkas
-`settings.json` di folder aplikasi pada komputer pengguna sendiri.
-Berkas ini tidak masuk Git (gitignore), tidak masuk paket ZIP, dan
-kuncinya tidak pernah ditulis ke log atau pesan galat. API hanya
-pernah menampilkan kunci dalam bentuk tersamar.
-"""
-
-from __future__ import annotations
-
-import json
-import os
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
-SETTINGS_PATH = ROOT / "settings.json"
-
-KEY_FIELDS = ("elevenlabs_api_key", "gemini_api_key")
-
-
-def load() -> dict:
-    try:
-        data = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except Exception:
-        return {}
-
-
-def save(data: dict) -> None:
-    tmp_path = SETTINGS_PATH.with_suffix(".json.tmp")
-    tmp_path.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    try:
-        os.chmod(tmp_path, 0o600)
-    except Exception:
-        pass
-    tmp_path.replace(SETTINGS_PATH)
-    try:
-        os.chmod(SETTINGS_PATH, 0o600)
-    except Exception:
-        pass
-
-
-def get_key(provider: str) -> str | None:
-    """Ambil kunci API tersimpan untuk penyedia ('elevenlabs' / 'gemini')."""
-    field = f"{provider}_api_key"
-    value = load().get(field)
-    return value.strip() if isinstance(value, str) and value.strip() else None
-
-
-def _mask_secret(value: str) -> str:
-    clean = value.strip()
-    if len(clean) <= 4:
-        return "••••"
-    return "••••" + clean[-4:]
-
-
-def masked_view() -> dict:
-    """Ringkasan aman untuk API: kunci hanya tampil tersamar."""
-    data = load()
-    view: dict = {}
-    for field in KEY_FIELDS:
-        value = data.get(field)
-        if isinstance(value, str) and value.strip():
-            view[field + "_set"] = True
-            view[field + "_masked"] = _mask_secret(value)
-        else:
-            view[field + "_set"] = False
-            view[field + "_masked"] = ""
-    return view
-
-
-def sanitize_text(text: str) -> str:
-    """Pastikan tidak ada kunci API tersimpan yang muncul dalam teks galat."""
-    if not text:
-        return text
-    cleaned = text
-    data = load()
-    for field in KEY_FIELDS:
-        value = data.get(field)
-        if isinstance(value, str) and len(value.strip()) >= 4:
-            cleaned = cleaned.replace(value.strip(), "[KUNCI-TERSEMBUNYI]")
-    return cleaned
-
-
-def update(fields: dict) -> dict:
-    """Terapkan perubahan kunci: string non-kosong menyimpan, string
-    kosong menghapus, field yang tidak dikirim dibiarkan apa adanya."""
-    data = load()
-    for field in KEY_FIELDS:
-        if field in fields:
-            value = fields[field]
-            if isinstance(value, str) and value.strip():
-                data[field] = value.strip()
-            else:
-                data.pop(field, None)
-    save(data)
-    return masked_view()
 
 ======================================================================
 BERKAS: app/assets/fonts/LICENSE-Montserrat.txt
@@ -2768,26 +1650,29 @@ def make_debate_card(
     name = " ".join(channel.split())[:36]
     is_vertical = height > width
 
-    # Nama kanal berhuruf kapital di bagian atas.
-    label_size = 34 if is_vertical else 36
-    label_font = _font(FONT_SEMIBOLD, label_size)
-    label_y = int(height * (0.12 if is_vertical else 0.14))
-    draw.text(
-        (width / 2, label_y),
-        name.upper(),
-        font=label_font,
-        fill=GOLD + (255,),
-        anchor="mm",
-    )
+    # Nama kanal berhuruf kapital di bagian atas, hanya bila nama kanal
+    # diisi; tanpa nama, garis aksen emasnya pun tidak digambar agar
+    # tidak ada garis melayang tanpa label.
+    if name:
+        label_size = 34 if is_vertical else 36
+        label_font = _font(FONT_SEMIBOLD, label_size)
+        label_y = int(height * (0.12 if is_vertical else 0.14))
+        draw.text(
+            (width / 2, label_y),
+            name.upper(),
+            font=label_font,
+            fill=GOLD + (255,),
+            anchor="mm",
+        )
 
-    # Garis aksen emas pendek di bawah label.
-    rule_w = int(width * (0.18 if is_vertical else 0.12))
-    rule_y = label_y + int(label_size * 0.95)
-    draw.rounded_rectangle(
-        [(width - rule_w) / 2, rule_y, (width + rule_w) / 2, rule_y + 8],
-        radius=4,
-        fill=GOLD + (255,),
-    )
+        # Garis aksen emas pendek di bawah label.
+        rule_w = int(width * (0.18 if is_vertical else 0.12))
+        rule_y = label_y + int(label_size * 0.95)
+        draw.rounded_rectangle(
+            [(width - rule_w) / 2, rule_y, (width + rule_w) / 2, rule_y + 8],
+            radius=4,
+            fill=GOLD + (255,),
+        )
 
     # Pertanyaan besar, menyusut sampai muat baik lebar maupun tinggi.
     q = " ".join(question.split()) or "Bagaimana menurutmu?"
@@ -2965,7 +1850,7 @@ def _audio_filters(
             f"afade=t=out:st={fade_start:.3f}:d=1.0[mus]"
         )
         filters.append(
-            "[voice][mus]amix=inputs=2:duration=first:dropout_transition=0[aout]"
+            "[voice][mus]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
         )
         return filters, "aout"
     return filters, "voice"
@@ -3705,6 +2590,853 @@ def append_hook_events(
     return out_path
 
 ======================================================================
+BERKAS: app/main.py
+======================================================================
+"""Server Studio Narasi.
+
+Satu proses FastAPI melayani UI web dan tiga tahap kerja:
+narasi (Piper lokal, ElevenLabs, atau Google AI Studio), subtitle
+(Faster-Whisper), dan render (FFmpeg lokal). Setiap tahap berjalan
+sebagai pekerjaan latar dengan status di /api/jobs/<id>.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import threading
+import uuid
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from . import settings_store
+from .engines import narasi as narasi_engine
+from .engines import narasi_api as api_engine
+from .engines import produksi as produksi_engine
+from .engines import render as render_engine
+from .engines import subtitle as subtitle_engine
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUTS = ROOT / "outputs"
+STATIC = Path(__file__).resolve().parent / "static"
+OUTPUTS.mkdir(exist_ok=True)
+
+app = FastAPI(title="Studio Narasi", version="2.0.0")
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+_jobs: dict[str, dict] = {}
+
+# Kunci pekerjaan global: hanya satu pekerjaan narasi/render berjalan
+# pada satu waktu, sesuai janji dokumentasi "jobs run one at a time".
+_job_lock = threading.Lock()
+
+
+def _check_origin(request: Request) -> None:
+    """Tolak POST yang membawa header Origin dari situs lain.
+
+    Permintaan tanpa header Origin (curl, agen lokal, klien uji) tetap
+    diizinkan; yang ditolak hanya Origin yang host-nya berbeda dari
+    host server ini, untuk mencegah pemicuan lintas situs dari browser.
+    """
+    origin = request.headers.get("origin")
+    if not origin:
+        return
+    host = request.headers.get("host", "")
+    if host and origin.rstrip("/").lower().endswith("://" + host.lower()):
+        return
+    raise HTTPException(403, "Origin tidak diizinkan. / Origin not allowed.")
+
+
+def _new_job(kind: str) -> str:
+    job_id = uuid.uuid4().hex[:12]
+    _jobs[job_id] = {
+        "kind": kind,
+        "status": "queued",
+        "step": "",
+        "result": None,
+        "error": None,
+    }
+    return job_id
+
+
+def _run_job(job_id: str, fn) -> None:
+    job = _jobs[job_id]
+    job["status"] = "running"
+    try:
+        job["result"] = fn(job)
+        job["status"] = "done"
+    except Exception as exc:
+        job["status"] = "error"
+        job["error"] = settings_store.sanitize_text(str(exc))
+
+
+def _claim_job_slot() -> None:
+    """Ambil kunci pekerjaan global di awal alur permintaan.
+
+    Dipanggil SEBELUM berkas apa pun ditulis ke outputs/ dan SEBELUM
+    entri pekerjaan dibuat, jadi penolakan 409 tidak meninggalkan
+    berkas yatim maupun entri _jobs yatim. Bila kunci berhasil diambil,
+    kepemilikannya berpindah ke benang pekerjaan lewat _start_job;
+    jalur keluar lain wajib melepasnya kembali.
+    """
+    if not _job_lock.acquire(blocking=False):
+        raise HTTPException(
+            409,
+            "Masih ada pekerjaan yang berjalan. Tunggu sampai selesai, "
+            "lalu coba lagi. / Another job is still running. Wait for "
+            "it to finish, then try again.",
+        )
+
+
+def _start_job(job_id: str, fn) -> None:
+    """Mulai pekerjaan latar; kunci pekerjaan global harus sudah dipegang
+    pemanggil lewat _claim_job_slot dan dilepas benang ini saat selesai."""
+
+    def runner() -> None:
+        try:
+            _run_job(job_id, fn)
+        finally:
+            _job_lock.release()
+
+    threading.Thread(target=runner, daemon=True).start()
+
+
+class NarrateRequest(BaseModel):
+    text: str
+    # Penyedia suara: piper (lokal, bawaan), elevenlabs, atau gemini.
+    provider: str = "piper"
+    voice: str = "piper-id-news"
+    custom_voice: str = ""
+    style: str = ""
+    rate: int = 0
+    # Tingkat ketepatan subtitle: fast (base), balanced (small), best (medium).
+    accuracy: str = "balanced"
+    # Gaya subtitle terbakar: karaoke (bawaan) atau klasik.
+    subtitle_style: str = "karaoke"
+
+
+class SettingsRequest(BaseModel):
+    elevenlabs_api_key: str | None = None
+    gemini_api_key: str | None = None
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "version": "2.0.0"}
+
+
+@app.get("/api/voices")
+def voices():
+    return {"voices": narasi_engine.VOICES}
+
+
+@app.get("/api/voice-providers")
+def voice_providers():
+    return {"providers": api_engine.voice_providers(narasi_engine.VOICES)}
+
+
+@app.get("/api/settings")
+def get_settings():
+    return settings_store.masked_view()
+
+
+@app.post("/api/settings")
+def post_settings(req: SettingsRequest, request: Request):
+    _check_origin(request)
+    return settings_store.update(req.model_dump(exclude_unset=True))
+
+
+@app.get("/api/themes")
+def themes():
+    return {
+        "themes": [
+            {"id": key, "label": value["label"]}
+            for key, value in render_engine.THEMES.items()
+        ]
+    }
+
+
+@app.post("/api/narrate")
+def narrate(req: NarrateRequest, request: Request):
+    _check_origin(request)
+    if req.accuracy not in subtitle_engine.ACCURACY_LEVELS:
+        raise HTTPException(
+            400,
+            "Tingkat ketepatan tidak dikenal. Pilih fast, balanced, atau best. / "
+            "Unknown accuracy level. Choose fast, balanced, or best.",
+        )
+    if req.provider not in ("piper", "elevenlabs", "gemini"):
+        raise HTTPException(
+            400,
+            "Penyedia suara tidak dikenal. / Unknown voice provider.",
+        )
+    if req.subtitle_style not in subtitle_engine.SUBTITLE_STYLES:
+        raise HTTPException(
+            400,
+            "Gaya subtitle tidak dikenal. Pilih karaoke atau klasik. / "
+            "Unknown subtitle style. Choose karaoke or klasik.",
+        )
+    # Kunci diambil sebelum entri pekerjaan dibuat: penolakan 409 di
+    # sini tidak meninggalkan entri _jobs yatim.
+    _claim_job_slot()
+    try:
+        job_id = _new_job("narasi")
+    except BaseException:
+        _job_lock.release()
+        raise
+    take_id = job_id
+
+    def work(job):
+        scenes = narasi_engine.split_scenes(req.text)
+        if not scenes:
+            raise ValueError("Naskah kosong. / The script is empty.")
+        if len(req.text) > narasi_engine.MAX_CHARS:
+            raise ValueError(
+                f"Naskah terlalu panjang (maksimum {narasi_engine.MAX_CHARS} karakter). / "
+                f"The script is too long (maximum {narasi_engine.MAX_CHARS} characters)."
+            )
+        job["step"] = "narrating"
+        workdir = OUTPUTS / f"{take_id}-parts"
+        progress = lambda step: job.__setitem__("step", step)  # noqa: E731
+        if req.provider == "piper":
+            scene_results = narasi_engine.synthesize_scenes(
+                scenes, req.voice, req.rate, workdir, progress=progress
+            )
+            language: str | None = narasi_engine.voice_language(req.voice)
+        else:
+            api_key = settings_store.get_key(req.provider)
+            voice_id = req.voice
+            if req.provider == "elevenlabs" and req.custom_voice.strip():
+                voice_id = req.custom_voice.strip()
+            scene_results = api_engine.synthesize_scenes_api(
+                req.provider,
+                scenes,
+                voice_id,
+                api_key or "",
+                req.rate,
+                req.style,
+                workdir,
+                progress=progress,
+            )
+            language = None
+
+        mp3 = OUTPUTS / f"{take_id}.mp3"
+        merged_scenes = narasi_engine.concat_scenes_to_mp3(
+            scene_results, mp3, workdir
+        )
+        duration = narasi_engine.probe_duration(mp3)
+        scenes_meta = [
+            {
+                "index": s["index"],
+                "start": round(s["start"], 3),
+                "duration": round(s["duration"], 3),
+                "text": s["text"],
+            }
+            for s in merged_scenes
+        ]
+        (OUTPUTS / f"{take_id}.scenes.json").write_text(
+            json.dumps(
+                {"scenes": scenes_meta, "provider": req.provider, "voice": req.voice},
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        job["step"] = "subtitling"
+        cues = subtitle_engine.build_cues(
+            mp3,
+            language=language,
+            model_size=subtitle_engine.ACCURACY_LEVELS[req.accuracy],
+        )
+        subtitle_engine.write_srt(cues, OUTPUTS / f"{take_id}.srt")
+        subtitle_engine.write_ass(
+            cues, OUTPUTS / f"{take_id}.ass", style=req.subtitle_style
+        )
+        (OUTPUTS / f"{take_id}.cues.json").write_text(
+            json.dumps(
+                {"cues": cues, "subtitle_style": req.subtitle_style},
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        return {
+            "take_id": take_id,
+            "audio_url": f"/files/{take_id}.mp3",
+            "srt_url": f"/files/{take_id}.srt",
+            "duration": round(duration, 2),
+            "cues": cues,
+            "scenes": scenes_meta,
+        }
+
+    _start_job(job_id, work)
+    return {"job_id": job_id}
+
+
+def _compute_hook_schedule(
+    hook_words: list[str], cues: list[dict], scene0_end: float
+) -> tuple[list[float], float]:
+    """Hitung cap waktu kata hook di dalam adegan pertama agar selalu valid."""
+    safe_scene0 = max(1.0, float(scene0_end))
+    flat_words = [
+        w
+        for cue in cues
+        for w in (cue.get("words") or [])
+        if w.get("s") is not None and float(w["s"]) < max(0.4, safe_scene0 - 0.35)
+    ]
+    starts = [float(w["s"]) for w in flat_words[: len(hook_words)]]
+    if len(starts) < len(hook_words):
+        if starts:
+            base = starts[-1]
+            rem = len(hook_words) - len(starts)
+            avail = max(0.3, (safe_scene0 - 0.35) - base)
+            step = min(0.28, avail / (rem + 1))
+            starts += [base + step * (k + 1) for k in range(rem)]
+        else:
+            step = min(0.28, max(0.12, (safe_scene0 - 0.45) / max(1, len(hook_words))))
+            starts = [0.08 + step * k for k in range(len(hook_words))]
+    last_start = starts[-1] if starts else 0.1
+    hook_end = min(safe_scene0, max(last_start + 0.65, last_start + 1.8))
+    return starts, max(0.8, hook_end)
+
+
+@app.post("/api/render")
+async def render(
+    request: Request,
+    take_id: str = Form(...),
+    title: str = Form(""),
+    theme: str = Form("tinta"),
+    format: str = Form("9:16"),
+    mode: str = Form("sederhana"),
+    subtitle_style: str = Form(""),
+    channel_name: str = Form(""),
+    debate_question: str = Form(""),
+    chips: str = Form("false"),
+    plate_source: str = Form("upload"),
+    bg_image: UploadFile | None = File(None),
+    scene_images: list[UploadFile] | None = File(None),
+    music: UploadFile | None = File(None),
+):
+    _check_origin(request)
+    # Kunci pekerjaan diambil paling awal, sebelum validasi dan sebelum
+    # berkas apa pun ditulis ke outputs/: penolakan 409 tidak menyentuh
+    # berkas dan tidak membuat entri _jobs yatim. Bila alur di
+    # _render_locked gagal di titik mana pun, kunci dilepas di sini;
+    # bila berhasil, kepemilikan kunci berpindah ke benang pekerjaan.
+    _claim_job_slot()
+    try:
+        return await _render_locked(
+            take_id=take_id,
+            title=title,
+            theme=theme,
+            format=format,
+            mode=mode,
+            subtitle_style=subtitle_style,
+            channel_name=channel_name,
+            debate_question=debate_question,
+            chips=chips,
+            plate_source=plate_source,
+            bg_image=bg_image,
+            scene_images=scene_images,
+            music=music,
+        )
+    except BaseException:
+        _job_lock.release()
+        raise
+
+
+async def _render_locked(
+    take_id: str,
+    title: str,
+    theme: str,
+    format: str,
+    mode: str,
+    subtitle_style: str,
+    channel_name: str,
+    debate_question: str,
+    chips: str,
+    plate_source: str,
+    bg_image: UploadFile | None,
+    scene_images: list[UploadFile] | None,
+    music: UploadFile | None,
+):
+    if not re.fullmatch(r"[a-f0-9]{12}", take_id):
+        raise HTTPException(400, "take_id tidak sah. / Invalid take_id.")
+    if format not in render_engine.FORMATS:
+        raise HTTPException(
+            400,
+            "Format tidak dikenal. Pilih 9:16 atau 16:9. / "
+            "Unknown format. Choose 9:16 or 16:9.",
+        )
+    if mode not in ("sederhana", "produksi"):
+        raise HTTPException(
+            400,
+            "Mode tidak dikenal. Pilih sederhana atau produksi. / "
+            "Unknown mode. Choose sederhana or produksi.",
+        )
+    if plate_source not in ("upload", "gemini"):
+        raise HTTPException(400, "Sumber plat tidak dikenal. / Unknown plate source.")
+    if subtitle_style and subtitle_style not in subtitle_engine.SUBTITLE_STYLES:
+        raise HTTPException(
+            400,
+            "Gaya subtitle tidak dikenal. Pilih karaoke atau klasik. / "
+            "Unknown subtitle style. Choose karaoke or klasik.",
+        )
+
+    mp3 = OUTPUTS / f"{take_id}.mp3"
+    ass = OUTPUTS / f"{take_id}.ass"
+    if not mp3.exists() or not ass.exists():
+        raise HTTPException(
+            404,
+            "Hasil narasi tidak ditemukan. Buat narasi dulu. / "
+            "Narration not found. Create the narration first.",
+        )
+
+    scenes_meta: list[dict] = []
+    scenes_path = OUTPUTS / f"{take_id}.scenes.json"
+    if scenes_path.exists():
+        scenes_meta = json.loads(scenes_path.read_text(encoding="utf-8")).get("scenes", [])
+    if not scenes_meta:
+        scenes_meta = [
+            {
+                "index": 0,
+                "start": 0.0,
+                "duration": round(narasi_engine.probe_duration(mp3), 3),
+                "text": "",
+            }
+        ]
+    scene_durations = [float(s["duration"]) for s in scenes_meta]
+
+    cues: list[dict] = []
+    resolved_style = "klasik"
+    cues_path = OUTPUTS / f"{take_id}.cues.json"
+    if cues_path.exists():
+        saved = json.loads(cues_path.read_text(encoding="utf-8"))
+        if isinstance(saved, dict):
+            cues = saved.get("cues", [])
+            resolved_style = saved.get("subtitle_style", "karaoke")
+        else:
+            cues = saved
+    if subtitle_style:
+        resolved_style = subtitle_style
+
+    if cues_path.exists():
+        ass = OUTPUTS / f"{take_id}-{format.replace(':', 'x')}.ass"
+        subtitle_engine.write_ass(cues, ass, fmt=format, style=resolved_style)
+
+    bg_path = None
+    if bg_image is not None and bg_image.filename:
+        suffix = Path(bg_image.filename).suffix.lower()
+        if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
+            raise HTTPException(
+                400,
+                "Gambar latar harus JPG, PNG, atau WebP. / "
+                "The background image must be JPG, PNG, or WebP.",
+            )
+        bg_path = OUTPUTS / f"{take_id}-bg{suffix}"
+        bg_path.write_bytes(await bg_image.read())
+
+    scene_paths: list[Path] = []
+    for i, upload in enumerate(scene_images or []):
+        if upload is None or not upload.filename:
+            continue
+        if len(scene_paths) >= 10:
+            break
+        suffix = Path(upload.filename).suffix.lower()
+        if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
+            raise HTTPException(
+                400,
+                "Gambar adegan harus JPG, PNG, atau WebP. / "
+                "Scene images must be JPG, PNG, or WebP.",
+            )
+        path = OUTPUTS / f"{take_id}-scene-{i:02d}{suffix}"
+        path.write_bytes(await upload.read())
+        scene_paths.append(path)
+
+    if mode == "produksi" and plate_source == "upload" and not scene_paths:
+        raise HTTPException(
+            400,
+            "Mode produksi butuh gambar plat. Unggah gambar adegan, atau pilih "
+            "sumber plat Gemini. / Production mode needs plate images. Upload "
+            "scene images, or choose the Gemini plate source.",
+        )
+    if mode == "produksi" and plate_source == "gemini" and not settings_store.get_key("gemini"):
+        raise HTTPException(
+            400,
+            "Kunci API Google AI Studio belum diisi, jadi plat tidak dapat "
+            "dibuat. Isi kunci dulu di bagian suara. / The Google AI Studio API "
+            "key is not set, so plates cannot be generated. Save the key in the "
+            "voice section first.",
+        )
+
+    music_path = None
+    if music is not None and music.filename:
+        suffix = Path(music.filename).suffix.lower()
+        if suffix not in {".mp3", ".wav", ".m4a", ".ogg"}:
+            raise HTTPException(
+                400,
+                "Musik harus MP3, WAV, M4A, atau OGG. / "
+                "The music must be MP3, WAV, M4A, or OGG.",
+            )
+        music_path = OUTPUTS / f"{take_id}-music{suffix}"
+        music_path.write_bytes(await music.read())
+
+    chips_on = chips.lower() in ("1", "true", "on", "ya")
+    job_id = _new_job("render")
+    out_mp4 = OUTPUTS / f"{take_id}-video.mp4"
+    width, height = render_engine.FORMATS[format]
+
+    def work(job):
+        job["step"] = "rendering"
+        if mode == "produksi":
+            plates = list(scene_paths)
+            if plate_source == "gemini":
+                api_key = settings_store.get_key("gemini") or ""
+                scene_texts = [s.get("text", "") for s in scenes_meta]
+                job["step"] = "plate_prompts"
+                try:
+                    prompts = api_engine.rewrite_plate_prompts(scene_texts, api_key, format)
+                except Exception:
+                    prompts = [
+                        api_engine.template_plate_prompt(t, format) for t in scene_texts
+                    ]
+                job["step"] = "plates"
+                plates_dir = OUTPUTS / f"{take_id}-plates"
+                plates_dir.mkdir(parents=True, exist_ok=True)
+                plates = [
+                    api_engine.generate_plate(p, api_key, format, plates_dir, i)
+                    for i, p in enumerate(prompts)
+                ]
+                job["step"] = "rendering"
+
+            prod_ass = OUTPUTS / f"{take_id}-produksi-{format.replace(':', 'x')}.ass"
+            subtitle_engine.write_ass(cues, prod_ass, fmt=format, style=resolved_style)
+
+            hook_source = title.strip()
+            if hook_source:
+                hook_words = hook_source.split()
+            else:
+                hook_words = (
+                    scenes_meta[0].get("text", "").split()[:7] if scenes_meta else []
+                )
+            scene0_end = scene_durations[0] if scene_durations else 3.0
+            starts, hook_end = _compute_hook_schedule(hook_words, cues, scene0_end)
+            prod_ass = subtitle_engine.append_hook_events(
+                prod_ass,
+                hook_words,
+                starts,
+                hook_end,
+                OUTPUTS / f"{take_id}-produksi-hook-{format.replace(':', 'x')}.ass",
+                fmt=format,
+            )
+
+            scrim = produksi_engine.make_scrim(
+                width, height, OUTPUTS / f"{take_id}-scrim.png"
+            )
+            wordmark = None
+            if channel_name.strip():
+                wordmark = produksi_engine.make_wordmark(
+                    channel_name, OUTPUTS / f"{take_id}-wordmark.png", fmt=format
+                )
+
+            chip_items: list[dict] = []
+            if chips_on:
+                for s in scenes_meta:
+                    fact = produksi_engine.extract_chip_text(s.get("text", ""))
+                    if not fact or float(s["duration"]) < 1.8:
+                        continue
+                    chip_path = produksi_engine.make_chip(
+                        fact,
+                        OUTPUTS / f"{take_id}-chip-{s['index']:02d}.png",
+                        fmt=format,
+                        frame_width=width,
+                    )
+                    start = float(s["start"]) + 0.28 * float(s["duration"])
+                    end = float(s["start"]) + 0.78 * float(s["duration"])
+                    if end - start >= 0.8:
+                        chip_items.append({"path": chip_path, "start": start, "end": end})
+
+            debate = None
+            if debate_question.strip():
+                debate = produksi_engine.make_debate_card(
+                    channel_name,
+                    debate_question,
+                    width,
+                    height,
+                    OUTPUTS / f"{take_id}-debat.png",
+                )
+
+            render_engine.render_production(
+                mp3,
+                prod_ass,
+                out_mp4,
+                plates=plates,
+                scene_durations=scene_durations,
+                scrim=scrim,
+                wordmark=wordmark,
+                chips=chip_items,
+                debate_card=debate,
+                music=music_path,
+                fmt=format,
+            )
+        elif scene_paths:
+            render_engine.render_scenes_video(
+                mp3,
+                ass,
+                out_mp4,
+                title=title,
+                theme=theme,
+                scene_images=scene_paths,
+                scene_durations=scene_durations,
+                music=music_path,
+                fmt=format,
+            )
+        else:
+            render_engine.render_video(
+                mp3,
+                ass,
+                out_mp4,
+                title=title,
+                theme=theme,
+                bg_image=bg_path,
+                music=music_path,
+                fmt=format,
+            )
+        return {"video_url": f"/files/{take_id}-video.mp4"}
+
+    _start_job(job_id, work)
+    return {"job_id": job_id}
+
+
+@app.get("/api/jobs/{job_id}")
+def job_status(job_id: str):
+    job = _jobs.get(job_id)
+    if job is None:
+        raise HTTPException(404, "Pekerjaan tidak ditemukan. / Job not found.")
+    return job
+
+
+@app.get("/files/{name}")
+def files(name: str):
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", name):
+        raise HTTPException(400, "Nama berkas tidak sah. / Invalid file name.")
+    # Berkas metadata internal pekerjaan (daftar adegan dan isyarat
+    # subtitle) bukan hasil unduhan; jangan pernah disajikan.
+    if name.startswith(".") or name.endswith((".scenes.json", ".cues.json")):
+        raise HTTPException(404, "Berkas tidak ditemukan. / File not found.")
+    path = OUTPUTS / name
+    if not path.exists() or not path.is_file():
+        raise HTTPException(404, "Berkas tidak ditemukan. / File not found.")
+    return FileResponse(path)
+
+
+@app.get("/", response_class=HTMLResponse)
+def index():
+    return (STATIC / "index.html").read_text(encoding="utf-8")
+
+======================================================================
+BERKAS: app/settings_store.py
+======================================================================
+"""Penyimpanan pengaturan lokal aplikasi (kunci API milik pengguna).
+
+Kunci API penyedia suara eksternal disimpan HANYA di berkas
+`settings.json` di folder aplikasi pada komputer pengguna sendiri.
+Berkas ini tidak masuk Git (gitignore), tidak masuk paket ZIP, dan
+kuncinya tidak pernah ditulis ke log atau pesan galat. API hanya
+pernah menampilkan kunci dalam bentuk tersamar.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SETTINGS_PATH = ROOT / "settings.json"
+
+KEY_FIELDS = ("elevenlabs_api_key", "gemini_api_key")
+
+
+def load() -> dict:
+    try:
+        data = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save(data: dict) -> None:
+    tmp_path = SETTINGS_PATH.with_suffix(".json.tmp")
+    tmp_path.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    try:
+        os.chmod(tmp_path, 0o600)
+    except Exception:
+        pass
+    tmp_path.replace(SETTINGS_PATH)
+    try:
+        os.chmod(SETTINGS_PATH, 0o600)
+    except Exception:
+        pass
+
+
+def get_key(provider: str) -> str | None:
+    """Ambil kunci API tersimpan untuk penyedia ('elevenlabs' / 'gemini')."""
+    field = f"{provider}_api_key"
+    value = load().get(field)
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def _mask_secret(value: str) -> str:
+    clean = value.strip()
+    if len(clean) <= 4:
+        return "••••"
+    return "••••" + clean[-4:]
+
+
+def masked_view() -> dict:
+    """Ringkasan aman untuk API: kunci hanya tampil tersamar."""
+    data = load()
+    view: dict = {}
+    for field in KEY_FIELDS:
+        value = data.get(field)
+        if isinstance(value, str) and value.strip():
+            view[field + "_set"] = True
+            view[field + "_masked"] = _mask_secret(value)
+        else:
+            view[field + "_set"] = False
+            view[field + "_masked"] = ""
+    return view
+
+
+def sanitize_text(text: str) -> str:
+    """Pastikan tidak ada kunci API tersimpan yang muncul dalam teks galat."""
+    if not text:
+        return text
+    cleaned = text
+    data = load()
+    for field in KEY_FIELDS:
+        value = data.get(field)
+        if isinstance(value, str) and len(value.strip()) >= 4:
+            cleaned = cleaned.replace(value.strip(), "[KUNCI-TERSEMBUNYI]")
+    return cleaned
+
+
+def update(fields: dict) -> dict:
+    """Terapkan perubahan kunci: string non-kosong menyimpan, string
+    kosong menghapus, field yang tidak dikirim dibiarkan apa adanya."""
+    data = load()
+    for field in KEY_FIELDS:
+        if field in fields:
+            value = fields[field]
+            if isinstance(value, str) and value.strip():
+                data[field] = value.strip()
+            else:
+                data.pop(field, None)
+    save(data)
+    return masked_view()
+
+======================================================================
+BERKAS: app/static/fonts/LICENSE-Inter.txt
+======================================================================
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+======================================================================
 BERKAS: app/static/index.html
 ======================================================================
 <!DOCTYPE html>
@@ -3933,6 +3665,7 @@ BERKAS: app/static/index.html
 
       <div id="blok-kunci" hidden>
         <button id="tombol-simpan-kunci" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
+        <button id="tombol-hapus-kunci" type="button" class="secondary kecil" data-i18n="btn_delete_key">Hapus kunci</button>
         <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
         <p class="hint" data-i18n="api_beta_note">Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.</p>
         <p class="status" id="status-kunci" aria-live="polite"></p>
@@ -4005,7 +3738,7 @@ BERKAS: app/static/index.html
 
       <div id="blok-produksi" class="blok-penyedia" hidden>
         <label for="nama-kanal" data-i18n="channel_label">Nama kanal</label>
-        <input type="text" id="nama-kanal" maxlength="40" data-i18n-ph="channel_placeholder" placeholder="Contoh: LYTOOS" autocomplete="off">
+        <input type="text" id="nama-kanal" maxlength="40" data-i18n-ph="channel_placeholder" placeholder="Contoh: Nama Kanal Kamu" autocomplete="off">
 
         <label for="pertanyaan-debat" data-i18n="debate_label">Pertanyaan debat (kartu penutup)</label>
         <input type="text" id="pertanyaan-debat" maxlength="140" autocomplete="off">
@@ -4020,6 +3753,7 @@ BERKAS: app/static/index.html
           <label for="kunci-gemini-plat" data-i18n="key_gemini_plate_label">Kunci API Google AI Studio (untuk membuat plat)</label>
           <input type="password" id="kunci-gemini-plat" autocomplete="off">
           <button id="tombol-simpan-kunci-plat" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
+          <button id="tombol-hapus-kunci-plat" type="button" class="secondary kecil" data-i18n="btn_delete_key">Hapus kunci</button>
           <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
           <p class="hint" data-i18n="api_beta_note">Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.</p>
           <p class="status" id="status-kunci-plat" aria-live="polite"></p>
@@ -4035,18 +3769,18 @@ BERKAS: app/static/index.html
       <div id="blok-latar-sederhana">
         <label for="tema" data-i18n="theme_label">Tema latar</label>
         <select id="tema"></select>
-        <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG atau PNG)</label>
+        <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG, PNG, atau WebP)</label>
         <input type="file" id="gambar" accept=".jpg,.jpeg,.png,.webp">
       </div>
 
       <div id="blok-gambar-adegan">
-        <label for="gambar-adegan" data-i18n="scenes_label">Gambar adegan (opsional, maksimal 10 gambar JPG atau PNG)</label>
+        <label for="gambar-adegan" data-i18n="scenes_label">Gambar adegan (opsional, maksimal 10 gambar JPG, PNG, atau WebP)</label>
         <input type="file" id="gambar-adegan" accept=".jpg,.jpeg,.png,.webp" multiple>
         <p class="info-berkas" id="info-gambar-adegan" hidden></p>
         <p class="hint" data-i18n="scenes_hint">Gambar dipasangkan ke adegan secara berurutan dan dipakai bergiliran bila jumlah gambar lebih sedikit daripada adegan. Di mode produksi, gambar ini menjadi plat adegan.</p>
       </div>
 
-      <label for="musik" data-i18n="music_label">Musik latar (opsional, MP3 atau WAV)</label>
+      <label for="musik" data-i18n="music_label">Musik latar (opsional, MP3, WAV, M4A, atau OGG)</label>
       <input type="file" id="musik" accept=".mp3,.wav,.m4a,.ogg">
 
       <button id="tombol-render" type="button" disabled data-i18n="btn_render">Render video</button>
@@ -4073,7 +3807,16 @@ let statusKunciTersimpan = {
   gemini_api_key_set: false,
   gemini_api_key_masked: ""
 };
-const kunciKotor = { elevenlabs_api_key: false, gemini_api_key: false };
+// Penanda perubahan per kolom kunci. Dua kolom Gemini (blok suara dan
+// blok plat) memegang kunci yang sama dan nilainya selalu disinkronkan,
+// tetapi penandanya terpisah: tombol simpan satu blok hanya mengirim
+// nilai kolomnya sendiri bila penanda blok itu yang kotor, tidak pernah
+// mengirim string kosong hanya karena blok lain yang berubah.
+const kunciKotor = { elevenlabs_api_key: false, gemini_api_key: false, gemini_api_key_plat: false };
+
+function kunciGeminiKotor() {
+  return kunciKotor.gemini_api_key || kunciKotor.gemini_api_key_plat;
+}
 
 const I18N = {
   id: {
@@ -4092,14 +3835,18 @@ const I18N = {
     key_gemini_label: "Kunci API Google AI Studio",
     key_gemini_plate_label: "Kunci API Google AI Studio (untuk membuat plat)",
     btn_save_key: "Simpan kunci di komputer ini",
+    btn_delete_key: "Hapus kunci",
     key_note: "Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.",
     key_saved: "Kunci tersimpan di komputer ini.",
+    key_deleted: "Kunci dihapus dari komputer ini.",
+    key_delete_confirm: "Hapus kunci yang tersimpan di komputer ini?",
     key_saved_state: "Sudah tersimpan",
     key_not_set: "Belum diisi",
-    key_no_change: "Ketik kunci baru untuk menyimpan, atau kosongkan lalu simpan untuk menghapus.",
+    key_no_change: "Ketik kunci baru untuk menyimpan, atau pakai tombol Hapus kunci untuk menghapus kunci yang tersimpan.",
     api_beta_note: "Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.",
     tempo_gemini_note: "Tempo bicara tidak berlaku untuk suara Google AI Studio (Gemini TTS); penyedia itu membaca dengan tempo bawaannya.",
     key_unsaved_warn: "Kunci API yang kamu ketik belum disimpan. Klik tombol Simpan kunci di komputer ini dulu, lalu buat narasi.",
+    key_unsaved_warn_render: "Kunci API yang kamu ketik belum disimpan. Klik tombol Simpan kunci di komputer ini dulu, lalu render.",
     substyle_label: "Gaya subtitle",
     substyle_karaoke: "Karaoke (kata disorot)",
     substyle_classic: "Klasik",
@@ -4107,7 +3854,7 @@ const I18N = {
     mode_simple: "Sederhana",
     mode_production: "Produksi (gaya kanal)",
     channel_label: "Nama kanal",
-    channel_placeholder: "Contoh: LYTOOS",
+    channel_placeholder: "Contoh: Nama Kanal Kamu",
     debate_label: "Pertanyaan debat (kartu penutup)",
     debate_template: "Bagaimana menurutmu? Tulis pendapatmu di kolom komentar.",
     plate_source_label: "Sumber plat adegan",
@@ -4115,7 +3862,7 @@ const I18N = {
     plate_gemini: "Buat dengan Gemini (kunci sendiri)",
     chips_label: "Chip fakta (pil emas berisi angka penting dari naskah)",
     production_hint: "Mode produksi memakai plat layar penuh, judul hook kata per kata, chip fakta, wordmark kanal, dan kartu debat di 3 detik terakhir. Tanpa bilah progres tipis.",
-    scenes_label: "Gambar adegan (opsional, maksimal 10 gambar JPG atau PNG)",
+    scenes_label: "Gambar adegan (opsional, maksimal 10 gambar JPG, PNG, atau WebP)",
     scenes_hint: "Gambar dipasangkan ke adegan secara berurutan dan dipakai bergiliran bila jumlah gambar lebih sedikit daripada adegan. Di mode produksi, gambar ini menjadi plat adegan.",
     scenes_selected: "{jumlah} gambar adegan dipilih.",
     scenes_capped: "{jumlah} gambar dipilih, hanya 10 gambar pertama yang akan dipakai.",
@@ -4142,8 +3889,8 @@ const I18N = {
     title_label: "Judul kait di layar (boleh kosong)",
     title_placeholder: "Contoh: Letusan Terdahsyat dalam Sejarah",
     theme_label: "Tema latar",
-    bg_label: "Gambar latar (opsional, JPG atau PNG)",
-    music_label: "Musik latar (opsional, MP3 atau WAV)",
+    bg_label: "Gambar latar (opsional, JPG, PNG, atau WebP)",
+    music_label: "Musik latar (opsional, MP3, WAV, M4A, atau OGG)",
     btn_render: "Render video",
     video_empty: "Video hasil render akan muncul di sini.",
     dl_mp4: "Unduh MP4",
@@ -4184,14 +3931,18 @@ const I18N = {
     key_gemini_label: "Google AI Studio API key",
     key_gemini_plate_label: "Google AI Studio API key (for generating plates)",
     btn_save_key: "Save key on this computer",
+    btn_delete_key: "Delete key",
     key_note: "Keys are stored only on this computer and are never sent anywhere except to the provider you choose. API usage costs belong to the key owner.",
     key_saved: "Key saved on this computer.",
+    key_deleted: "Key deleted from this computer.",
+    key_delete_confirm: "Delete the key saved on this computer?",
     key_saved_state: "Saved",
     key_not_set: "Not set",
-    key_no_change: "Type a new key to save, or clear the field and save to remove it.",
+    key_no_change: "Type a new key to save it, or use the Delete key button to remove a saved key.",
     api_beta_note: "Note: ElevenLabs voices, Gemini TTS, and Gemini plate generation are experimental (beta) features. They have only been verified against a local mock server and have not yet been tested with real cloud API keys, so results and availability may differ.",
     tempo_gemini_note: "The speaking tempo does not apply to Google AI Studio voices (Gemini TTS); that provider reads at its own default pace.",
     key_unsaved_warn: "The API key you typed has not been saved yet. Click the Save key on this computer button first, then create the narration.",
+    key_unsaved_warn_render: "The API key you typed has not been saved yet. Click the Save key on this computer button first, then render.",
     substyle_label: "Subtitle style",
     substyle_karaoke: "Karaoke (words highlighted)",
     substyle_classic: "Classic",
@@ -4199,7 +3950,7 @@ const I18N = {
     mode_simple: "Simple",
     mode_production: "Production (channel style)",
     channel_label: "Channel name",
-    channel_placeholder: "Example: LYTOOS",
+    channel_placeholder: "Example: Your Channel Name",
     debate_label: "Debate question (closing card)",
     debate_template: "What do you think? Share your take in the comments.",
     plate_source_label: "Scene plate source",
@@ -4207,7 +3958,7 @@ const I18N = {
     plate_gemini: "Generate with Gemini (own key)",
     chips_label: "Fact chips (gold pills with key numbers from the script)",
     production_hint: "Production mode uses full-screen plates, a word-by-word hook title, fact chips, a channel wordmark, and a debate card in the last 3 seconds. No progress bar.",
-    scenes_label: "Scene images (optional, up to 10 JPG or PNG images)",
+    scenes_label: "Scene images (optional, up to 10 JPG, PNG, or WebP images)",
     scenes_hint: "Images are matched to scenes in script order and repeat in rotation when there are fewer images than scenes. In production mode these images become the scene plates.",
     scenes_selected: "{jumlah} scene image(s) selected.",
     scenes_capped: "{jumlah} images selected, only the first 10 will be used.",
@@ -4234,8 +3985,8 @@ const I18N = {
     title_label: "On-screen hook title (optional)",
     title_placeholder: "Example: The Loudest Eruption in History",
     theme_label: "Background theme",
-    bg_label: "Background image (optional, JPG or PNG)",
-    music_label: "Background music (optional, MP3 or WAV)",
+    bg_label: "Background image (optional, JPG, PNG, or WebP)",
+    music_label: "Background music (optional, MP3, WAV, M4A, or OGG)",
     btn_render: "Render video",
     video_empty: "The rendered video will appear here.",
     dl_mp4: "Download MP4",
@@ -4399,11 +4150,42 @@ async function simpanKunci(badan, statusEl) {
     }
     if ("gemini_api_key" in badan) {
       kunciKotor.gemini_api_key = false;
+      kunciKotor.gemini_api_key_plat = false;
       $("kunci-gemini").value = "";
       $("kunci-gemini-plat").value = "";
     }
     terapkanStatusKunci();
     statusEl.textContent = t("key_saved");
+    statusEl.classList.add("ok");
+  } catch (e) {
+    statusEl.textContent = t("failed") + e.message;
+    statusEl.classList.add("err");
+  }
+}
+
+async function hapusKunci(badan, statusEl) {
+  statusEl.className = "status";
+  if (!window.confirm(t("key_delete_confirm"))) return;
+  try {
+    const res = await fetch("/api/settings", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(badan)
+    });
+    if (!res.ok) throw new Error(t("server_reject", {kode: res.status}));
+    statusKunciTersimpan = await res.json();
+    if ("elevenlabs_api_key" in badan) {
+      kunciKotor.elevenlabs_api_key = false;
+      $("kunci-elevenlabs").value = "";
+    }
+    if ("gemini_api_key" in badan) {
+      kunciKotor.gemini_api_key = false;
+      kunciKotor.gemini_api_key_plat = false;
+      $("kunci-gemini").value = "";
+      $("kunci-gemini-plat").value = "";
+    }
+    terapkanStatusKunci();
+    statusEl.textContent = t("key_deleted");
     statusEl.classList.add("ok");
   } catch (e) {
     statusEl.textContent = t("failed") + e.message;
@@ -4451,8 +4233,16 @@ $("mode").addEventListener("change", segarkanModeVideo);
 $("sumber-plat").addEventListener("change", segarkanModeVideo);
 $("gambar-adegan").addEventListener("change", segarkanInfoGambarAdegan);
 $("kunci-elevenlabs").addEventListener("input", () => { kunciKotor.elevenlabs_api_key = true; });
-$("kunci-gemini").addEventListener("input", () => { kunciKotor.gemini_api_key = true; });
-$("kunci-gemini-plat").addEventListener("input", () => { kunciKotor.gemini_api_key = true; });
+// Nilai dua kolom Gemini selalu disinkronkan dua arah; penanda
+// perubahannya tetap terpisah per blok.
+$("kunci-gemini").addEventListener("input", () => {
+  kunciKotor.gemini_api_key = true;
+  $("kunci-gemini-plat").value = $("kunci-gemini").value;
+});
+$("kunci-gemini-plat").addEventListener("input", () => {
+  kunciKotor.gemini_api_key_plat = true;
+  $("kunci-gemini").value = $("kunci-gemini-plat").value;
+});
 $("tombol-simpan-kunci").addEventListener("click", () => {
   const badan = {};
   if (kunciKotor.elevenlabs_api_key) badan.elevenlabs_api_key = $("kunci-elevenlabs").value;
@@ -4461,8 +4251,18 @@ $("tombol-simpan-kunci").addEventListener("click", () => {
 });
 $("tombol-simpan-kunci-plat").addEventListener("click", () => {
   const badan = {};
-  if (kunciKotor.gemini_api_key) badan.gemini_api_key = $("kunci-gemini-plat").value;
+  if (kunciKotor.gemini_api_key_plat) badan.gemini_api_key = $("kunci-gemini-plat").value;
   simpanKunci(badan, $("status-kunci-plat"));
+});
+$("tombol-hapus-kunci").addEventListener("click", () => {
+  const penyedia = $("penyedia").value || "piper";
+  const badan = {};
+  if (penyedia === "elevenlabs") badan.elevenlabs_api_key = "";
+  if (penyedia === "gemini") badan.gemini_api_key = "";
+  if (Object.keys(badan).length) hapusKunci(badan, $("status-kunci"));
+});
+$("tombol-hapus-kunci-plat").addEventListener("click", () => {
+  hapusKunci({gemini_api_key: ""}, $("status-kunci-plat"));
 });
 $("tombol-contoh").addEventListener("click", () => { $("naskah").value = CONTOH[bahasa]; hitung(); });
 $("naskah").addEventListener("input", hitung);
@@ -4477,7 +4277,7 @@ $("tombol-narasi").addEventListener("click", async () => {
   try {
     const penyedia = $("penyedia").value || "piper";
     if ((penyedia === "elevenlabs" && kunciKotor.elevenlabs_api_key) ||
-        (penyedia === "gemini" && kunciKotor.gemini_api_key)) {
+        (penyedia === "gemini" && kunciGeminiKotor())) {
       status.textContent = t("key_unsaved_warn");
       status.classList.add("err");
       return;
@@ -4540,6 +4340,11 @@ $("tombol-render").addEventListener("click", async () => {
   const tombol = $("tombol-render");
   status.className = "status";
   if (!takeId) { status.textContent = t("need_narration"); status.classList.add("err"); return; }
+  if ($("mode").value === "produksi" && $("sumber-plat").value === "gemini" && kunciGeminiKotor()) {
+    status.textContent = t("key_unsaved_warn_render");
+    status.classList.add("err");
+    return;
+  }
   tombol.disabled = true;
   try {
     const form = new FormData();
@@ -4587,105 +4392,477 @@ terapkanBahasa();
 </html>
 
 ======================================================================
-BERKAS: app/static/fonts/LICENSE-Inter.txt
+BERKAS: cek-sistem.bat
 ======================================================================
-Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+@echo off
+REM Pemeriksa sistem Studio Narasi untuk Windows (system checker).
+REM Jalankan berkas ini bila pemasangan atau pemakaian pertama gagal.
+REM Setiap baris yang BELUM ADA disertai satu petunjuk perbaikan singkat.
+setlocal EnableDelayedExpansion
+cd /d "%~dp0"
+set GAGAL=0
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+echo ============================================================
+echo  Studio Narasi - Cek Sistem (System Check)
+echo ============================================================
+echo.
 
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
+call :cek_python
+call :cek_ffmpeg
+call :cek_venv
+call :cek_piper
+call :cek_model
+call :cek_aplikasi
 
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
+echo ============================================================
+if "%GAGAL%"=="0" (
+  echo  Semua lengkap. Jalankan run.bat lalu buka http://127.0.0.1:8000
+  echo  All set. Run run.bat, then open http://127.0.0.1:8000
+) else (
+  echo  Masih ada yang kurang. Ikuti petunjuk perbaikan di atas,
+  echo  lalu jalankan cek ini lagi.
+  echo  Some items are missing. Follow the fix lines above,
+  echo  then run this check again.
+)
+echo ============================================================
+pause
+exit /b 0
 
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
+:cek_python
+where python >nul 2>nul
+if errorlevel 1 (
+  echo [BELUM ADA] Python tidak ditemukan di PATH.
+  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
+  set GAGAL=1
+  goto :eof
+)
+for /f "tokens=2" %%v in ('python --version 2^>^&1') do set PYVER=%%v
+if not defined PYVER (
+  echo [BELUM ADA] Python ditemukan tetapi tidak merespons, kemungkinan pintasan Microsoft Store.
+  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
+  set GAGAL=1
+  goto :eof
+)
+for /f "tokens=1,2 delims=." %%a in ("!PYVER!") do (
+  set PYMAJ=%%a
+  set PYMIN=%%b
+)
+if !PYMAJ! GTR 3 goto :py_ok
+if !PYMAJ! EQU 3 if !PYMIN! GEQ 10 goto :py_ok
+echo [BELUM ADA] Python !PYVER! masih di bawah 3.10.
+echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/
+set GAGAL=1
+goto :eof
+:py_ok
+echo [OK]        Python !PYVER!, versi 3.10 atau lebih baru
+goto :eof
 
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
+:cek_ffmpeg
+where ffmpeg >nul 2>nul
+if errorlevel 1 (
+  echo [BELUM ADA] FFmpeg tidak ditemukan di PATH.
+  echo             Perbaikan: unduh FFmpeg 5.0 atau lebih baru dari https://ffmpeg.org/download.html, ekstrak, lalu tambahkan folder bin-nya ke PATH.
+  set GAGAL=1
+  goto :eof
+)
+set FFVER=
+for /f "tokens=3" %%v in ('ffmpeg -version 2^>^&1 ^| findstr /C:"ffmpeg version"') do set FFVER=%%v
+if not defined FFVER goto :ffmpeg_ver_unreadable
+for /f "tokens=1 delims=." %%a in ("!FFVER!") do set FFMAJ=%%a
+if not defined FFMAJ goto :ffmpeg_ver_unreadable
+set FFBAD=
+for /f "delims=0123456789" %%x in ("!FFMAJ!") do set FFBAD=1
+if defined FFBAD goto :ffmpeg_ver_unreadable
+if !FFMAJ! GEQ 5 (
+  echo [OK]        FFmpeg !FFVER!, memenuhi syarat 5.0 atau lebih baru
+) else (
+  echo [BELUM ADA] FFmpeg !FFVER! lebih lama dari syarat 5.0.
+  echo             Perbaikan: perbarui FFmpeg ke 5.0 atau lebih baru dari https://ffmpeg.org/download.html
+  set GAGAL=1
+)
+goto :eof
+:ffmpeg_ver_unreadable
+echo [OK]        FFmpeg ditemukan di PATH, nomor versi tidak terbaca.
+goto :eof
 
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
+:cek_venv
+if exist .venv\Scripts\python.exe (
+  echo [OK]        Lingkungan virtual .venv sudah dibuat
+) else (
+  echo [BELUM ADA] Folder .venv belum ada.
+  echo             Perbaikan: jalankan run.bat sekali, skrip itu yang membuat .venv.
+  set GAGAL=1
+)
+goto :eof
 
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
+:cek_piper
+if not exist tools\piper\piper.exe (
+  echo [BELUM ADA] Biner Piper di tools\piper\piper.exe belum ada.
+  echo             Perbaikan: jalankan scripts\ambil-aset.ps1 dari PowerShell untuk mengunduhnya.
+  set GAGAL=1
+  goto :eof
+)
+tools\piper\piper.exe --help >nul 2>nul
+if errorlevel 1 (
+  echo [BELUM ADA] Biner Piper ada tetapi tidak bisa dijalankan.
+  echo             Perbaikan: hapus folder tools\piper lalu jalankan scripts\ambil-aset.ps1 lagi.
+  set GAGAL=1
+) else (
+  echo [OK]        Biner Piper ada dan bisa dijalankan
+)
+goto :eof
 
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
+:cek_model
+if not exist models\id_ID-news_tts-medium.onnx goto :model_missing
+if not exist models\id_ID-news_tts-medium.onnx.json goto :model_missing
+for %%F in (models\id_ID-news_tts-medium.onnx) do set MSIZE=%%~zF
+if !MSIZE! GEQ 60000000 (
+  echo [OK]        Model suara Bahasa Indonesia lengkap sebesar !MSIZE! byte
+  goto :eof
+)
+echo [BELUM ADA] Model suara belum lengkap baru !MSIZE! byte, seharusnya sekitar 63 MB.
+echo             Perbaikan: hapus isi folder models lalu jalankan scripts\ambil-aset.ps1 lagi.
+set GAGAL=1
+goto :eof
+:model_missing
+echo [BELUM ADA] Model suara atau berkas .onnx.json belum ada.
+echo             Perbaikan: jalankan scripts\ambil-aset.ps1 untuk mengunduhnya.
+set GAGAL=1
+goto :eof
 
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
+:cek_aplikasi
+if not exist .venv\Scripts\python.exe goto :eof
+.venv\Scripts\python -c "import app.main" >nul 2>nul
+if errorlevel 1 (
+  echo [BELUM ADA] Aplikasi belum bisa diimpor dari .venv.
+  echo             Perbaikan: hapus folder .venv lalu jalankan run.bat lagi untuk memasang ulang kebutuhan.
+  set GAGAL=1
+) else (
+  echo [OK]        Aplikasi bisa dijalankan impor app.main berhasil
+)
+goto :eof
 
-PERMISSION AND CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
+======================================================================
+BERKAS: cek-sistem.sh
+======================================================================
+#!/usr/bin/env bash
+# Pemeriksa sistem Studio Narasi (system checker), Linux dan macOS.
+# Jalankan berkas ini bila pemasangan atau pemakaian pertama gagal.
+# Setiap baris yang BELUM ADA disertai satu petunjuk perbaikan singkat.
+cd "$(dirname "$0")"
 
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
+GAGAL=0
+ok()   { echo "[OK]        $1"; }
+miss() { echo "[BELUM ADA] $1"; echo "            Perbaikan (fix): $2"; GAGAL=1; }
 
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
+echo "============================================================"
+echo " Studio Narasi - Cek Sistem (System Check)"
+echo "============================================================"
 
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
+# Python 3.10+
+if command -v python3 >/dev/null 2>&1; then
+  if python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" 2>/dev/null; then
+    ok "Python $(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:3])))') (3.10 atau lebih baru)"
+  else
+    miss "Python ada tetapi versinya di bawah 3.10" "Pasang Python 3.10 atau lebih baru dari https://www.python.org/downloads/"
+  fi
+else
+  miss "Python 3 tidak ditemukan" "Pasang Python 3.10+, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
+fi
 
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
+# FFmpeg 5.0+
+if command -v ffmpeg >/dev/null 2>&1; then
+  FFMAJ=$(ffmpeg -version 2>/dev/null | head -n 1 | sed -n 's/^ffmpeg version \([0-9][0-9]*\).*/\1/p')
+  if [ -z "$FFMAJ" ]; then
+    ok "FFmpeg ditemukan di PATH (nomor versi tidak terbaca, syarat 5.0+ tidak dapat dipastikan)"
+  elif [ "$FFMAJ" -ge 5 ]; then
+    ok "FFmpeg versi $FFMAJ.x (memenuhi syarat 5.0 atau lebih baru)"
+  else
+    miss "FFmpeg versi $FFMAJ.x lebih lama dari syarat 5.0" "Perbarui FFmpeg ke 5.0 atau lebih baru, contoh Ubuntu: sudo apt install ffmpeg, macOS: brew install ffmpeg"
+  fi
+else
+  miss "FFmpeg tidak ditemukan di PATH" "Pasang FFmpeg 5.0 atau lebih baru, contoh Ubuntu: sudo apt install ffmpeg, macOS: brew install ffmpeg"
+fi
 
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
+# Lingkungan virtual
+if [ -x .venv/bin/python ]; then
+  ok "Lingkungan virtual .venv sudah dibuat"
+else
+  miss "Folder .venv belum ada" "Jalankan ./run.sh sekali, skrip itu yang membuat .venv"
+fi
 
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
+# Biner Piper: ada dan bisa dijalankan
+PIPER=""
+[ -f tools/piper.bin ] && PIPER="tools/piper.bin"
+[ -f tools/piper/piper.exe ] && PIPER="tools/piper/piper.exe"
+if [ -n "$PIPER" ]; then
+  if "$PIPER" --help >/dev/null 2>&1; then
+    ok "Biner Piper ada dan bisa dijalankan ($PIPER)"
+  else
+    miss "Biner Piper ada tetapi tidak bisa dijalankan ($PIPER)" "Hapus isi folder tools lalu jalankan bash scripts/ambil-aset.sh lagi"
+  fi
+else
+  miss "Biner Piper belum ada" "Jalankan bash scripts/ambil-aset.sh untuk mengunduhnya"
+fi
 
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
+# Model suara: onnx + json ada dan ukuran onnx minimal 60 MB
+MODEL="models/id_ID-news_tts-medium.onnx"
+if [ -f "$MODEL" ] && [ -f "$MODEL.json" ]; then
+  SIZE=$(stat -c%s "$MODEL" 2>/dev/null || stat -f%z "$MODEL" 2>/dev/null || echo 0)
+  if [ "$SIZE" -ge 60000000 ]; then
+    ok "Model suara Bahasa Indonesia lengkap ($SIZE byte)"
+  else
+    miss "Model suara belum lengkap (baru $SIZE byte, seharusnya sekitar 63 MB)" "Hapus isi folder models lalu jalankan bash scripts/ambil-aset.sh lagi"
+  fi
+else
+  miss "Model suara atau berkas .onnx.json belum ada" "Jalankan bash scripts/ambil-aset.sh untuk mengunduhnya"
+fi
+
+# Aplikasi bisa diimpor dari .venv
+if [ -x .venv/bin/python ]; then
+  if .venv/bin/python -c "import app.main" >/dev/null 2>&1; then
+    ok "Aplikasi bisa dijalankan (impor app.main berhasil)"
+  else
+    miss "Aplikasi belum bisa diimpor dari .venv" "Hapus folder .venv lalu jalankan ./run.sh lagi untuk memasang ulang kebutuhan"
+  fi
+fi
+
+echo "============================================================"
+if [ "$GAGAL" -eq 0 ]; then
+  echo " Semua lengkap. Jalankan ./run.sh lalu buka http://127.0.0.1:8000"
+  echo " All set. Run ./run.sh, then open http://127.0.0.1:8000"
+else
+  echo " Masih ada yang kurang. Ikuti petunjuk perbaikan di atas,"
+  echo " lalu jalankan cek ini lagi."
+  echo " Some items are missing. Follow the fix lines above,"
+  echo " then run this check again."
+fi
 
 ======================================================================
 BERKAS: examples/naskah-contoh.txt
 ======================================================================
 Tahukah kamu, Gunung Krakatau pernah meletus begitu dahsyat hingga suaranya terdengar sampai ke Australia, sejauh tiga ribu kilometer. Letusan tahun 1883 itu menghancurkan sebagian besar pulau, memicu tsunami setinggi tiga puluh meter, dan menurunkan suhu bumi selama bertahun-tahun. Dari sisa letusan itu lahir gunung baru yang kita kenal sebagai Anak Krakatau.
+
+======================================================================
+BERKAS: requirements.txt
+======================================================================
+faster-whisper>=1.0
+Pillow>=10.0
+av>=14.2,<15
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+
+======================================================================
+BERKAS: run.bat
+======================================================================
+@echo off
+REM Jalankan Studio Narasi di Windows.
+REM Pemakaian pertama: skrip ini membuat .venv dan memasang kebutuhan.
+cd /d "%~dp0"
+
+where python >nul 2>nul
+if errorlevel 1 goto :python_missing
+python --version >nul 2>nul
+if errorlevel 1 goto :python_missing
+
+if not exist .venv\Scripts\python.exe (
+  python -m venv .venv
+  if errorlevel 1 (
+    echo Gagal membuat folder .venv.
+    echo Failed to create the .venv folder.
+    echo Pastikan Python terpasang lengkap, lalu jalankan lagi run.bat.
+    echo Make sure Python is fully installed, then run run.bat again.
+    pause
+    exit /b 1
+  )
+)
+
+REM Pulihkan .venv yang setengah jadi: foldernya mungkin sudah ada tetapi
+REM paketnya belum terpasang, misalnya karena internet putus di tengah
+REM pemasangan pertama. Aplikasi yang bisa diimpor menjadi bukti paket utuh.
+REM Recover a half-finished .venv: the folder may exist while its packages
+REM were never installed, for example when the connection dropped midway.
+.venv\Scripts\python -c "import app.main" >nul 2>nul
+if errorlevel 1 (
+  .venv\Scripts\pip install -r requirements.txt
+  if errorlevel 1 (
+    echo ============================================================
+    echo  Gagal memasang kebutuhan Python.
+    echo  Failed to install the Python packages.
+    echo  Periksa koneksi internet, lalu jalankan lagi run.bat.
+    echo  Check your internet connection, then run run.bat again.
+    echo ============================================================
+    pause
+    exit /b 1
+  )
+)
+
+set NEED_ASSETS=
+if not exist tools\piper\piper.exe set NEED_ASSETS=1
+if not exist models\id_ID-news_tts-medium.onnx set NEED_ASSETS=1
+if not exist models\id_ID-news_tts-medium.onnx.json set NEED_ASSETS=1
+if defined NEED_ASSETS (
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\ambil-aset.ps1
+  if errorlevel 1 (
+    echo Gagal mengunduh aset Piper. Periksa koneksi internet lalu coba lagi.
+    pause
+    exit /b 1
+  )
+)
+
+REM Cadangan lintas platform: bila model suara masih belum ada, coba
+REM pengunduh Python murni dari .venv.
+REM Cross-platform fallback: if the voice model is still missing, try
+REM the pure Python downloader from .venv.
+set NEED_PYDL=
+if not exist models\id_ID-news_tts-medium.onnx set NEED_PYDL=1
+if not exist models\id_ID-news_tts-medium.onnx.json set NEED_PYDL=1
+if defined NEED_PYDL (
+  if exist .venv\Scripts\python.exe (
+    .venv\Scripts\python scripts\ambil-aset.py
+  )
+)
+
+if not exist tools\piper\piper.exe (
+  echo Berkas tools\piper\piper.exe tidak ditemukan, unduhan aset Piper tidak lengkap.
+  echo The file tools\piper\piper.exe is missing, the Piper download was incomplete.
+  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
+  echo Run cek-sistem.bat to see which part is incomplete.
+  pause
+  exit /b 1
+)
+
+if not exist models\id_ID-news_tts-medium.onnx.json (
+  echo Berkas model suara belum lengkap, berkas .onnx.json tidak ditemukan.
+  echo The voice model files are incomplete, the .onnx.json file is missing.
+  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
+  echo Run cek-sistem.bat to see which part is incomplete.
+  pause
+  exit /b 1
+)
+
+if not exist models\id_ID-news_tts-medium.onnx (
+  echo Berkas model suara belum lengkap, berkas .onnx tidak ditemukan.
+  echo The voice model files are incomplete, the .onnx file is missing.
+  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
+  echo Run cek-sistem.bat to see which part is incomplete.
+  pause
+  exit /b 1
+)
+
+for %%F in (models\id_ID-news_tts-medium.onnx) do set MSIZE=%%~zF
+if %MSIZE% LSS 60000000 (
+  echo Berkas model suara belum lengkap, ukuran berkas .onnx baru %MSIZE% byte.
+  echo The voice model file is incomplete, the .onnx file is only %MSIZE% bytes.
+  echo Ukuran seharusnya sekitar 63 MB. Hapus isi folder models lalu jalankan lagi run.bat.
+  echo It should be about 63 MB. Delete the contents of the models folder, then run run.bat again.
+  pause
+  exit /b 1
+)
+
+where ffmpeg >nul 2>nul
+if errorlevel 1 (
+  echo FFmpeg belum terpasang. Unduh dari https://ffmpeg.org/download.html lalu coba lagi.
+  pause
+  exit /b 1
+)
+
+echo ============================================================
+echo  Studio Narasi berjalan.
+echo  Buka alamat ini di browser / Open this address in your browser:
+echo    http://127.0.0.1:8000
+echo  Tutup jendela ini untuk berhenti / Close this window to stop.
+echo ============================================================
+.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+pause
+exit /b 0
+
+:python_missing
+echo ============================================================
+echo  Python belum terpasang / Python is not installed
+echo ============================================================
+echo  Pasang Python 3.10 sampai 3.12 dari:
+echo  Install Python 3.10 to 3.12 from:
+echo    https://www.python.org/downloads/
+echo  Saat memasang, centang "Add Python to PATH".
+echo  During setup, tick "Add Python to PATH".
+echo  Setelah itu jalankan lagi run.bat ini.
+echo  After that, run this run.bat again.
+echo ============================================================
+pause
+exit /b 1
+
+======================================================================
+BERKAS: run.sh
+======================================================================
+#!/usr/bin/env bash
+# Jalankan Studio Narasi.
+# Pemakaian pertama: skrip ini membuat .venv dan memasang kebutuhan.
+set -e
+cd "$(dirname "$0")"
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Python 3 belum terpasang. Pasang Python 3.10 sampai 3.12 dulu,"
+  echo "contoh di Ubuntu: sudo apt install python3 python3-venv"
+  echo "di macOS: brew install python"
+  exit 1
+fi
+
+if [ ! -x .venv/bin/python ]; then
+  python3 -m venv .venv
+fi
+
+# Pulihkan .venv yang setengah jadi: foldernya mungkin sudah ada tetapi
+# paketnya belum terpasang, misalnya karena internet putus di tengah
+# pemasangan pertama. Aplikasi yang bisa diimpor menjadi bukti paket utuh.
+if ! .venv/bin/python -c "import app.main" >/dev/null 2>&1; then
+  if ! .venv/bin/pip install -r requirements.txt; then
+    echo "Gagal memasang kebutuhan Python. Periksa koneksi internet, lalu jalankan lagi run.sh."
+    exit 1
+  fi
+fi
+
+if [ ! -f tools/piper.bin ] || [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
+  bash scripts/ambil-aset.sh || true
+fi
+
+# Cadangan lintas platform: bila model suara masih belum lengkap, coba
+# pengunduh Python murni (urllib) sebelum menyerah.
+if [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
+  if command -v python3 >/dev/null 2>&1; then
+    python3 scripts/ambil-aset.py || true
+  fi
+fi
+
+if [ ! -f tools/piper.bin ]; then
+  echo "Berkas tools/piper.bin tidak ditemukan, unduhan aset Piper tidak lengkap."
+  echo "Jalankan ./cek-sistem.sh untuk melihat bagian mana yang belum lengkap."
+  exit 1
+fi
+
+# Server tidak boleh menyala sebelum model suara lengkap dua berkasnya
+# dan ukuran berkas .onnx minimal 60 MB (unduhan terpotong ditolak).
+if [ ! -f models/id_ID-news_tts-medium.onnx ] || [ ! -f models/id_ID-news_tts-medium.onnx.json ]; then
+  echo "Model suara Bahasa Indonesia belum lengkap: berkas .onnx dan .onnx.json harus ada."
+  echo "Jalankan ./cek-sistem.sh untuk melihat bagian mana yang belum lengkap."
+  exit 1
+fi
+
+MODEL_SIZE=$(stat -c%s models/id_ID-news_tts-medium.onnx 2>/dev/null || stat -f%z models/id_ID-news_tts-medium.onnx 2>/dev/null || echo 0)
+if [ "$MODEL_SIZE" -lt 60000000 ]; then
+  echo "Model suara Bahasa Indonesia belum lengkap: ukuran berkas .onnx baru $MODEL_SIZE byte, seharusnya sekitar 63 MB."
+  echo "Jalankan ./cek-sistem.sh untuk melihat bagian mana yang belum lengkap."
+  exit 1
+fi
+
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  echo "FFmpeg belum terpasang. Pasang dulu, contoh di Ubuntu: sudo apt install ffmpeg"
+  exit 1
+fi
+
+echo "Studio Narasi berjalan. Buka http://127.0.0.1:8000 di browser."
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ======================================================================
 BERKAS: scripts/ambil-aset.ps1
@@ -4723,8 +4900,13 @@ function Test-VoiceOk {
 }
 
 function Download-Voice {
-    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx" $ModelPath
-    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx.json" "$ModelPath.json"
+    # Unduh ke berkas sementara .part dulu; nama akhir hanya dipakai
+    # setelah kedua unduhan sukses, agar unduhan terpotong tidak pernah
+    # menyamar sebagai model yang utuh.
+    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx" "$ModelPath.part"
+    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx.json" "$ModelPath.json.part"
+    Move-Item -Force "$ModelPath.part" $ModelPath
+    Move-Item -Force "$ModelPath.json.part" "$ModelPath.json"
 }
 
 if (-not (Test-Path $PiperExe)) {
@@ -4953,8 +5135,13 @@ voice_ok() {
 }
 
 download_voice() {
-  curl -sfL -o "$MODEL" "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
-  curl -sfL -o "$MODEL.json" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
+  # Unduh ke berkas sementara .part dulu; nama akhir hanya dipakai
+  # setelah kedua unduhan sukses, agar unduhan terpotong tidak pernah
+  # menyamar sebagai model yang utuh.
+  curl -sfL -o "$MODEL.part" "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
+  curl -sfL -o "$MODEL.json.part" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
+  mv -f "$MODEL.part" "$MODEL"
+  mv -f "$MODEL.json.part" "$MODEL.json"
 }
 
 # Bila Python tersedia, pengunduh Python lintas platform

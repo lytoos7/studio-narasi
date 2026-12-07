@@ -29,13 +29,13 @@ Hasil yang bisa diunduh: MP3 narasi, berkas subtitle SRT, dan video MP4.
 
 ## Kebutuhan
 
-- Python 3.10 atau lebih baru
-- FFmpeg (di Ubuntu: `sudo apt install ffmpeg`; di Windows unduh dari ffmpeg.org)
+- Python 3.10 sampai 3.12 (versi di luar rentang ini belum teruji)
+- FFmpeg 5.0 atau lebih baru (di Ubuntu: `sudo apt install ffmpeg`; di Windows unduh dari ffmpeg.org)
 - Internet saat pemasangan pertama untuk paket Python, biner Piper, model suara Indonesia (sekitar 63 MB), dan model Whisper (sekitar 500 MB). Setelah itu mode Piper lokal berjalan sepenuhnya luring. Pemakaian penyedia API eksternal (ElevenLabs / Google AI Studio) memerlukan koneksi internet dan kunci API milik pengguna.
 
 ## Mulai cepat
 
-Cara paling mudah untuk pembeli paket ZIP: ekstrak ZIP di folder mana pun, lalu jalankan skrip mulai. Tidak perlu git clone.
+Ekstrak ZIP di folder mana pun, lalu jalankan skrip mulai di bawah ini.
 
 Linux dan macOS:
 
@@ -47,14 +47,6 @@ Windows: klik dua kali `run.bat`, atau jalankan dari terminal:
 
 ```bat
 run.bat
-```
-
-Dari repositori Git (untuk yang mengambil kode sumber):
-
-```bash
-git clone https://github.com/lytoos7/studio-narasi-indonesia.git
-cd studio-narasi-indonesia
-./run.sh
 ```
 
 Pemakaian pertama memasang paket Python ke folder `.venv` dan mengunduh biner Piper serta model suara Indonesia (sekitar 63 MB). Skrip mulai juga memulihkan `.venv` yang setengah jadi: bila foldernya ada tetapi paketnya belum terpasang, pemasangan diulang otomatis. Setelah server menyala, buka http://127.0.0.1:8000 di browser. Bila ada yang gagal, jalankan pemeriksa sistem: `cek-sistem.bat` di Windows atau `./cek-sistem.sh` di Linux dan macOS.

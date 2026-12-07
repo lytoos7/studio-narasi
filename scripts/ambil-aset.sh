@@ -51,8 +51,13 @@ voice_ok() {
 }
 
 download_voice() {
-  curl -sfL -o "$MODEL" "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
-  curl -sfL -o "$MODEL.json" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
+  # Unduh ke berkas sementara .part dulu; nama akhir hanya dipakai
+  # setelah kedua unduhan sukses, agar unduhan terpotong tidak pernah
+  # menyamar sebagai model yang utuh.
+  curl -sfL -o "$MODEL.part" "${VOICE_BASE}/id_ID-news_tts-medium.onnx"
+  curl -sfL -o "$MODEL.json.part" "${VOICE_BASE}/id_ID-news_tts-medium.onnx.json"
+  mv -f "$MODEL.part" "$MODEL"
+  mv -f "$MODEL.json.part" "$MODEL.json"
 }
 
 # Bila Python tersedia, pengunduh Python lintas platform

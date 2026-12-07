@@ -80,11 +80,14 @@ def _run_job(job_id: str, fn) -> None:
         job["error"] = settings_store.sanitize_text(str(exc))
 
 
-def _start_job(job_id: str, fn) -> None:
-    """Mulai pekerjaan latar sambil memegang kunci pekerjaan global.
+def _claim_job_slot() -> None:
+    """Ambil kunci pekerjaan global di awal alur permintaan.
 
-    Bila pekerjaan lain masih berjalan, permintaan ditolak dengan 409
-    agar tidak ada dua render/narasi yang berebut berkas keluaran.
+    Dipanggil SEBELUM berkas apa pun ditulis ke outputs/ dan SEBELUM
+    entri pekerjaan dibuat, jadi penolakan 409 tidak meninggalkan
+    berkas yatim maupun entri _jobs yatim. Bila kunci berhasil diambil,
+    kepemilikannya berpindah ke benang pekerjaan lewat _start_job;
+    jalur keluar lain wajib melepasnya kembali.
     """
     if not _job_lock.acquire(blocking=False):
         raise HTTPException(
@@ -93,6 +96,11 @@ def _start_job(job_id: str, fn) -> None:
             "lalu coba lagi. / Another job is still running. Wait for "
             "it to finish, then try again.",
         )
+
+
+def _start_job(job_id: str, fn) -> None:
+    """Mulai pekerjaan latar; kunci pekerjaan global harus sudah dipegang
+    pemanggil lewat _claim_job_slot dan dilepas benang ini saat selesai."""
 
     def runner() -> None:
         try:
@@ -143,7 +151,8 @@ def get_settings():
 
 
 @app.post("/api/settings")
-def post_settings(req: SettingsRequest):
+def post_settings(req: SettingsRequest, request: Request):
+    _check_origin(request)
     return settings_store.update(req.model_dump(exclude_unset=True))
 
 
@@ -177,7 +186,14 @@ def narrate(req: NarrateRequest, request: Request):
             "Gaya subtitle tidak dikenal. Pilih karaoke atau klasik. / "
             "Unknown subtitle style. Choose karaoke or klasik.",
         )
-    job_id = _new_job("narasi")
+    # Kunci diambil sebelum entri pekerjaan dibuat: penolakan 409 di
+    # sini tidak meninggalkan entri _jobs yatim.
+    _claim_job_slot()
+    try:
+        job_id = _new_job("narasi")
+    except BaseException:
+        _job_lock.release()
+        raise
     take_id = job_id
 
     def work(job):
@@ -310,6 +326,48 @@ async def render(
     music: UploadFile | None = File(None),
 ):
     _check_origin(request)
+    # Kunci pekerjaan diambil paling awal, sebelum validasi dan sebelum
+    # berkas apa pun ditulis ke outputs/: penolakan 409 tidak menyentuh
+    # berkas dan tidak membuat entri _jobs yatim. Bila alur di
+    # _render_locked gagal di titik mana pun, kunci dilepas di sini;
+    # bila berhasil, kepemilikan kunci berpindah ke benang pekerjaan.
+    _claim_job_slot()
+    try:
+        return await _render_locked(
+            take_id=take_id,
+            title=title,
+            theme=theme,
+            format=format,
+            mode=mode,
+            subtitle_style=subtitle_style,
+            channel_name=channel_name,
+            debate_question=debate_question,
+            chips=chips,
+            plate_source=plate_source,
+            bg_image=bg_image,
+            scene_images=scene_images,
+            music=music,
+        )
+    except BaseException:
+        _job_lock.release()
+        raise
+
+
+async def _render_locked(
+    take_id: str,
+    title: str,
+    theme: str,
+    format: str,
+    mode: str,
+    subtitle_style: str,
+    channel_name: str,
+    debate_question: str,
+    chips: str,
+    plate_source: str,
+    bg_image: UploadFile | None,
+    scene_images: list[UploadFile] | None,
+    music: UploadFile | None,
+):
     if not re.fullmatch(r"[a-f0-9]{12}", take_id):
         raise HTTPException(400, "take_id tidak sah. / Invalid take_id.")
     if format not in render_engine.FORMATS:

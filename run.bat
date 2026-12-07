@@ -22,10 +22,10 @@ if not exist .venv\Scripts\python.exe (
 
 REM Pulihkan .venv yang setengah jadi: foldernya mungkin sudah ada tetapi
 REM paketnya belum terpasang, misalnya karena internet putus di tengah
-REM pemasangan pertama. Keberadaan uvicorn menjadi bukti paket utuh.
+REM pemasangan pertama. Aplikasi yang bisa diimpor menjadi bukti paket utuh.
 REM Recover a half-finished .venv: the folder may exist while its packages
 REM were never installed, for example when the connection dropped midway.
-.venv\Scripts\python -c "import uvicorn" >nul 2>nul
+.venv\Scripts\python -c "import app.main" >nul 2>nul
 if errorlevel 1 (
   .venv\Scripts\pip install -r requirements.txt
   if errorlevel 1 (
@@ -84,6 +84,25 @@ if not exist models\id_ID-news_tts-medium.onnx.json (
   exit /b 1
 )
 
+if not exist models\id_ID-news_tts-medium.onnx (
+  echo Berkas model suara belum lengkap, berkas .onnx tidak ditemukan.
+  echo The voice model files are incomplete, the .onnx file is missing.
+  echo Jalankan cek-sistem.bat untuk melihat bagian mana yang belum lengkap.
+  echo Run cek-sistem.bat to see which part is incomplete.
+  pause
+  exit /b 1
+)
+
+for %%F in (models\id_ID-news_tts-medium.onnx) do set MSIZE=%%~zF
+if %MSIZE% LSS 60000000 (
+  echo Berkas model suara belum lengkap, ukuran berkas .onnx baru %MSIZE% byte.
+  echo The voice model file is incomplete, the .onnx file is only %MSIZE% bytes.
+  echo Ukuran seharusnya sekitar 63 MB. Hapus isi folder models lalu jalankan lagi run.bat.
+  echo It should be about 63 MB. Delete the contents of the models folder, then run run.bat again.
+  pause
+  exit /b 1
+)
+
 where ffmpeg >nul 2>nul
 if errorlevel 1 (
   echo FFmpeg belum terpasang. Unduh dari https://ffmpeg.org/download.html lalu coba lagi.
@@ -105,8 +124,8 @@ exit /b 0
 echo ============================================================
 echo  Python belum terpasang / Python is not installed
 echo ============================================================
-echo  Pasang Python 3.10 atau lebih baru dari:
-echo  Install Python 3.10 or newer from:
+echo  Pasang Python 3.10 sampai 3.12 dari:
+echo  Install Python 3.10 to 3.12 from:
 echo    https://www.python.org/downloads/
 echo  Saat memasang, centang "Add Python to PATH".
 echo  During setup, tick "Add Python to PATH".

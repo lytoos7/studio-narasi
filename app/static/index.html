@@ -224,6 +224,7 @@
 
       <div id="blok-kunci" hidden>
         <button id="tombol-simpan-kunci" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
+        <button id="tombol-hapus-kunci" type="button" class="secondary kecil" data-i18n="btn_delete_key">Hapus kunci</button>
         <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
         <p class="hint" data-i18n="api_beta_note">Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.</p>
         <p class="status" id="status-kunci" aria-live="polite"></p>
@@ -296,7 +297,7 @@
 
       <div id="blok-produksi" class="blok-penyedia" hidden>
         <label for="nama-kanal" data-i18n="channel_label">Nama kanal</label>
-        <input type="text" id="nama-kanal" maxlength="40" data-i18n-ph="channel_placeholder" placeholder="Contoh: LYTOOS" autocomplete="off">
+        <input type="text" id="nama-kanal" maxlength="40" data-i18n-ph="channel_placeholder" placeholder="Contoh: Nama Kanal Kamu" autocomplete="off">
 
         <label for="pertanyaan-debat" data-i18n="debate_label">Pertanyaan debat (kartu penutup)</label>
         <input type="text" id="pertanyaan-debat" maxlength="140" autocomplete="off">
@@ -311,6 +312,7 @@
           <label for="kunci-gemini-plat" data-i18n="key_gemini_plate_label">Kunci API Google AI Studio (untuk membuat plat)</label>
           <input type="password" id="kunci-gemini-plat" autocomplete="off">
           <button id="tombol-simpan-kunci-plat" type="button" class="secondary kecil" data-i18n="btn_save_key">Simpan kunci di komputer ini</button>
+          <button id="tombol-hapus-kunci-plat" type="button" class="secondary kecil" data-i18n="btn_delete_key">Hapus kunci</button>
           <p class="hint" data-i18n="key_note">Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.</p>
           <p class="hint" data-i18n="api_beta_note">Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.</p>
           <p class="status" id="status-kunci-plat" aria-live="polite"></p>
@@ -326,18 +328,18 @@
       <div id="blok-latar-sederhana">
         <label for="tema" data-i18n="theme_label">Tema latar</label>
         <select id="tema"></select>
-        <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG atau PNG)</label>
+        <label for="gambar" data-i18n="bg_label">Gambar latar (opsional, JPG, PNG, atau WebP)</label>
         <input type="file" id="gambar" accept=".jpg,.jpeg,.png,.webp">
       </div>
 
       <div id="blok-gambar-adegan">
-        <label for="gambar-adegan" data-i18n="scenes_label">Gambar adegan (opsional, maksimal 10 gambar JPG atau PNG)</label>
+        <label for="gambar-adegan" data-i18n="scenes_label">Gambar adegan (opsional, maksimal 10 gambar JPG, PNG, atau WebP)</label>
         <input type="file" id="gambar-adegan" accept=".jpg,.jpeg,.png,.webp" multiple>
         <p class="info-berkas" id="info-gambar-adegan" hidden></p>
         <p class="hint" data-i18n="scenes_hint">Gambar dipasangkan ke adegan secara berurutan dan dipakai bergiliran bila jumlah gambar lebih sedikit daripada adegan. Di mode produksi, gambar ini menjadi plat adegan.</p>
       </div>
 
-      <label for="musik" data-i18n="music_label">Musik latar (opsional, MP3 atau WAV)</label>
+      <label for="musik" data-i18n="music_label">Musik latar (opsional, MP3, WAV, M4A, atau OGG)</label>
       <input type="file" id="musik" accept=".mp3,.wav,.m4a,.ogg">
 
       <button id="tombol-render" type="button" disabled data-i18n="btn_render">Render video</button>
@@ -364,7 +366,16 @@ let statusKunciTersimpan = {
   gemini_api_key_set: false,
   gemini_api_key_masked: ""
 };
-const kunciKotor = { elevenlabs_api_key: false, gemini_api_key: false };
+// Penanda perubahan per kolom kunci. Dua kolom Gemini (blok suara dan
+// blok plat) memegang kunci yang sama dan nilainya selalu disinkronkan,
+// tetapi penandanya terpisah: tombol simpan satu blok hanya mengirim
+// nilai kolomnya sendiri bila penanda blok itu yang kotor, tidak pernah
+// mengirim string kosong hanya karena blok lain yang berubah.
+const kunciKotor = { elevenlabs_api_key: false, gemini_api_key: false, gemini_api_key_plat: false };
+
+function kunciGeminiKotor() {
+  return kunciKotor.gemini_api_key || kunciKotor.gemini_api_key_plat;
+}
 
 const I18N = {
   id: {
@@ -383,14 +394,18 @@ const I18N = {
     key_gemini_label: "Kunci API Google AI Studio",
     key_gemini_plate_label: "Kunci API Google AI Studio (untuk membuat plat)",
     btn_save_key: "Simpan kunci di komputer ini",
+    btn_delete_key: "Hapus kunci",
     key_note: "Kunci hanya tersimpan di komputer ini dan tidak pernah dikirim ke mana pun selain ke penyedia pilihanmu. Biaya pemakaian API adalah urusan pemilik kunci.",
     key_saved: "Kunci tersimpan di komputer ini.",
+    key_deleted: "Kunci dihapus dari komputer ini.",
+    key_delete_confirm: "Hapus kunci yang tersimpan di komputer ini?",
     key_saved_state: "Sudah tersimpan",
     key_not_set: "Belum diisi",
-    key_no_change: "Ketik kunci baru untuk menyimpan, atau kosongkan lalu simpan untuk menghapus.",
+    key_no_change: "Ketik kunci baru untuk menyimpan, atau pakai tombol Hapus kunci untuk menghapus kunci yang tersimpan.",
     api_beta_note: "Catatan: suara ElevenLabs, Gemini TTS, dan pembuatan plat Gemini adalah fitur eksperimental (beta). Fitur ini baru diverifikasi terhadap server tiruan lokal dan belum diuji dengan kunci API awan asli, jadi hasil dan ketersediaannya bisa berbeda.",
     tempo_gemini_note: "Tempo bicara tidak berlaku untuk suara Google AI Studio (Gemini TTS); penyedia itu membaca dengan tempo bawaannya.",
     key_unsaved_warn: "Kunci API yang kamu ketik belum disimpan. Klik tombol Simpan kunci di komputer ini dulu, lalu buat narasi.",
+    key_unsaved_warn_render: "Kunci API yang kamu ketik belum disimpan. Klik tombol Simpan kunci di komputer ini dulu, lalu render.",
     substyle_label: "Gaya subtitle",
     substyle_karaoke: "Karaoke (kata disorot)",
     substyle_classic: "Klasik",
@@ -398,7 +413,7 @@ const I18N = {
     mode_simple: "Sederhana",
     mode_production: "Produksi (gaya kanal)",
     channel_label: "Nama kanal",
-    channel_placeholder: "Contoh: LYTOOS",
+    channel_placeholder: "Contoh: Nama Kanal Kamu",
     debate_label: "Pertanyaan debat (kartu penutup)",
     debate_template: "Bagaimana menurutmu? Tulis pendapatmu di kolom komentar.",
     plate_source_label: "Sumber plat adegan",
@@ -406,7 +421,7 @@ const I18N = {
     plate_gemini: "Buat dengan Gemini (kunci sendiri)",
     chips_label: "Chip fakta (pil emas berisi angka penting dari naskah)",
     production_hint: "Mode produksi memakai plat layar penuh, judul hook kata per kata, chip fakta, wordmark kanal, dan kartu debat di 3 detik terakhir. Tanpa bilah progres tipis.",
-    scenes_label: "Gambar adegan (opsional, maksimal 10 gambar JPG atau PNG)",
+    scenes_label: "Gambar adegan (opsional, maksimal 10 gambar JPG, PNG, atau WebP)",
     scenes_hint: "Gambar dipasangkan ke adegan secara berurutan dan dipakai bergiliran bila jumlah gambar lebih sedikit daripada adegan. Di mode produksi, gambar ini menjadi plat adegan.",
     scenes_selected: "{jumlah} gambar adegan dipilih.",
     scenes_capped: "{jumlah} gambar dipilih, hanya 10 gambar pertama yang akan dipakai.",
@@ -433,8 +448,8 @@ const I18N = {
     title_label: "Judul kait di layar (boleh kosong)",
     title_placeholder: "Contoh: Letusan Terdahsyat dalam Sejarah",
     theme_label: "Tema latar",
-    bg_label: "Gambar latar (opsional, JPG atau PNG)",
-    music_label: "Musik latar (opsional, MP3 atau WAV)",
+    bg_label: "Gambar latar (opsional, JPG, PNG, atau WebP)",
+    music_label: "Musik latar (opsional, MP3, WAV, M4A, atau OGG)",
     btn_render: "Render video",
     video_empty: "Video hasil render akan muncul di sini.",
     dl_mp4: "Unduh MP4",
@@ -475,14 +490,18 @@ const I18N = {
     key_gemini_label: "Google AI Studio API key",
     key_gemini_plate_label: "Google AI Studio API key (for generating plates)",
     btn_save_key: "Save key on this computer",
+    btn_delete_key: "Delete key",
     key_note: "Keys are stored only on this computer and are never sent anywhere except to the provider you choose. API usage costs belong to the key owner.",
     key_saved: "Key saved on this computer.",
+    key_deleted: "Key deleted from this computer.",
+    key_delete_confirm: "Delete the key saved on this computer?",
     key_saved_state: "Saved",
     key_not_set: "Not set",
-    key_no_change: "Type a new key to save, or clear the field and save to remove it.",
+    key_no_change: "Type a new key to save it, or use the Delete key button to remove a saved key.",
     api_beta_note: "Note: ElevenLabs voices, Gemini TTS, and Gemini plate generation are experimental (beta) features. They have only been verified against a local mock server and have not yet been tested with real cloud API keys, so results and availability may differ.",
     tempo_gemini_note: "The speaking tempo does not apply to Google AI Studio voices (Gemini TTS); that provider reads at its own default pace.",
     key_unsaved_warn: "The API key you typed has not been saved yet. Click the Save key on this computer button first, then create the narration.",
+    key_unsaved_warn_render: "The API key you typed has not been saved yet. Click the Save key on this computer button first, then render.",
     substyle_label: "Subtitle style",
     substyle_karaoke: "Karaoke (words highlighted)",
     substyle_classic: "Classic",
@@ -490,7 +509,7 @@ const I18N = {
     mode_simple: "Simple",
     mode_production: "Production (channel style)",
     channel_label: "Channel name",
-    channel_placeholder: "Example: LYTOOS",
+    channel_placeholder: "Example: Your Channel Name",
     debate_label: "Debate question (closing card)",
     debate_template: "What do you think? Share your take in the comments.",
     plate_source_label: "Scene plate source",
@@ -498,7 +517,7 @@ const I18N = {
     plate_gemini: "Generate with Gemini (own key)",
     chips_label: "Fact chips (gold pills with key numbers from the script)",
     production_hint: "Production mode uses full-screen plates, a word-by-word hook title, fact chips, a channel wordmark, and a debate card in the last 3 seconds. No progress bar.",
-    scenes_label: "Scene images (optional, up to 10 JPG or PNG images)",
+    scenes_label: "Scene images (optional, up to 10 JPG, PNG, or WebP images)",
     scenes_hint: "Images are matched to scenes in script order and repeat in rotation when there are fewer images than scenes. In production mode these images become the scene plates.",
     scenes_selected: "{jumlah} scene image(s) selected.",
     scenes_capped: "{jumlah} images selected, only the first 10 will be used.",
@@ -525,8 +544,8 @@ const I18N = {
     title_label: "On-screen hook title (optional)",
     title_placeholder: "Example: The Loudest Eruption in History",
     theme_label: "Background theme",
-    bg_label: "Background image (optional, JPG or PNG)",
-    music_label: "Background music (optional, MP3 or WAV)",
+    bg_label: "Background image (optional, JPG, PNG, or WebP)",
+    music_label: "Background music (optional, MP3, WAV, M4A, or OGG)",
     btn_render: "Render video",
     video_empty: "The rendered video will appear here.",
     dl_mp4: "Download MP4",
@@ -690,11 +709,42 @@ async function simpanKunci(badan, statusEl) {
     }
     if ("gemini_api_key" in badan) {
       kunciKotor.gemini_api_key = false;
+      kunciKotor.gemini_api_key_plat = false;
       $("kunci-gemini").value = "";
       $("kunci-gemini-plat").value = "";
     }
     terapkanStatusKunci();
     statusEl.textContent = t("key_saved");
+    statusEl.classList.add("ok");
+  } catch (e) {
+    statusEl.textContent = t("failed") + e.message;
+    statusEl.classList.add("err");
+  }
+}
+
+async function hapusKunci(badan, statusEl) {
+  statusEl.className = "status";
+  if (!window.confirm(t("key_delete_confirm"))) return;
+  try {
+    const res = await fetch("/api/settings", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(badan)
+    });
+    if (!res.ok) throw new Error(t("server_reject", {kode: res.status}));
+    statusKunciTersimpan = await res.json();
+    if ("elevenlabs_api_key" in badan) {
+      kunciKotor.elevenlabs_api_key = false;
+      $("kunci-elevenlabs").value = "";
+    }
+    if ("gemini_api_key" in badan) {
+      kunciKotor.gemini_api_key = false;
+      kunciKotor.gemini_api_key_plat = false;
+      $("kunci-gemini").value = "";
+      $("kunci-gemini-plat").value = "";
+    }
+    terapkanStatusKunci();
+    statusEl.textContent = t("key_deleted");
     statusEl.classList.add("ok");
   } catch (e) {
     statusEl.textContent = t("failed") + e.message;
@@ -742,8 +792,16 @@ $("mode").addEventListener("change", segarkanModeVideo);
 $("sumber-plat").addEventListener("change", segarkanModeVideo);
 $("gambar-adegan").addEventListener("change", segarkanInfoGambarAdegan);
 $("kunci-elevenlabs").addEventListener("input", () => { kunciKotor.elevenlabs_api_key = true; });
-$("kunci-gemini").addEventListener("input", () => { kunciKotor.gemini_api_key = true; });
-$("kunci-gemini-plat").addEventListener("input", () => { kunciKotor.gemini_api_key = true; });
+// Nilai dua kolom Gemini selalu disinkronkan dua arah; penanda
+// perubahannya tetap terpisah per blok.
+$("kunci-gemini").addEventListener("input", () => {
+  kunciKotor.gemini_api_key = true;
+  $("kunci-gemini-plat").value = $("kunci-gemini").value;
+});
+$("kunci-gemini-plat").addEventListener("input", () => {
+  kunciKotor.gemini_api_key_plat = true;
+  $("kunci-gemini").value = $("kunci-gemini-plat").value;
+});
 $("tombol-simpan-kunci").addEventListener("click", () => {
   const badan = {};
   if (kunciKotor.elevenlabs_api_key) badan.elevenlabs_api_key = $("kunci-elevenlabs").value;
@@ -752,8 +810,18 @@ $("tombol-simpan-kunci").addEventListener("click", () => {
 });
 $("tombol-simpan-kunci-plat").addEventListener("click", () => {
   const badan = {};
-  if (kunciKotor.gemini_api_key) badan.gemini_api_key = $("kunci-gemini-plat").value;
+  if (kunciKotor.gemini_api_key_plat) badan.gemini_api_key = $("kunci-gemini-plat").value;
   simpanKunci(badan, $("status-kunci-plat"));
+});
+$("tombol-hapus-kunci").addEventListener("click", () => {
+  const penyedia = $("penyedia").value || "piper";
+  const badan = {};
+  if (penyedia === "elevenlabs") badan.elevenlabs_api_key = "";
+  if (penyedia === "gemini") badan.gemini_api_key = "";
+  if (Object.keys(badan).length) hapusKunci(badan, $("status-kunci"));
+});
+$("tombol-hapus-kunci-plat").addEventListener("click", () => {
+  hapusKunci({gemini_api_key: ""}, $("status-kunci-plat"));
 });
 $("tombol-contoh").addEventListener("click", () => { $("naskah").value = CONTOH[bahasa]; hitung(); });
 $("naskah").addEventListener("input", hitung);
@@ -768,7 +836,7 @@ $("tombol-narasi").addEventListener("click", async () => {
   try {
     const penyedia = $("penyedia").value || "piper";
     if ((penyedia === "elevenlabs" && kunciKotor.elevenlabs_api_key) ||
-        (penyedia === "gemini" && kunciKotor.gemini_api_key)) {
+        (penyedia === "gemini" && kunciGeminiKotor())) {
       status.textContent = t("key_unsaved_warn");
       status.classList.add("err");
       return;
@@ -831,6 +899,11 @@ $("tombol-render").addEventListener("click", async () => {
   const tombol = $("tombol-render");
   status.className = "status";
   if (!takeId) { status.textContent = t("need_narration"); status.classList.add("err"); return; }
+  if ($("mode").value === "produksi" && $("sumber-plat").value === "gemini" && kunciGeminiKotor()) {
+    status.textContent = t("key_unsaved_warn_render");
+    status.classList.add("err");
+    return;
+  }
   tombol.disabled = true;
   try {
     const form = new FormData();

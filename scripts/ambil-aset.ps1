@@ -31,8 +31,13 @@ function Test-VoiceOk {
 }
 
 function Download-Voice {
-    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx" $ModelPath
-    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx.json" "$ModelPath.json"
+    # Unduh ke berkas sementara .part dulu; nama akhir hanya dipakai
+    # setelah kedua unduhan sukses, agar unduhan terpotong tidak pernah
+    # menyamar sebagai model yang utuh.
+    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx" "$ModelPath.part"
+    Download-File "$VoiceBase/id_ID-news_tts-medium.onnx.json" "$ModelPath.json.part"
+    Move-Item -Force "$ModelPath.part" $ModelPath
+    Move-Item -Force "$ModelPath.json.part" "$ModelPath.json"
 }
 
 if (-not (Test-Path $PiperExe)) {

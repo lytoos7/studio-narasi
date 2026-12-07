@@ -128,7 +128,7 @@ def _audio_filters(
             f"afade=t=out:st={fade_start:.3f}:d=1.0[mus]"
         )
         filters.append(
-            "[voice][mus]amix=inputs=2:duration=first:dropout_transition=0[aout]"
+            "[voice][mus]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
         )
         return filters, "aout"
     return filters, "voice"
