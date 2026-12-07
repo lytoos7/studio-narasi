@@ -30,6 +30,15 @@ function Test-VoiceOk {
     return (Get-Item $ModelPath).Length -ge $MinModelBytes
 }
 
+function Remove-PartFiles {
+    # Berkas .part sisa unduhan yang gagal dibersihkan agar tidak
+    # menumpuk dan tidak dikira model yang utuh pada jalankan berikutnya.
+    # Jalur sukses memindahkan .part menjadi nama akhir lebih dulu,
+    # jadi pembersihan ini aman dipanggil kapan pun unduhan gagal.
+    Remove-Item -Force "$ModelPath.part" -ErrorAction SilentlyContinue
+    Remove-Item -Force "$ModelPath.json.part" -ErrorAction SilentlyContinue
+}
+
 function Download-Voice {
     # Unduh ke berkas sementara .part dulu; nama akhir hanya dipakai
     # setelah kedua unduhan sukses, agar unduhan terpotong tidak pernah
@@ -64,14 +73,16 @@ if ($PythonCmd -and (Test-Path "scripts\ambil-aset.py") -and -not (Test-VoiceOk)
 
 if (-not (Test-VoiceOk)) {
     Write-Host "Mengunduh suara Bahasa Indonesia (sekitar 63 MB)..."
-    try { Download-Voice } catch { Write-Host "Percobaan pertama gagal: $($_.Exception.Message)" }
+    try { Download-Voice } catch { Write-Host "Percobaan pertama gagal: $($_.Exception.Message)"; Remove-PartFiles }
 }
 if (-not (Test-VoiceOk)) {
     Write-Host "Unduhan model suara belum lengkap, mengunduh ulang sekali lagi..."
     Remove-Item -Force $ModelPath -ErrorAction SilentlyContinue
-    try { Download-Voice } catch { Write-Host "Percobaan kedua gagal: $($_.Exception.Message)" }
+    Remove-PartFiles
+    try { Download-Voice } catch { Write-Host "Percobaan kedua gagal: $($_.Exception.Message)"; Remove-PartFiles }
 }
 if (-not (Test-VoiceOk)) {
+    Remove-PartFiles
     Write-Host ""
     Write-Host "Unduhan model suara tidak lengkap (the voice model download is incomplete)."
     Write-Host "Periksa koneksi internet, hapus isi folder models, lalu jalankan lagi run.bat."

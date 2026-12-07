@@ -36,14 +36,14 @@ exit /b 0
 where python >nul 2>nul
 if errorlevel 1 (
   echo [BELUM ADA] Python tidak ditemukan di PATH.
-  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
+  echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
   set GAGAL=1
   goto :eof
 )
 for /f "tokens=2" %%v in ('python --version 2^>^&1') do set PYVER=%%v
 if not defined PYVER (
   echo [BELUM ADA] Python ditemukan tetapi tidak merespons, kemungkinan pintasan Microsoft Store.
-  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
+  echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
   set GAGAL=1
   goto :eof
 )
@@ -51,14 +51,20 @@ for /f "tokens=1,2 delims=." %%a in ("!PYVER!") do (
   set PYMAJ=%%a
   set PYMIN=%%b
 )
-if !PYMAJ! GTR 3 goto :py_ok
+if !PYMAJ! GTR 3 goto :py_baru
+if !PYMAJ! EQU 3 if !PYMIN! GTR 12 goto :py_baru
 if !PYMAJ! EQU 3 if !PYMIN! GEQ 10 goto :py_ok
 echo [BELUM ADA] Python !PYVER! masih di bawah 3.10.
-echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/
+echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/
+set GAGAL=1
+goto :eof
+:py_baru
+echo [BELUM ADA] Python !PYVER! lebih baru dari 3.12 dan belum didukung.
+echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/
 set GAGAL=1
 goto :eof
 :py_ok
-echo [OK]        Python !PYVER!, versi 3.10 atau lebih baru
+echo [OK]        Python !PYVER!, versi 3.10 sampai 3.12
 goto :eof
 
 :cek_ffmpeg

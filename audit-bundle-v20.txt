@@ -1,12 +1,12 @@
 BUNDLE AUDIT: Studio Narasi v2.0
 Sumber: isi ZIP paket Agensi studio-narasi-agensi.zip
-Ukuran ZIP: 1616181 byte
+Ukuran ZIP: 1616788 byte
 
 === MANIFEST ISI ZIP ===
 .gitattributes	40
 .gitignore	112
 LICENSE	1831
-README-PAKET.md	18669
+README-PAKET.md	18683
 README.md	6754
 SKILL.md	7175
 app/	0
@@ -18,7 +18,7 @@ app/assets/fonts/Montserrat-ExtraBold.ttf	455468
 app/assets/fonts/Montserrat-SemiBold.ttf	454716
 app/engines/	0
 app/engines/__init__.py	33
-app/engines/narasi.py	16036
+app/engines/narasi.py	16294
 app/engines/narasi_api.py	15958
 app/engines/produksi.py	9953
 app/engines/render.py	19564
@@ -32,8 +32,8 @@ app/static/fonts/inter-600.woff2	24452
 app/static/fonts/inter-700.woff2	24356
 app/static/fonts/montserrat-800.woff2	19012
 app/static/index.html	48587
-cek-sistem.bat	5238
-cek-sistem.sh	3978
+cek-sistem.bat	5526
+cek-sistem.sh	4603
 docs/	0
 docs/pratinjau.gif	961636
 docs/tampilan.png	140420
@@ -45,9 +45,9 @@ requirements.txt	109
 run.bat	5280
 run.sh	2708
 scripts/	0
-scripts/ambil-aset.ps1	3785
+scripts/ambil-aset.ps1	4316
 scripts/ambil-aset.py	3914
-scripts/ambil-aset.sh	3291
+scripts/ambil-aset.sh	3590
 
 === ISI BERKAS TEKS (27 berkas) ===
 Berkas biner/kosong yang dikecualikan dari isi bundle: app/assets/fonts/Montserrat-ExtraBold.ttf, app/assets/fonts/Montserrat-SemiBold.ttf, app/static/fonts/inter-600.woff2, app/static/fonts/inter-700.woff2, app/static/fonts/montserrat-800.woff2, docs/pratinjau.gif, docs/tampilan.png, outputs/.gitkeep
@@ -130,7 +130,7 @@ Thank you for buying Studio Narasi. This package is the complete app: paste a sc
 
 ## Versi 2.0, what improved
 
-- **Scene images (Pillar 1)**: scripts split automatically into scenes (by blank lines between paragraphs, or groups of 2 to 3 sentences for a single block) and narration is synthesized per scene so every scene matches its exact audio length. Upload up to 10 scene images (JPG or PNG); images play in order and rotate when there are fewer images than scenes, with alternating Ken Burns zoom-in/zoom-out, 0.5-second crossfades, and automatic distortion-free cover-crop in both 9:16 and 16:9. Without scene images, the previous gradient themes and single background image work exactly as before.
+- **Scene images (Pillar 1)**: scripts split automatically into scenes (by blank lines between paragraphs, or groups of 2 to 3 sentences for a single block) and narration is synthesized per scene so every scene matches its exact audio length. Upload up to 10 scene images (JPG, PNG, or WebP); images play in order and rotate when there are fewer images than scenes, with alternating Ken Burns zoom-in/zoom-out, 0.5-second crossfades, and automatic distortion-free cover-crop in both 9:16 and 16:9. Without scene images, the previous gradient themes and single background image work exactly as before.
 - **Bring-your-own API voice keys (Pillar 2)**: alongside free offline Piper (default), you can choose **ElevenLabs** (Rachel, Adam, Bella, Antoni presets plus a custom voice ID field, `eleven_multilingual_v2`) or **Google AI Studio / Gemini TTS** (Charon, Kore, Puck, Aoede, Enceladus, Zephyr presets plus an optional style instruction, `gemini-2.5-flash-preview-tts`). Keys are saved only to a local `settings.json` on your computer, never logged, and always masked in the API. API billing belongs to the key owner.
 - **Typography and Karaoke subtitles (Pillar 3)**: titles and subtitles now use bundled Montserrat fonts (`app/assets/fonts/`), with bold uppercase titles, gold accents, and smooth entrance animation. Karaoke subtitles highlight words in sync with speech using Faster-Whisper word timestamps (default), with automatic fallback to Classic style when word timestamps are unavailable.
 - **Production Mode (Pillar 3)**: switch Video Mode from Simple to Production for a channel-grade layout built locally with Pillow and FFmpeg: full-screen scene plates (from your uploads or generated with your own Gemini API key via `gemini-2.5-flash` and `gemini-2.5-flash-image`), slow push-in motion with dark readability scrim, word-by-word hook title in scene one, optional gold fact chips for key numbers, top-corner channel wordmark, Karaoke subtitles, and a full-screen debate card in the final 3 seconds, with no thin progress bar. Works in both 9:16 and 16:9.
@@ -138,7 +138,7 @@ Thank you for buying Studio Narasi. This package is the complete app: paste a sc
 
 ## Versi 2.0, yang baru
 
-- **Adegan bergambar (Pilar 1)**: naskah dipecah otomatis menjadi adegan (berdasarkan baris kosong antarparagraf, atau kelompok 2 sampai 3 kalimat untuk satu blok utuh) dan narasi disintesis per adegan agar durasi tiap adegan persis mengikuti audionya. Unggah hingga 10 gambar adegan (JPG atau PNG); gambar dipasangkan berurutan dan dipakai bergiliran bila jumlahnya lebih sedikit dari adegan, dengan gerak Ken Burns masuk dan keluar bergantian, crossfade 0,5 detik, serta cover-crop otomatis tanpa distorsi di 9:16 maupun 16:9. Bila tanpa gambar adegan, tema gradasi dan satu gambar latar berjalan persis seperti sebelumnya.
+- **Adegan bergambar (Pilar 1)**: naskah dipecah otomatis menjadi adegan (berdasarkan baris kosong antarparagraf, atau kelompok 2 sampai 3 kalimat untuk satu blok utuh) dan narasi disintesis per adegan agar durasi tiap adegan persis mengikuti audionya. Unggah hingga 10 gambar adegan (JPG, PNG, atau WebP); gambar dipasangkan berurutan dan dipakai bergiliran bila jumlahnya lebih sedikit dari adegan, dengan gerak Ken Burns masuk dan keluar bergantian, crossfade 0,5 detik, serta cover-crop otomatis tanpa distorsi di 9:16 maupun 16:9. Bila tanpa gambar adegan, tema gradasi dan satu gambar latar berjalan persis seperti sebelumnya.
 - **Suara API kunci milik sendiri (Pilar 2)**: selain Piper lokal gratis (bawaan, luring), kini tersedia pilihan **ElevenLabs** (preset Rachel, Adam, Bella, Antoni plus kolom ID suara kustom, model `eleven_multilingual_v2`) dan **Google AI Studio / Gemini TTS** (preset Charon, Kore, Puck, Aoede, Enceladus, Zephyr plus kolom instruksi gaya opsional, model `gemini-2.5-flash-preview-tts`). Kunci API hanya tersimpan di berkas lokal `settings.json` pada komputer Anda, tidak pernah ditulis ke log, dan selalu tersamar di API. Biaya pemakaian API adalah urusan pemilik kunci.
 - **Tipografi dan subtitle Karaoke (Pilar 3)**: judul dan subtitle kini memakai font Montserrat yang dibundel (`app/assets/fonts/`), dengan judul huruf besar tegas beraksen emas dan animasi masuk halus. Subtitle Karaoke menyorot kata yang sedang diucapkan memakai cap waktu kata Faster-Whisper (bawaan), dan otomatis jatuh kembali ke gaya Klasik bila cap waktu kata tidak tersedia.
 - **Mode Produksi (Pilar 3)**: ubah Mode Video dari Sederhana ke Produksi untuk tata letak sekelas kanal yang dirakit lokal dengan Pillow dan FFmpeg: plat adegan layar penuh (dari unggahan Anda atau dibuat dengan kunci Gemini Anda sendiri lewat `gemini-2.5-flash` dan `gemini-2.5-flash-image`), gerak push-in perlahan dengan scrim gradasi gelap, judul hook muncul kata per kata di adegan pertama, chip fakta pil emas opsional untuk angka kunci, wordmark nama kanal di sudut atas, subtitle Karaoke, dan kartu debat penuh di 3 detik terakhir tanpa bilah progres tipis. Mendukung 9:16 maupun 16:9.
@@ -260,7 +260,6 @@ Give your agent the `SKILL.md` file at the root of this package. It explains the
 - Output is 9:16 vertical or 16:9 landscape, and jobs run one at a time. Subtitle accuracy depends on the Whisper model size you choose: the largest is the most accurate and the slowest.
 
 Questions and issues: contact the seller through the Agensi listing page.
-
 ======================================================================
 BERKAS: README.md
 ======================================================================
@@ -515,7 +514,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
 ======================================================================
 BERKAS: app/engines/__init__.py
 ======================================================================
@@ -636,7 +634,11 @@ _VOICE_FILES = {
 # Kompatibilitas ke belakang: model bawaan (Bahasa Indonesia).
 MODEL = MODELS_DIR / _VOICE_FILES["piper-id-news"]["model"]
 
-MIN_MODEL_BYTES = 50_000_000
+# Ambang ukuran wajar model: ketiga model medium Piper yang dipakai
+# aplikasi ini (id_ID-news_tts, en_US-lessac, en_US-amy) masing-masing
+# berukuran sekitar 63 MB, jadi ambangnya disamakan dengan skrip
+# ambil-aset, yaitu 60 MB, untuk semua jalur unduhan.
+MIN_MODEL_BYTES = 60_000_000
 
 MAX_CHARS = 6000
 
@@ -989,7 +991,6 @@ def probe_duration(path: Path) -> float:
         check=True, capture_output=True, text=True,
     )
     return float(result.stdout.strip())
-
 ======================================================================
 BERKAS: app/engines/narasi_api.py
 ======================================================================
@@ -1413,7 +1414,6 @@ def generate_plate(prompt: str, api_key: str, fmt: str, out_dir: Path, index: in
         "periksa kuota Anda. / Google AI Studio returned no plate image. "
         "Try again, or check your quota."
     )
-
 ======================================================================
 BERKAS: app/engines/produksi.py
 ======================================================================
@@ -1716,7 +1716,6 @@ def make_debate_card(
 
     img.save(out_path)
     return out_path
-
 ======================================================================
 BERKAS: app/engines/render.py
 ======================================================================
@@ -2254,7 +2253,6 @@ def render_production(
     filters += audio_filters
     _run_ffmpeg(_encode_cmd(inputs, filters, out_path, total, audio_label))
     return out_path
-
 ======================================================================
 BERKAS: app/engines/subtitle.py
 ======================================================================
@@ -2588,7 +2586,6 @@ def append_hook_events(
 
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out_path
-
 ======================================================================
 BERKAS: app/main.py
 ======================================================================
@@ -3235,7 +3232,6 @@ def files(name: str):
 @app.get("/", response_class=HTMLResponse)
 def index():
     return (STATIC / "index.html").read_text(encoding="utf-8")
-
 ======================================================================
 BERKAS: app/settings_store.py
 ======================================================================
@@ -3339,7 +3335,6 @@ def update(fields: dict) -> dict:
                 data.pop(field, None)
     save(data)
     return masked_view()
-
 ======================================================================
 BERKAS: app/static/fonts/LICENSE-Inter.txt
 ======================================================================
@@ -4390,7 +4385,6 @@ terapkanBahasa();
 </script>
 </body>
 </html>
-
 ======================================================================
 BERKAS: cek-sistem.bat
 ======================================================================
@@ -4432,14 +4426,14 @@ exit /b 0
 where python >nul 2>nul
 if errorlevel 1 (
   echo [BELUM ADA] Python tidak ditemukan di PATH.
-  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
+  echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
   set GAGAL=1
   goto :eof
 )
 for /f "tokens=2" %%v in ('python --version 2^>^&1') do set PYVER=%%v
 if not defined PYVER (
   echo [BELUM ADA] Python ditemukan tetapi tidak merespons, kemungkinan pintasan Microsoft Store.
-  echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
+  echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/ dan centang "Add Python to PATH".
   set GAGAL=1
   goto :eof
 )
@@ -4447,14 +4441,20 @@ for /f "tokens=1,2 delims=." %%a in ("!PYVER!") do (
   set PYMAJ=%%a
   set PYMIN=%%b
 )
-if !PYMAJ! GTR 3 goto :py_ok
+if !PYMAJ! GTR 3 goto :py_baru
+if !PYMAJ! EQU 3 if !PYMIN! GTR 12 goto :py_baru
 if !PYMAJ! EQU 3 if !PYMIN! GEQ 10 goto :py_ok
 echo [BELUM ADA] Python !PYVER! masih di bawah 3.10.
-echo             Perbaikan: pasang Python 3.10+ dari https://www.python.org/downloads/
+echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/
+set GAGAL=1
+goto :eof
+:py_baru
+echo [BELUM ADA] Python !PYVER! lebih baru dari 3.12 dan belum didukung.
+echo             Perbaikan: pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/
 set GAGAL=1
 goto :eof
 :py_ok
-echo [OK]        Python !PYVER!, versi 3.10 atau lebih baru
+echo [OK]        Python !PYVER!, versi 3.10 sampai 3.12
 goto :eof
 
 :cek_ffmpeg
@@ -4559,15 +4559,22 @@ echo "============================================================"
 echo " Studio Narasi - Cek Sistem (System Check)"
 echo "============================================================"
 
-# Python 3.10+
+# Python 3.10 sampai 3.12 (rentang dukungan paket ini; paket av yang
+# dipakai aplikasi belum mendukung Python 3.13 ke atas)
 if command -v python3 >/dev/null 2>&1; then
-  if python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" 2>/dev/null; then
-    ok "Python $(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:3])))') (3.10 atau lebih baru)"
+  PYVER=$(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:3])))' 2>/dev/null)
+  PYSTAT=$(python3 -c "import sys; v = sys.version_info[:2]; print(0 if (3, 10) <= v <= (3, 12) else (1 if v < (3, 10) else 2))" 2>/dev/null || echo "?")
+  if [ "$PYSTAT" = "0" ]; then
+    ok "Python $PYVER, dalam rentang dukungan 3.10 sampai 3.12"
+  elif [ "$PYSTAT" = "1" ]; then
+    miss "Python $PYVER masih di bawah 3.10" "Pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/"
+  elif [ "$PYSTAT" = "2" ]; then
+    miss "Python $PYVER lebih baru dari 3.12 dan belum didukung" "Pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/ dan pastikan perintah python3 mengarah ke versi itu"
   else
-    miss "Python ada tetapi versinya di bawah 3.10" "Pasang Python 3.10 atau lebih baru dari https://www.python.org/downloads/"
+    miss "Python ditemukan tetapi nomor versinya tidak terbaca" "Pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/"
   fi
 else
-  miss "Python 3 tidak ditemukan" "Pasang Python 3.10+, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
+  miss "Python 3 tidak ditemukan" "Pasang Python 3.10 sampai 3.12, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
 fi
 
 # FFmpeg 5.0+
@@ -4899,6 +4906,15 @@ function Test-VoiceOk {
     return (Get-Item $ModelPath).Length -ge $MinModelBytes
 }
 
+function Remove-PartFiles {
+    # Berkas .part sisa unduhan yang gagal dibersihkan agar tidak
+    # menumpuk dan tidak dikira model yang utuh pada jalankan berikutnya.
+    # Jalur sukses memindahkan .part menjadi nama akhir lebih dulu,
+    # jadi pembersihan ini aman dipanggil kapan pun unduhan gagal.
+    Remove-Item -Force "$ModelPath.part" -ErrorAction SilentlyContinue
+    Remove-Item -Force "$ModelPath.json.part" -ErrorAction SilentlyContinue
+}
+
 function Download-Voice {
     # Unduh ke berkas sementara .part dulu; nama akhir hanya dipakai
     # setelah kedua unduhan sukses, agar unduhan terpotong tidak pernah
@@ -4933,14 +4949,16 @@ if ($PythonCmd -and (Test-Path "scripts\ambil-aset.py") -and -not (Test-VoiceOk)
 
 if (-not (Test-VoiceOk)) {
     Write-Host "Mengunduh suara Bahasa Indonesia (sekitar 63 MB)..."
-    try { Download-Voice } catch { Write-Host "Percobaan pertama gagal: $($_.Exception.Message)" }
+    try { Download-Voice } catch { Write-Host "Percobaan pertama gagal: $($_.Exception.Message)"; Remove-PartFiles }
 }
 if (-not (Test-VoiceOk)) {
     Write-Host "Unduhan model suara belum lengkap, mengunduh ulang sekali lagi..."
     Remove-Item -Force $ModelPath -ErrorAction SilentlyContinue
-    try { Download-Voice } catch { Write-Host "Percobaan kedua gagal: $($_.Exception.Message)" }
+    Remove-PartFiles
+    try { Download-Voice } catch { Write-Host "Percobaan kedua gagal: $($_.Exception.Message)"; Remove-PartFiles }
 }
 if (-not (Test-VoiceOk)) {
+    Remove-PartFiles
     Write-Host ""
     Write-Host "Unduhan model suara tidak lengkap (the voice model download is incomplete)."
     Write-Host "Periksa koneksi internet, hapus isi folder models, lalu jalankan lagi run.bat."
@@ -5124,6 +5142,14 @@ VOICE_BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/id/id_ID/ne
 MODEL="models/id_ID-news_tts-medium.onnx"
 MIN_MODEL_BYTES=60000000
 
+# Berkas .part sisa unduhan yang gagal selalu dibersihkan saat skrip
+# berakhir, apa pun jalur keluarnya. Jalur sukses memindahkan .part
+# menjadi nama akhir lebih dulu, jadi pembersihan ini aman.
+cleanup_parts() {
+  rm -f "$MODEL.part" "$MODEL.json.part"
+}
+trap cleanup_parts EXIT
+
 file_size() {
   stat -c%s "$1" 2>/dev/null || stat -f%z "$1" 2>/dev/null || echo 0
 }
@@ -5159,6 +5185,7 @@ fi
 if ! voice_ok; then
   echo "Unduhan model suara belum lengkap, mengunduh ulang sekali lagi..."
   rm -f "$MODEL"
+  cleanup_parts
   download_voice || true
 fi
 if ! voice_ok; then

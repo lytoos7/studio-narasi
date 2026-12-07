@@ -12,15 +12,22 @@ echo "============================================================"
 echo " Studio Narasi - Cek Sistem (System Check)"
 echo "============================================================"
 
-# Python 3.10+
+# Python 3.10 sampai 3.12 (rentang dukungan paket ini; paket av yang
+# dipakai aplikasi belum mendukung Python 3.13 ke atas)
 if command -v python3 >/dev/null 2>&1; then
-  if python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" 2>/dev/null; then
-    ok "Python $(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:3])))') (3.10 atau lebih baru)"
+  PYVER=$(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:3])))' 2>/dev/null)
+  PYSTAT=$(python3 -c "import sys; v = sys.version_info[:2]; print(0 if (3, 10) <= v <= (3, 12) else (1 if v < (3, 10) else 2))" 2>/dev/null || echo "?")
+  if [ "$PYSTAT" = "0" ]; then
+    ok "Python $PYVER, dalam rentang dukungan 3.10 sampai 3.12"
+  elif [ "$PYSTAT" = "1" ]; then
+    miss "Python $PYVER masih di bawah 3.10" "Pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/"
+  elif [ "$PYSTAT" = "2" ]; then
+    miss "Python $PYVER lebih baru dari 3.12 dan belum didukung" "Pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/ dan pastikan perintah python3 mengarah ke versi itu"
   else
-    miss "Python ada tetapi versinya di bawah 3.10" "Pasang Python 3.10 atau lebih baru dari https://www.python.org/downloads/"
+    miss "Python ditemukan tetapi nomor versinya tidak terbaca" "Pasang Python 3.10 sampai 3.12 dari https://www.python.org/downloads/"
   fi
 else
-  miss "Python 3 tidak ditemukan" "Pasang Python 3.10+, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
+  miss "Python 3 tidak ditemukan" "Pasang Python 3.10 sampai 3.12, contoh Ubuntu: sudo apt install python3 python3-venv, macOS: brew install python"
 fi
 
 # FFmpeg 5.0+

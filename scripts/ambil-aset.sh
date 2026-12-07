@@ -40,6 +40,14 @@ VOICE_BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/id/id_ID/ne
 MODEL="models/id_ID-news_tts-medium.onnx"
 MIN_MODEL_BYTES=60000000
 
+# Berkas .part sisa unduhan yang gagal selalu dibersihkan saat skrip
+# berakhir, apa pun jalur keluarnya. Jalur sukses memindahkan .part
+# menjadi nama akhir lebih dulu, jadi pembersihan ini aman.
+cleanup_parts() {
+  rm -f "$MODEL.part" "$MODEL.json.part"
+}
+trap cleanup_parts EXIT
+
 file_size() {
   stat -c%s "$1" 2>/dev/null || stat -f%z "$1" 2>/dev/null || echo 0
 }
@@ -75,6 +83,7 @@ fi
 if ! voice_ok; then
   echo "Unduhan model suara belum lengkap, mengunduh ulang sekali lagi..."
   rm -f "$MODEL"
+  cleanup_parts
   download_voice || true
 fi
 if ! voice_ok; then

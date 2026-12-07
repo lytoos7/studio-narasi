@@ -110,7 +110,11 @@ _VOICE_FILES = {
 # Kompatibilitas ke belakang: model bawaan (Bahasa Indonesia).
 MODEL = MODELS_DIR / _VOICE_FILES["piper-id-news"]["model"]
 
-MIN_MODEL_BYTES = 50_000_000
+# Ambang ukuran wajar model: ketiga model medium Piper yang dipakai
+# aplikasi ini (id_ID-news_tts, en_US-lessac, en_US-amy) masing-masing
+# berukuran sekitar 63 MB, jadi ambangnya disamakan dengan skrip
+# ambil-aset, yaitu 60 MB, untuk semua jalur unduhan.
+MIN_MODEL_BYTES = 60_000_000
 
 MAX_CHARS = 6000
 
